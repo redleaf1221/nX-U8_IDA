@@ -168,14 +168,146 @@ loader 默认写 `auto`（按 ROM 大小选），processor 也可从 netnode
 > 被当成非法指令、复位入口的处理链断在 `0x9408`。此 bug 已修，并直接影响了
 > `B/BL`、`LEA` 若干处向量目标的有效性判断。
 
-## 4. 向量表
+## 4. 向量表：槽位名字来自 LAPIS 的器件定义文件
 
 手册 1.3.2：`0x0000-0x00FE` 是 16 位向量表——`0x0000` 初始 SP、`0x0002` 复位、
 `0x0004` BRK、`0x0006` NMICE、`0x0008` 起 NMI+MI、`0x0080` 起 SWI0-63。
-loader 会把每个向量字定义成 word、命名（`sp_init`/`vec_reset`/`vec_mi3`/
-`vec_swi12`…）、转成 offset 并 `add_entry`，所以向量表会直接产生 code xref
-和函数。第三方 `_disas.txt` 在这 256 字节上做线性反汇编得到的是指令，那是
-线性扫描的假象，不是真实代码。
+
+每个槽位对应哪个外设，工作区里的 **`.DCL` 器件定义文件**写了：`#DEFCODE` 块
+的 `VECTOR AREA` 段就是 slot → 外设名的完整映射。用到的三份：
+
+| 文件 | 器件 | 用于 |
+|---|---|---|
+| `U8DevTool\DTU8_tools\dtu8\DCL\ML610CASES.DCL` | ML610CASES | ES PLUS（U8） |
+| `u8dev\Target_definitions\Dcl\ML620906.DCL` | ML620906 | ClassWiz I（991CN X 等） |
+| `u8dev\Target_definitions\Dcl\ML620909.DCL` | ML620909 | ClassWiz II（CW / 999CNCW / 880BTG） |
+
+配套的 `.TRG` 给出 `[TARGET] GROUP`：`ML620906.TRG` 是
+`GROUP=Casio Classwiz I`，`ML620909.TRG` 是 `GROUP=Casio Classwiz II`——LAPIS
+自己就是这么标注 Casio 的两代芯片。
+
+> **`#CORE` 那一行不可信。** 三份 DCL 全都写着 `#CORE "nX-U8/100"`，连
+> ML620906/ML620909 也是：LEXIDE-Omega 不认 `nX-U16` 这个架构名，所以厂商文件
+> 只能这么写。权威标志是 `.TRG` 里的 `[CORE] FAMILY_ID`（ML610CASES = U8，
+> ML620906/ML620909 = U16），以及 `#EXTEND 16, 16`（16 个代码段 = 1 MB 代码空间，
+> 这正是 U16 的地址空间）。
+
+于是 loader 给向量的命名是 `vec_exi0int`、`vec_tm0int`、`vec_swi12` 这种真名字。
+由此可以直接读出“这个外设根本没用到”：991CN X VerC 的 127 个槽位里只有 **5 个**
+是真的处理函数。
+
+### 4.1 “垃圾向量”到底是什么
+
+以 991CN X VerC 为例，按处理函数归类：
+
+| 情况 | 槽位数 | 含义 |
+|---|---|---|
+| 真实处理函数 | **5** | `reset`、`brk`、`exi1int`、`swi1`、`unused_isr` |
+| 全部指向同一个 `0x93EC` | 17 | 链接器给“未使用中断”填的公共桩，命名为 `unused_isr` |
+| 指向数据/填充区 | 105 | `uaf0int → 0x1B02`（字符串表）、`swi0 → 0x49FC` 之类 |
+
+关键点是**共用桩**：链接器把固件用不到的所有中断槽位都填成同一个地址，所以
+“谁最后被标记就叫谁”会得到误导性的名字。loader 现在先统计每个目标被几个槽位
+引用，≥3 个就认定是公共桩，命名 `unused_isr`，其余槽位只写注释。
+
+## 4.5 调用约定与栈帧（实测，非猜测）
+
+`tools/abi_probe.py` 在 991CN X 的 600 个函数、3366 个 `BL` 点上统计，得到：
+
+| 项 | 结论 | 证据 |
+|---|---|---|
+| 参数寄存器 | `ER0`、`ER2` | `BL` 前 8 条指令里被写：`ER0` 488 次、`ER0,ER2` 468 次 |
+| 返回值 | `R0` / `ER0` | `BL` 后 4 条指令里被读：`R0` 1064 次、`ER0` 753 次 |
+| 被调用者保存 | `ER4`..`ER14` | 序言里 `PUSH XR4`（ER4-6）、`PUSH QR8`（ER8-14） |
+| 帧指针 | **ER14**，`MOV ER14,SP` 建立 | 800 个函数里 43 次该序言、717 处 `[FP+disp]` 访问 |
+| 局部变量 | `[FP-2]`、`[FP-4]`、`[FP-6]`… 负偏移 | 与 IDA 的栈变量约定一致 |
+| `[BP]`（ER12） | 少见（66 处），不当帧基址用 | — |
+
+`ev_create_func_frame` 据此建帧：`analyse_frame` 扫序言拿局部区大小（允许中间夹
+一条 `BL`，例如 `0x9E4C` 是 `PUSH LR / BL sub_9D22 / ADD SP,#-2Ch`），
+`frame_offsets` 扫函数体拿实际用到的 FP 偏移，然后 `add_frame` + `update_fpd(0)` +
+`define_stkvar`。列表里于是变成 `L ER0, var_8` / `ST ER0, var_6`。
+
+> 正偏移**不**当作参数：`PUSH ER14` 之后 FP = SP，`[FP+0]` 是被保存的 ER14、
+> `[FP+2]` 是返回地址，参数在更后面，所以把它们叫 `arg_2` 会错。
+
+> `udm_t::offset` 的单位是 **bit**，不是字节；FP 相对偏移映射成
+> `soff = (off + frsize) * 8`。
+
+## 4.6 switch：静态跳转表
+
+本核的 switch 是“查表 + `B ERn`”，典型形态（`0x9FD0`）：
+
+```
+CMP  R0, #0Ah            ; 越界检查
+BGT  loc_9FD2
+SLL  R0, #1              ; 下标 -> 字节偏移
+L    ER0, 0x5D4A[ER0]    ; 从表里取目标地址
+B    ER0                 ; 派发
+```
+
+表基址就是那条 `L` 的位移，索引寄存器就是它加的那个寄存器。`ev_is_switch` 往前
+最多 8 条指令找这条 `L`，`scan_switch_table` 用越界检查的立即数定表长（没有就
+逐字扫描到非法地址为止）。结果：`B ER0` 显示成 `; switch 11 cases`，表被命名
+`jpt_9FD0` 并建立 xref。991CN X 有 15 个间接跳转，其中这种静态表形态已经能认。
+
+另一种形态（基址用 `MOV R12,#lo / MOV R13,#hi` 拼出来再 `L ERn,[ERn]`）需要常量
+传播，暂时留给内核按普通间接跳转处理。
+
+### 4.6.1 跳转表“没有引用”曾经是个真 bug
+
+第一版实现里 `jpt_XXXX` 标签没有任何入引用，看起来像凭空造出来的表。原因不是
+启发式过头，而是 `ev_emu_insn` **漏建了 `o_displ` 的 dref**：它只给 `o_mem` 建
+dref、给 `o_near` 建 cref，而跳转表的基址是 `L ER0, 0x5D4A[ER0]` 里的**位移**，
+属于 `o_displ`，不是 `o_mem`。于是表虽然是真表，却没有任何引用指向它。
+
+**修法不是给所有 `[reg+disp]` 都建 dref。** 那样必须判断“位移是地址还是成员偏移”，
+而 `L ER2, 0x20[ER0]` 的 `0x20` 和 `L ER0, 0x5D4A[ER0]` 的 `0x5D4A` 在指令层面没有
+区别；我最初用 `disp ≥ 0x100` 这条经验阈值去分，它只是“实测量出来的数”，换一台
+固件就可能不成立——正是“太 heur”的那种做法。
+
+现在引用**只建在有证据的地方**：`ev_is_switch` 已经确认了这条 `L` 是跳转表的
+索引读取（表项全部解得成代码、且有越界检查、直接喂给 `B ERn`），于是由它给
+`si.jumps` 补一条 `dr_R`。其余 `[reg+disp]` 一律不建引用，§4.7 有说明。
+
+## 4.7 引用规则一览（哪类操作数产生哪种 ref）
+
+这张表是 `ev_emu_insn` 的 contract，`tools/ida_cref_audit.py` 按同一份判定逐条核对
+（判定函数从 `nxu8_ida` 导入，两边不可能各写一套）。
+
+| 核心操作数种类 | IDA 操作数 | 产生的引用 | 备注 |
+|---|---|---|---|
+| `R`/`ER`/`XR`/`QR`/`CR`/`PSW`/`SP`/`LR`/`PC`… | `o_reg` | 无 | 寄存器 |
+| `REG_BIT`（`Rn.bit`） | `o_reg`+bit | 无 | 寄存器位 |
+| `IMM` | `o_imm` | 无 | 是值不是地址 |
+| `MEM_EA` / `MEM_EA_INC`（`[EA]`/`[EA+]`） | `o_phrase` | 无 | 寄存器间接 |
+| `MEM_ER`（`[ERn]`） | `o_phrase` | 无 | 寄存器间接 |
+| `MEM_DADR`（直接地址） | `o_mem` | `dr_R`/`dr_W`，`LEA` 时 `dr_O` | 走 `resolve_data_addr`，ROM 窗口内的落到代码段 |
+| `MEM_BIT`（`Dadr.bit`） | `o_mem` | `dr_R`/`dr_W` | 同上 |
+| `MEM_DISP16_ER`（`[ERn+disp]`） | `o_displ` | 一般不建；**已确认的 switch 表由 `ev_is_switch` 给 `si.jumps` 补 `dr_R`** | `0x20[ER0]` 是成员偏移、`0x5D4A[ER0]` 是表基址，指令层面分不出来，所以不做全局猜测（见 §4.6.1） |
+| `MEM_DISP6_BP` / `MEM_DISP6_FP` | `o_displ` | 无 | −64..+63，是帧槽位偏移，不是地址 |
+| `MEM_DISP16_ER` 且基址 = FP | `o_displ` | 无 | 保存寄存器/返回地址/入参，也是帧偏移 |
+| `MEM_RADR` / `MEM_CADR` | `o_near` | `fl_CN`（`BL`） / `fl_JN`（`B`/`BAL`/`BC`） | 目标不在已加载 ROM 内则不建 |
+| `SWI #n` | `o_imm` | `fl_CN` → `0x80+2n` 里的处理函数 | 顺带附加 |
+| 任何非停止指令 | — | `fl_F` → 下一条 | 缺了它 IDA 会把每条指令当孤立块 |
+
+### 4.7.1 自查：还有没有别的“忘了建 ref”
+
+按上表逐类核对过，除了 `o_displ` 之外**没有第二处遗漏**。剩下的“没有引用”都是
+正确的：
+
+- `[ERn]` / `[EA]` / `[EA+]` 是寄存器间接，静态无法给出地址——这类访问本来就不该有 ref；
+- `PUSH`/`POP` 走的是动态栈指针，不是静态地址；
+- `MOV CRn,Rm` 是控制寄存器，不在存储空间里；
+- `#imm`（包括 `MOV ER0,#imm` 之后再拿它当地址用的情形）是值不是地址；
+- `DSR` 前缀给的是段号，不是地址；
+- `[reg+disp]` 的位移在没有其它证据时**故意不建引用**：它可能是成员偏移。
+
+`tools/ida_cref_audit.py` 现在会检查 `unreferenced_jumptable`（已确认的 switch 表
+必须有入引用），`tools/check_jpt_xrefs.py` 可以逐个列出每个 `jpt_` 表的入引用数、
+读它的那条 `L`、以及该 `L` 的 dref。
+
+
 
 ## 5. 安装
 
@@ -246,6 +378,9 @@ python tools\run_ida.py _fw\fx-991CNX_VerC.bin tools\apply_tags.py
 | `procs/nxu8.py`、`procs/nxu16.py` | 两个 processor 入口（`PROCESSOR_ENTRY`） |
 | `loaders/nxu8_loader.py` | `accept_file`/`load_file`：建 ROM/RAM 两段、拷数据、标向量表、发布 profile |
 | `tools/run_ida.py` | idalib 无 GUI 驱动（`open_database(args=...)` + 执行脚本） |
+| `tools/ida_hooks_check.py` | 冒烟检查：向量名、函数/帧/switch 计数、栈变量与数据行渲染 |
+| `tools/abi_probe.py` | 从真实调用点统计调用约定（`BL` 前后的读写寄存器） |
+| `tools/abi_probe2.py` | 从真实代码统计帧指针用法（`[FP+disp]` 基址、序言形态） |
 | `tools/ida_dump.py` | 导出列表（`NXU8_DUMP`/`NXU8_START`/`NXU8_END`/`NXU8_SWEEP`） |
 | `tools/ida_verify.py` | 打印段/函数/入口/xref/`[BP]`/`[FP]` 抽样 |
 | `tools/apply_tags.py` | 导入 tags.json（RAM 变量名 + 注释） |
@@ -261,39 +396,137 @@ python tools\run_ida.py _fw\fx-991CNX_VerC.bin tools\apply_tags.py
 |---|---|
 | `ev_ana_insn` | 解码；拒绝非法编码和 ROM 外分支目标 |
 | `ev_emu_insn` | 建 cref/dref：`fl_F` 前驱流、`fl_JN`/`fl_CN` 分支与调用、`SWI` → 向量表里的处理函数、数据读写；顺便记 SP 变化点 |
-| `ev_out_insn` / `ev_out_mnem` / `ev_out_operand` | 按手册语法打印（`[EA]`、`0x12[BP]`、`DSR:` 前缀、`BAL`/`BEQ`…） |
+| `ev_out_insn` / `ev_out_mnem` / `ev_out_operand` | 按手册语法打印（`[EA]`、`0x12[BP]`、`DSR:` 前缀、`BAL`/`BEQ`…）；FP 相对访问直接打印栈变量名 |
 | `ev_is_sane_insn` | **关键**：`no_crefs=1` 的投机转换时否决数据样字节（见 §3.6） |
 | `ev_may_be_func` | `PUSH` 视为函数开头（100） |
 | `ev_is_call_insn` / `ev_is_ret_insn` / `ev_is_cond_insn` / `ev_is_indirect_jump` | 告诉 IDA 指令类别（`BL` / `RT`·`RTI`·`POP PC` / `BC` / `B ERn`） |
 | `ev_is_basic_block_end` | 条件分支和停止指令结束基本块 |
 | `ev_calc_spdelta` | 单条指令的 SP 变化（栈视图/反编译器） |
 | `ev_get_function_retsize` / `ev_get_frame_retsize` | 返回地址不在栈上（LR），retsize = 0 |
+| `ev_create_func_frame` | 扫序言建帧（`analyse_frame`），把 `[FP-d]` 变成真栈变量（§4.5） |
+| `ev_get_cc_regs` | 调用约定的寄存器分配：参数 `ER0`/`ER2`、返回 `ER0`、被调用者保存 `ER4`..`ER14` |
+| `ev_calc_arglocs` / `ev_calc_retloc` | 前两个 word 参数放进 `ER0`/`ER2`，其余走栈；返回值在 `ER0` |
+| `ev_is_switch` / `ev_calc_switch_cases` / `ev_create_switch_xrefs` | 静态跳转表识别（§4.6），生成 `jpt_XXXX` 和 `; switch N cases` |
 | `ev_get_autocmt` | DSR 前缀指令的注释（`data segment 03h`） |
 | `ev_set_proc_options` | 支持 `-pnxu16:profile=flat` 形式的处理器选项 |
 | `notify_newprc` / `notify_newfile` / `notify_oldfile` | 换数据库时刷新设备映射缓存 |
 
-暂未实现、但对逆向有增益（按收益排序）：
+### 7.5.1 明确不做的一项：`ev_out_data`
 
-1. `ev_get_stkvar` + `ev_create_func_frame`：把 `Disp6[FP]`/`Disp16[ERm]` 的访问
-   变成真正的栈变量（FP = ER14），列表里就会出现 `var_8` 之类；
-2. `ev_calc_switch_cases` / `ev_create_switch_xrefs`：`B ERn` 跳转表（本核的
-   switch 是“读表 + B ERn”，目前只能识别成间接跳转）；
-3. `ev_calc_arglocs` / `ev_get_cc_regs`：把调用约定（参数/返回值寄存器）告诉
-   反编译器——需要先确认 Casio 实际的 ABI（看 `BL` 前参数放在哪几个 ER）；
-4. `ev_out_data`：数据段按 16 位字对齐、字符串/表的美化输出。
+保留钩子但**恒返回 0**（交给内核默认输出）。这是一个有依据的决定，不是遗漏：
+
+- `processor_t.out_data`（基类实现）在 IDA 9.5 的 Python 绑定里**不是可见属性**，所以无法
+  “先让内核打印、再追加”；
+- `outctx_t.gencmt` 在绑定里**完全不存在**（全量 grep 零命中），无法排队尾注释；
+- 在 `ev_out_data` 里调 `ctx.out_line()` 并 `return 2`，数据行会变成**空行**——`out_line`
+  写不到 item 缓冲区。
+
+而这个核的默认输出本来就正确：item 类型给出 `.db`/`.dw`/`.dd`，`op_plain_offset` 让向量表
+和跳转表输出 `.dw j_reset` / `.dw loc_9FEE` 并带 xref。定制它能多给的只有“给没有 xref 的
+代码指针字补 `-> sub_XXXX`”，不值得为此冒险动列表生成。
 
 ## 8. 测试结果
 
 | 固件 | 核 | 大小 | 结果 |
 |---|---|---|---|
 | `_fw\fx-991ESPLUS.bin` | U8 | 128 KB | 39656 条指令，cref 审计零违规 |
-| `_fw\fx-991CNX_VerC.bin` | U16 | 256 KB | 56185 条指令、1234 个函数，cref 审计零违规；RAM xref 正常（`0x0100D111` 126 处、`0x0100D137` 102 处） |
-| `_fw\fx-991CNCW.bin` | U16 | 1 MB | 199051 条指令，cref 审计零违规 |
-| `_fw\fx-999CNCW.bin` | U16 | 1 MB | 383808 条指令，零违规 |
-| `_fw\fx-880BTG.bin` | U16 | 1 MB | 189280 条指令，零违规 |
+| `_fw\fx-991CNX_VerC.bin` | U16 | 256 KB | **56765** 条指令、**1235** 个函数、197 个带帧、11 个 switch，cref 审计零违规；RAM xref 正常（`0x0100D111` 126 处、`0x0100D137` 102 处） |
+| `_fw\fx-991CNCW.bin` | U16 | 1 MB | **201322** 条指令，cref 审计零违规 |
+| `_fw\fx-999CNCW.bin` | U16 | 1 MB | **383649** 条指令，零违规 |
+| `_fw\fx-880BTG.bin` | U16 | 1 MB | **190151** 条指令，零违规 |
 
-与第三方 `_disas.txt` 的差异（991CN X VerC）都属于**第三方与手册不符**或纯格式
-差异，按用户要求以手册为准：
+五台全部满足：`audited N instructions in ROM (0 branch targets outside the
+loaded ROM)` + `OK: every instruction has exactly the expected references`。
+
+### 8.1 这一轮修掉的真实 bug
+
+**① `MOV SP,ERm` 解不出来（致命）。** 收尾序列是 `MOV SP,ER14` + `POP XR4` + `POP QR8` +
+`POP LR`，而解码器把这一段写成：
+
+```python
+if lowb == 0x1A:          # lowb == 0x1A 把 m4 钉死成 1
+    if n4 == 0x1 and (m4 & 1) == 0:   # 永远不可达（死代码）
+        ...  MOV SP,ERm
+```
+
+`A n m A` 这个格式里**寄存器号 1 代表 SP**：
+
+| 词 | 编码 | 含义 |
+|---|---|---|
+| `0xAE1A` = `A E 1 A` | `MOV ER14,SP`（序言，能解） |
+| `0xA1EA` = `A 1 E A` | `MOV SP,ER14`（收尾，**解不出**） |
+
+后果不只是“少一条指令”：**每个用 `MOV SP,ERm` 收尾的函数都在那里断掉**，函数体被截断，
+IDA 算不出函数末尾，整个函数变成游离代码（`loc_18D16` 就是：有 `BL` 调用它，却不在任何
+函数里）。修好后函数 1235 → 1305。
+
+**② 跳转表项是 16 位段内偏移，不是 20 位绝对地址。** 这条影响最大。
+
+`B ERn` 只有 16 位操作数，**目标的高 4 位来自 CSR**（和 `B Radr` 一样保留段）。所以段 2 的
+`0x25E4C`：
+
+```
+CMP  R0, #0Dh            ; 14 个 case
+SLL  R0, #1
+L    ER0, 0x3724[ER0]    ; 表项 5F4Eh / 5E72h / 5F98h ...
+B    ER0                 ; 目标 = CSR:ER0 = 0x25F4E / 0x25E72 / 0x25F98
+```
+
+我们按绝对地址处理，于是把代码建到了 `0x5F4E/0x5E72/0x5F98`（段 0），**真正的
+`0x25E72/0x25F98` 反而成了没有任何引用的“死代码”**——看起来逻辑完整却没有入口，正是
+“两个 `B` 连在一起”的来源（那些其实是 case 别名体）。
+
+修法是 `si.elbase = CSR` **加上 `SWI_ELBASE` 标志**：
+
+```python
+if seg_base:
+    si.elbase = seg_base
+    si.flags |= ida_nalt.SWI_ELBASE   # 只设字段不设标志会被静默忽略
+```
+
+段 0 的 switch 因为 `CSR=0` 一直掩盖着这个 bug。修好后 `0x25E72` 拿到
+`(19, 0x25E4C)` 的 `fl_JN` 并入函数 `0x25D7C..0x26002`。
+
+**③ 表长被截断。** `CMP R0,#0Dh` 才是权威长度（14 项），我却写成
+`n = min(扫描值, 越界值)`——扫描在第一个“看起来不像代码”的表项停下（第 3 项），于是
+14 项被截成 2 项，其余 12 个 case 体全部失去引用。现在有越界检查时以它为准，扫描只做硬
+有效性检查。另外回溯找越界检查时**不能因中间一个无关的 `B` 就停**（`0x25E40` 就是这种），
+且 `CMP` 必须比较索引寄存器本身。
+
+### 8.2 解码器必须用穷举测试，不能用线性扫描
+
+线性扫描（`decode_buffer`）有个致命缺点：**一处解不出就整体错位 2 字节**，之后每条记录
+都是拿错误地址去比的，所以它发现不了“漏掉某个编码”。而“解码器拒了一条指令”这件事
+在任何基于 `is_code` 的审计里也是隐形的——那条指令直接变成数据，审计根本不看它。
+
+现在有三层测试：
+
+| 工具 | 层次 | 抓什么 |
+|---|---|---|
+| `tools/check_decode_matrix.py` | 穷举全部 65536 个半字 | 哪些词解不出、有没有 mnemonic 永远走不到；**位置无关** |
+| `tools/check_core.py` | 与第三方 `_disas.txt` **按地址锚定**对比 | “厂商解得开、我们返回 None”= 漏编码；size/mnemonic 不一致 |
+| `tools/ida_cref_audit.py` | IDA 内 | cref 模型 + **函数体内的洞**（`[start,end)` 里不是 code 的地址）+ 跳转表入引用 |
+
+“函数体内的洞”这条最关键：它就是 `MOV SP,ERm` 这类 bug 的直接指纹。当前五台固件洞数
+都是 **0**。
+
+> `check_decode_matrix.py` 里原本还有一个“低半字节与同高半字节的定义指令相同就可疑”的
+> 启发式，实测命中 11289 个（全是本来非法的寄存器组合），**没有用，已去掉**。
+
+### 8.3 明确不做的事：没有“清理悬垂代码”的后处理
+
+写过一个 `adopt_orphan_code`：给游离块建函数、把无引用的片段 `del_items` 还原成数据。
+**它是错的，已删除。** 悬垂代码和“函数体内的洞”是解码器/引用模型缺陷的**症状**，一个
+能建函数、能把代码改回数据的 pass 恰好会把这些症状抹掉——那是在掩盖致命问题，而不是修复。
+
+现在的原则：**只修解码器**，症状全部交给 §8.2 的三个测试暴露。唯一保留的后处理是
+`link_switch_tables()`，它**只加一条 dref**，不碰 code/data 分类、不建函数、不删条目，
+因此不可能掩盖任何解码问题；它必须在 `AU_FINAL`（`type == 200`）时跑，因为 IDA 在分析
+末期才建跳转表，之前 3000 多次 `ev_auto_queue_empty` 里都还没有 switch info。
+
+### 8.4 与第三方 `_disas.txt` 的差异
+
+都属于**第三方与手册不符**或纯格式差异，按用户要求以手册为准：
 
 - `#imm7`：手册 2.4 明确是 **signed 7-bit（-64..+63）**，本实现输出 `#-8`，
   第三方在同一处输出无符号 `#120`；
@@ -303,4 +536,5 @@ python tools\run_ida.py _fw\fx-991CNX_VerC.bin tools\apply_tags.py
 - 向量表 256 字节：本实现按手册当数据，第三方按线性扫描当指令；
 - DSR 前缀：本实现折叠进后续指令（`L ER0, R10:[EA+]`），第三方单独输出
   `DSR<- R10` 一行。
+
 

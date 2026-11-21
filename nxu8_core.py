@@ -251,12 +251,114 @@ PROFILES = {
 }
 
 
-def profile_for_size(size, u16=True):
+def profile_name_for_size(size):
     if size <= 0x20000:
-        return PROFILES["u8-esplus"]
+        return "u8-esplus"
     if size <= 0x40000:
-        return PROFILES["u16-classwiz"]
-    return PROFILES["u16-classwiz2"]
+        return "u16-classwiz"
+    return "u16-classwiz2"
+
+
+def profile_for_size(size, u16=True):
+    return PROFILES[profile_name_for_size(size)]
+
+
+# --------------------------------------------------------------------------
+# interrupt vector table
+# --------------------------------------------------------------------------
+# Taken from the LAPIS device definition files shipped with LEXIDE-Omega:
+#
+#   ML610CASES.DCL  (U8DevTool\DTU8_tools\dtu8\Dcl)   ES PLUS era
+#   ML620906.DCL    (u8dev\Target_definitions\Dcl)    [TARGET] GROUP=Casio Classwiz I
+#   ML620909.DCL    (u8dev\Target_definitions\Dcl)    [TARGET] GROUP=Casio Classwiz II
+#
+# The DCL files carry the slot -> peripheral mapping in their "#DEFCODE" block
+# under "VECTOR AREA".  Note that all three DCL files declare
+#
+#       #CORE "nX-U8/100"
+#
+# even for ML620906/ML620909: LEXIDE-Omega has no "nX-U16" architecture id, so
+# the vendor files spell the core family that way.  The authoritative family flag
+# is [CORE] FAMILY_ID in the matching .TRG file (U8 for ML610CASES, U16 for both
+# ML620906 and ML620909), which is also what the silicon is.
+#
+# Slots 0x00..0x08 are fixed by the architecture (manual section "interrupt"):
+#  0x00 initial stack pointer      0x02 reset
+#  0x04 BRK                        0x06 NMICE (in-circuit emulator only)
+#  0x08 NMI = watchdog timer       (the DCL names it WDTINT)
+# 0x80..0xFE SWI0..SWI63           (SWI_VECTOR region in the DCL)
+VECTOR_HEAD = {
+    0x00: "sp_init",
+    0x02: "reset",
+    0x04: "brk",
+    0x06: "nmice",
+    0x08: "wdtint",
+}
+
+# ML610CASES (nX-U8/100, ES PLUS): 27 maskable sources
+VECTORS_U8 = {
+    0x10: "p00int", 0x12: "p01int", 0x14: "p02int", 0x16: "p03int",
+    0x18: "p04int", 0x1A: "p05int",
+    0x20: "sio0int",
+    0x24: "sadint",
+    0x2C: "i2c1int", 0x2E: "i2c0int",
+    0x30: "tm0int", 0x32: "tm1int", 0x34: "tm4int", 0x36: "tm5int",
+    0x40: "ua0int", 0x42: "ua1int",
+    0x58: "tm2int", 0x5A: "tm3int", 0x5C: "tm6int", 0x5E: "tm7int",
+    0x60: "pw0int", 0x62: "pw1int",
+    0x6A: "t128hint",
+    0x6E: "t32hint",
+    0x70: "t16hint",
+    0x76: "t2hint",
+}
+
+# ML620906 / ML620909 (nX-U16/100, ClassWiz I and II): identical tables,
+# 47 maskable sources.
+VECTORS_U16 = {
+    0x10: "exi0int", 0x12: "exi1int", 0x14: "exi2int", 0x16: "exi3int",
+    0x18: "exi4int", 0x1A: "exi5int", 0x1C: "exi6int", 0x1E: "exi7int",
+    0x20: "sio0int", 0x22: "siof0int",
+    0x26: "i2c1int",
+    0x28: "ua0int", 0x2A: "ua1int", 0x2C: "uaf0int", 0x2E: "uaf1int",
+    0x30: "i2cf0int", 0x32: "i2cf1int",
+    0x3A: "loscint", 0x3C: "vlsint", 0x3E: "md0int",
+    0x40: "sadint", 0x42: "radint",
+    0x48: "cmp0int", 0x4A: "cmp1int",
+    0x50: "tm0int", 0x52: "tm1int", 0x54: "tm2int", 0x56: "tm3int",
+    0x58: "tm4int", 0x5A: "tm5int", 0x5C: "tm6int", 0x5E: "tm7int",
+    0x60: "ftm0int", 0x62: "ftm1int", 0x64: "ftm2int", 0x66: "ftm3int",
+    0x68: "rtc1int", 0x6A: "al11int", 0x6E: "tm1kint",
+    0x70: "ltb0int", 0x72: "ltb1int", 0x74: "ltb2int", 0x76: "lcdfrint",
+    0x78: "rtc2int", 0x7A: "al12int", 0x7C: "rtc0int", 0x7E: "al10int",
+}
+
+PROFILE_VECTORS = {
+    "u8-esplus": VECTORS_U8,
+    "u16-classwiz": VECTORS_U16,
+    "u16-classwiz2": VECTORS_U16,
+    "flat": VECTORS_U16,
+}
+
+# device-name table for the profile -> DCL mapping (for comments / reports)
+PROFILE_DEVICE = {
+    "u8-esplus": "ML610CASES",
+    "u16-classwiz": "ML620906",
+    "u16-classwiz2": "ML620909",
+    "flat": "ML620906",
+}
+
+
+def vector_names(profile):
+    """Full slot -> name map for a device profile."""
+    table = dict(VECTOR_HEAD)
+    table.update(PROFILE_VECTORS.get(profile, VECTORS_U16))
+    for n in range(64):
+        table[0x80 + 2 * n] = "swi%d" % n
+    return table
+
+
+def vector_name(profile, ea):
+    return vector_names(profile).get(ea, "vec_%02X" % ea)
 
 
 # --------------------------------------------------------------------------
@@ -527,11 +629,20 @@ def _decode_one(raw, ea, memmap):
             return mk("MOV", [Op(K.CR, reg=n4, size=1), Op(K.R, reg=m4, size=1)], 2)
         if op == 0x06:
             return mk("MOV", [Op(K.R, reg=n4, size=1), Op(K.CR, reg=m4, size=1)], 2)
-        # --- stack pointer moves ---
-        if lowb == 0x1A:
+        # --- stack pointer moves: "A n m A", register number 1 standing for SP
+        #
+        #       MOV ERn,SP  =  A n 1 A       e.g. 0xAE1A  MOV ER14,SP
+        #       MOV SP,ERm  =  A 1 m A       e.g. 0xA1EA  MOV SP,ER14
+        #
+        # Register number 1 is odd and therefore never a valid ER index, which
+        # is what makes it usable as the SP code.  The old code keyed off
+        # "lowb == 0x1A", which pins m to 1 and made the MOV SP,ERm direction
+        # unreachable - so every function epilogue failed to decode at that
+        # instruction and IDA could not work out where the function ends.
+        if op == 0x0A:
             if n4 == 0x1 and (m4 & 1) == 0:
                 return mk("MOV", [Op(K.SP, size=2), Op(K.ER, reg=m4, size=2)], 2)
-            if (n4 & 1) == 0:
+            if m4 == 0x1 and (n4 & 1) == 0:
                 return mk("MOV", [Op(K.ER, reg=n4, size=2), Op(K.SP, size=2)], 2)
 
     # ---------------- coprocessor data transfers (F n x D) ----------------

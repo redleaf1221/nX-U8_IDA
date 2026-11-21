@@ -159,6 +159,7 @@ def load_file(li, neflags, format):
     profile = os.environ.get("NXU8_PROFILE", "auto")
     if profile not in C.PROFILES:
         profile = "auto"
+    effective = profile if profile != "auto" else C.profile_name_for_size(size)
     try:
         node = ida_netnode.netnode(NETNODE)
         node.supstr("profile", profile)
@@ -167,7 +168,7 @@ def load_file(li, neflags, format):
         pass
 
     # ---- vector table ----
-    _mark_vectors(size)
+    _mark_vectors(size, effective)
 
     try:
         ida_ida.inf_set_start_ea(_reset_target(size))
@@ -228,22 +229,46 @@ def _plausible_handler(rd, start, size, memmap, max_steps=64):
     return True
 
 
-def _mark_vectors(size):
-    """Define the 128 vector words and add entry points for plausible targets."""
+def _mark_vectors(size, profile):
+    """Define the 128 vector words and add entry points for plausible targets.
+
+    Slot names come from the LAPIS device definition files (see nxu8_core.py),
+    so an unused slot reads ``exi3int`` instead of ``vec_0x16`` and the reader
+    can tell "this peripheral is simply not used" from "this is garbage".
+
+    One more distinction matters: the linker fills every interrupt slot the
+    firmware does not use with the *same* address (a shared stub).  Naming that
+    stub after whichever peripheral happened to be marked last would be
+    misleading, so a target shared by several slots becomes ``unused_isr``.
+    """
     memmap = C.profile_for_size(size)
+    vnames = C.vector_names(profile)
+    dev = C.PROFILE_DEVICE.get(profile, "?")
 
     def rd(a, n):
         b = ida_bytes.get_bytes(a, n)
         return b if b and len(b) == n else None
 
-    names = {0x0000: "sp_init", 0x0002: "vec_reset", 0x0004: "vec_brk",
-             0x0006: "vec_nmice", 0x0008: "vec_nmi"}
+    # ---- pass 1: read the table and decide what looks like real code
+    slots = []                       # (slot_ea, word, plausible)
+    seen = {}
     for ea in range(0, 0x100, 2):
         if ea + 2 > size:
             break
         w = _read_word(ea)
         if w is None:
             continue
+        ok = bool(0x100 <= w < size and (w & 1) == 0) and \
+            _plausible_handler(rd, w, size, memmap)
+        slots.append((ea, w, ok))
+        if ok:
+            seen[w] = seen.get(w, 0) + 1
+    shared = set(w for w, n in seen.items() if n >= 3)
+
+    # ---- pass 2: emit
+    named_targets = set()
+    for ea, w, ok in slots:
+        name = vnames.get(ea) or ("vec_%02X" % ea)
         try:
             ida_bytes.create_data(ea, idc.FF_WORD, 2, ida_idaapi.BADADDR)
         except Exception:
@@ -252,24 +277,30 @@ def _mark_vectors(size):
             ida_name.set_name(ea, "sp_init", ida_name.SN_FORCE)
             idc.set_cmt(ea, "initial stack pointer", 0)
             continue
-        name = names.get(ea)
-        if name is None:
-            if 0x0A <= ea <= 0x7E:
-                name = "vec_mi%d" % ((ea - 0x0A) // 2)
-            elif 0x80 <= ea <= 0xFE:
-                name = "vec_swi%d" % ((ea - 0x80) // 2)
-            else:
-                name = "vec_%02X" % ea
         try:
-            ida_name.set_name(ea, name, ida_name.SN_FORCE)
+            ida_name.set_name(ea, "vec_" + name, ida_name.SN_FORCE)
         except Exception:
             pass
-        if not (0 < w < size and (w & 1) == 0):
-            idc.set_cmt(ea, "unused vector (0x%04X)" % w, 0)
+        if not ok:
+            if w == 0:
+                idc.set_cmt(ea, "%s: unused (0x0000)" % name, 0)
+            else:
+                idc.set_cmt(ea, "%s: 0x%04X not code"
+                            % (name, w), 0)
             continue
-        if not _plausible_handler(rd, w, size, memmap):
-            idc.set_cmt(ea, "vector 0x%04X -> 0x%04X (does not look like code)"
-                        % (ea, w), 0)
+        if w in shared:
+            if w not in named_targets:
+                try:
+                    ida_entry.add_entry(ea, w, "unused_isr", 1)
+                except Exception:
+                    pass
+                named_targets.add(w)
+            idc.set_cmt(ea, "%s: shared unused-interrupt stub 0x%04X"
+                        % (name, w), 0)
+            try:
+                ida_offset.op_plain_offset(ea, 0, 0)
+            except Exception:
+                pass
             continue
         try:
             ida_entry.add_entry(ea, w, name, 1)
@@ -280,3 +311,4 @@ def _mark_vectors(size):
             ida_offset.op_plain_offset(ea, 0, 0)
         except Exception:
             pass
+        idc.set_cmt(ea, "%s handler (%s)" % (name, dev), 0)

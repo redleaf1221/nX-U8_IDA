@@ -19,6 +19,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import ida_bytes
+import ida_auto
 import ida_frame
 import ida_funcs
 import ida_idp
@@ -31,6 +32,7 @@ import ida_offset
 import ida_segment
 import ida_ua
 import ida_xref
+import idautils
 import idc
 from ida_idp import processor_t
 from ida_ua import o_reg, o_imm, o_mem, o_near, o_phrase, o_displ, o_void
@@ -162,10 +164,414 @@ def insn_sp_delta(insn):
     if name == "ADD" and insn[0].type == o_reg and insn[0].specval == C.K.SP \
             and insn[1].type == o_imm:
         # ADD SP,#signed8
-        return int(insn[1].value)
+        return op_signed_value(insn[1])
     if name == "MOV" and insn[0].specval == C.K.SP:
         return None          # SP <- ERm, not statically known
     return 0
+
+
+def resolve_data_addr(memmap, value, dsr_kind, dsr_value):
+    """Static data address -> IDB address, through the device map.
+
+    The full 24 bit data address (DSR:offset) is resolved so that data segments
+    the MMU aliases onto program/code memory (ROM window, SEGCON, the ClassWiz
+    II mirror segments 8..13) point into the code segment and produce code
+    references.
+    """
+    seg = 0
+    if dsr_kind == 1:
+        seg = dsr_value & 0xFF
+    daddr = (seg << 16) | (value & 0xFFFF)
+    return memmap.resolve(daddr)[1]
+
+
+# --------------------------------------------------------------------------
+# function frame analysis
+# --------------------------------------------------------------------------
+# The Casio compiler uses ER14 as the frame pointer:
+#
+#       PUSH LR                 ; save the return address
+#       PUSH QR8                ; save ER8..ER14 (callee saved)
+#       ADD  SP,#-20            ; allocate locals
+#       MOV  ER14,SP            ; FP = bottom of the local area
+#
+# and then addresses locals as [FP-6], [FP-4], ... and incoming stack arguments
+# as [FP+16], [FP+18], ...  That is exactly IDA's stack variable convention
+# (negative offsets are locals, positive ones are arguments), so the frame
+# origin is FP and the frame pointer delta is 0.
+#
+# All of this was measured on real ROMs (tools/abi_probe.py,
+# tools/abi_probe2.py): over 800 functions of fx-991CNX there are 717
+# [FP+disp] accesses and 43 "MOV ER14,SP" prologues, while [BP+disp] (ER12) is
+# rare (66) and never used as a frame base.
+
+FRAME_POINTER = "ER14"
+BASE_POINTER = "ER12"
+
+
+def _plausible_code(rd, start, size, steps=16):
+    """Is ``start`` a plausible code address?
+
+    Decodes forward with the core decoder: reaching a control transfer, or
+    decoding ``steps`` instructions in a row without hitting an invalid
+    encoding, is taken as evidence.  Used to bound a switch table scan - a
+    table of character data or a struct field would otherwise be accepted as a
+    jump table and pull a whole data region into the code.
+    """
+    if not (0x100 <= start < size) or (start & 1):
+        return False
+    ea = start
+    for _ in range(steps):
+        if ea < 0x100 or ea >= size:
+            return False
+        ins = C.decode(rd, ea, None)
+        if ins is None:
+            return False
+        if ins.mnem in ("B", "BAL", "RT", "RTI", "BRK", "BL"):
+            return True
+        if ins.mnem == "POP" and any(o.kind == C.K.PC for o in ins.ops):
+            return True
+        if ins.mnem == "BC" and ins.cond == 0xF:
+            return False
+        ea += ins.size
+    return True
+
+
+def scan_switch_table(base, insn_ea, idx_reg=None, seg_base=0, limit=256):
+    """Size of a switch table made of 16 bit offsets inside a code segment.
+
+    The entries are **not** 20 bit absolute code addresses: a table entry holds
+    only the low 16 bits and the target is ``seg_base | entry``, where
+    ``seg_base`` is the segment of the dispatching code.  fx-991CNX 0x25E4C
+    lives at 0x25E4C (segment 2) and its table at 0x3724 holds 5F4E / 5E72 /
+    5F98 / 5FFE, i.e. 0x25F4E / 0x25E72 / 0x25F98 / 0x25FFE.  Treating them as
+    absolute put all that code at 0x5F4E.. instead, so the real case bodies were
+    left orphaned and bogus code appeared in segment 0.
+
+    The range check around the dispatch ("CMP R0,#0Dh / BGT default") is the
+    authoritative length: 14 entries.  It is not necessarily adjacent to the
+    dispatch - fx-991CNX 0x25E40 has an unrelated "B loc_25DA6" between the
+    check and the table load - so the backward walk does not stop at a branch,
+    and it only accepts a CMP on the register used as the index.
+
+    Without a range check the table is scanned and stops at the first entry that
+    does not decode as plausible code.
+    """
+    seg = ida_segment.getseg(base)
+    if seg is None:
+        return 0, None
+    size = seg.end_ea
+
+    def rd(a, n):
+        b = ida_bytes.get_bytes(a, n)
+        return b if b and len(b) == n else None
+
+    # byte register that holds the low half of the index
+    lower = None
+    if idx_reg is not None and 0 <= idx_reg < len(REG_NAMES):
+        nm = REG_NAMES[idx_reg]
+        if nm.startswith("ER"):
+            lower = REG_IDX.get("R" + nm[2:])
+
+    bound = None
+    ea = insn_ea
+    for _ in range(12):
+        ea = idc.prev_head(ea)
+        if ea == idc.BADADDR:
+            break
+        ins = ida_ua.insn_t()
+        if ida_ua.decode_insn(ins, ea) <= 0:
+            break
+        name = C.MNEMONICS[ins.itype][0]
+        if name == "CMP" and ins[1].type == o_imm:
+            if lower is None or ins[0].reg == lower:
+                v = op_signed_value(ins[1])
+                if 0 < v < limit:
+                    bound = v + 1
+                break
+            continue           # a CMP on some other register: keep looking
+        if name in ("RT", "RTI", "BRK"):
+            break
+    # The default target is deliberately not inferred: the conditional branch
+    # near the dispatch may be the *in range* branch (BLE to the table load),
+    # and setting si.defjump to it would add a wrong edge to the CFG.  The
+    # kernel works it out from the branches that skip the table.
+
+    n = 0
+    hard_limit = bound if bound is not None else limit
+    while n < hard_limit and base + 2 * n + 2 <= size:
+        w = ida_bytes.get_word(base + 2 * n)
+        if w is None:
+            break
+        if bound is not None:
+            # The range check around the dispatch is the authoritative table
+            # length: "CMP R0,#0Dh / BGT default" means the dispatcher only
+            # indexes 0..13, so an entry that does not decode on its own (it is
+            # only ever reached through the table) is still a real entry.
+            # Requiring only hard validity here is what keeps the table from
+            # being truncated at the first awkward entry - truncation left every
+            # later case body without a reference, looking like dead code.
+            if (w & 1) or not (0x100 <= w < size):
+                break
+        elif not _plausible_code(rd, seg_base | w, size):
+            break
+        n += 1
+    if bound is not None:
+        n = bound
+    if n < 2:
+        return 0, None             # a one entry table is not a switch
+    return n, None
+
+
+def op_signed_value(op):
+    """Signed value of an o_imm operand.
+
+    IDA stores operand values in a uval_t (unsigned, 64 bit), so a negative
+    immediate such as the "-0x2C" of "ADD SP,#-2Ch" comes back as
+    0xFFFFFFFFFFFFFFD4.  Normalise it before doing arithmetic with it.
+    """
+    v = op.value
+    if v >= (1 << 63):
+        v -= 1 << 64
+    elif v > 0x7FFFFFFF:
+        v -= 1 << 32
+    return v
+
+
+def _signed_imm(ins, idx):
+    return op_signed_value(ins[idx])
+
+
+def analyse_frame(pfn):
+    """Return (locals_size, saved_bytes) for a function, from its prologue.
+
+    The prologue is not necessarily contiguous: fx-991CNX 0x9E4C is
+
+        PUSH LR / BL sub_9D22 / ADD SP,#-2Ch
+
+    so a few instructions are skipped while looking for the SP adjustments;
+    the scan stops at the first control transfer other than a call, or after 8
+    instructions.
+    """
+    saved = 0
+    alloc = 0
+    ea = pfn.start_ea
+    end = pfn.end_ea
+    for _ in range(8):
+        if ea >= end:
+            break
+        ins = ida_ua.insn_t()
+        if ida_ua.decode_insn(ins, ea) <= 0:
+            break
+        name = C.MNEMONICS[ins.itype][0]
+        if name == "PUSH":
+            total = 0
+            for i in range(6):
+                op = ins[i]
+                if op.type == o_void:
+                    break
+                total += STACK_ITEM_SIZE.get(op.specval, 2)
+            saved += total
+        elif name == "ADD" and ins[0].type == o_reg \
+                and ins[0].specval == C.K.SP and ins[1].type == o_imm:
+            v = _signed_imm(ins, 1)
+            if v >= 0:
+                break
+            alloc += -v
+        elif name == "MOV" and ins[0].specval == C.K.SP:
+            break              # SP <- ERm, frame size not statically known
+        elif name in ("RT", "RTI", "BRK", "B", "BAL") or \
+                (name == "BC" and ins.auxpref & 0xF0 != 0xE0):
+            break
+        ea += ins.size
+    return alloc, saved
+
+
+def frame_offsets(pfn):
+    """Distinct frame-pointer displacements used inside a function.
+
+    Returns (local_offsets, arg_offsets) as sets of negative/positive values.
+    """
+    fp = REG_IDX[FRAME_POINTER]
+    locals_, args_ = set(), set()
+    ea = pfn.start_ea
+    end = pfn.end_ea
+    while ea < end:
+        ins = ida_ua.insn_t()
+        if ida_ua.decode_insn(ins, ea) <= 0:
+            ea += 2
+            continue
+        for i in range(6):
+            op = ins[i]
+            if op.type == o_void:
+                break
+            if op.type == o_displ and op.reg == fp:
+                d = op.addr - 0x10000 if op.addr & 0x8000 else op.addr
+                if d < 0:
+                    locals_.add(d)
+                elif d > 0:
+                    args_.add(d)
+        ea += ins.size
+    return locals_, args_
+
+
+def define_frame(pfn):
+    """Create the function frame and its stack variables.
+
+    Called from ev_create_func_frame.  Positive FP offsets are *not* turned
+    into arguments: they hold the saved registers and the return address first
+    (``PUSH ER14`` puts the saved value at [FP+0] and the return address at
+    [FP+2]), so treating them as arguments would be wrong.
+    """
+    info = analyse_frame(pfn)
+    if info is None:
+        return False
+    alloc, saved = info
+    locals_, _args = frame_offsets(pfn)
+    if locals_:
+        alloc = max(alloc, -min(locals_))
+    if alloc <= 0:
+        return False
+    if alloc & 1:
+        alloc += 1                      # SP is always even (manual 1.7)
+    try:
+        ida_frame.add_frame(pfn, alloc, 0, 0)
+    except Exception:
+        pass
+    # frame pointer delta is 0: FP is the frame origin
+    try:
+        ida_frame.update_fpd(pfn, 0)
+    except Exception:
+        pass
+    word = _stkvar_type(2)
+    byte = _stkvar_type(1)
+    for off in sorted(locals_, reverse=True):
+        # a byte slot covered by a word variable needs no separate entry
+        if (off & 1) and (off - 1) in locals_:
+            continue
+        ti = word if (off & 1) == 0 else byte
+        if ti is None:
+            continue
+        try:
+            ida_frame.define_stkvar(pfn, _stkvar_name(off), off, ti)
+        except Exception:
+            pass
+    return True
+
+
+def _stkvar_type(size):
+    """A tinfo_t for the given width (this core is word oriented)."""
+    if size == 1:
+        decl = "unsigned char"
+    elif size == 4:
+        decl = "unsigned int"
+    else:
+        decl = "unsigned short"
+    try:
+        import ida_typeinf
+        return ida_typeinf.tinfo_t(decl, None, 0)
+    except Exception:
+        return None
+
+
+def _stkvar_name(off):
+    return ("arg_%X" % off) if off > 0 else ("var_%X" % -off)
+
+
+def find_stkvar_name(pfn, off):
+    """Name of the stack variable at an FP-relative offset, or None.
+
+    The frame structure is addressed by "structure offsets", which start at 0
+    for the lowest local; an FP-relative offset therefore maps to
+    ``soff = off + frsize``.  ``udm_t::offset`` is expressed in *bits*.
+    """
+    try:
+        import ida_typeinf
+        tif = ida_typeinf.tinfo_t()
+        if not ida_frame.get_func_frame(tif, pfn):
+            return None
+        udt = ida_typeinf.udt_type_data_t()
+        if not tif.get_udt_details(udt):
+            return None
+        soff = (off + pfn.frsize) * 8
+        for m in udt:
+            if m.offset == soff:
+                return m.name
+        # a byte access that falls inside a word variable (the compiler does
+        # mix them, e.g. L R0,-0x3[FP] next to ST R0,-0x4[FP])
+        if off & 1:
+            for m in udt:
+                if m.offset == soff - 8:
+                    return m.name
+    except Exception:
+        return None
+    return None
+
+
+# hook call counters, only for diagnostics (tools/diag_*)
+
+
+
+
+def link_switch_tables():
+    """Give every recognised jump table an incoming data reference.
+
+    This pass is **additive only**: it creates one dref per switch table and
+    changes nothing else.  It never classifies code or data, never creates a
+    function and never deletes an item, so it cannot hide a decoder failure -
+    unlike a "cleanup" pass, which is exactly why no such pass exists here.
+
+    It has to run after the analysis queues drain: the kernel rebuilds the
+    table after ``ev_is_switch`` returns (which is also why
+    ``ev_create_switch_xrefs`` is never called for this module), and any
+    reference added during analysis is discarded by that rebuild.
+
+    Returns the number of tables linked.
+    """
+    n = 0
+    for fea in idautils.Functions():
+        f = ida_funcs.get_func(fea)
+        if f is None:
+            continue
+        ea = f.start_ea
+        while ea < f.end_ea:
+            ins = ida_ua.insn_t()
+            if ida_ua.decode_insn(ins, ea) > 0:
+                name = C.MNEMONICS[ins.itype][0]
+                if name in ("B", "BL") and ins[0].type == o_reg:
+                    si = ida_nalt.switch_info_t()
+                    if ida_nalt.get_switch_info(si, ea) \
+                            and si.jumps != ida_idaapi_badaddr():
+                        load = _find_switch_load(ea, si.jumps)
+                        if load is not None:
+                            try:
+                                ida_xref.add_dref(load, si.jumps, ida_xref.dr_R)
+                                n += 1
+                            except Exception:
+                                pass
+            nxt = idc.next_head(ea)
+            if nxt == idc.BADADDR or nxt <= ea:
+                break
+            ea = nxt
+    return n
+
+
+def _find_switch_load(jumpea, table):
+    """Address of the "L ERn, table[ERm]" that indexes this switch table."""
+    ea = jumpea
+    for _ in range(8):
+        ea = idc.prev_head(ea)
+        if ea == idc.BADADDR:
+            return None
+        ins = ida_ua.insn_t()
+        if ida_ua.decode_insn(ins, ea) <= 0:
+            return None
+        if C.MNEMONICS[ins.itype][0] == "L" and ins[1].type == o_displ \
+                and ins[1].addr == table:
+            return ea
+        if C.MNEMONICS[ins.itype][0] in ("B", "BL", "BAL", "RT", "RTI", "BRK"):
+            return None
+    return None
 
 
 # --------------------------------------------------------------------------
@@ -230,6 +636,7 @@ class nxu8_processor_base(processor_t):
         self.memmap = None
         self.memmap_name = None
         self.code_limit = None
+        self._tables_linked = False
 
     @staticmethod
     def _check_features():
@@ -276,14 +683,52 @@ class nxu8_processor_base(processor_t):
     # ---------------- notifications ----------------
     def notify_newprc(self, nprc, ptype):
         self.memmap = None
+        self._tables_linked = False
         return 0
 
     def notify_newfile(self, fname):
         self.memmap = None
+        self._tables_linked = False
         return 0
 
     def notify_oldfile(self, fname):
         self.memmap = None
+        self._tables_linked = False
+        return 0
+
+    # NOTE: there is deliberately no post-analysis *cleanup* hook here.
+    # Dangling code (is_code without a function) and data holes inside a
+    # function body are SYMPTOMS of a decoder or reference-model defect, not
+    # noise to be swept away: a pass that creates functions for orphaned runs
+    # or turns unreferenced fragments back into data would hide exactly the
+    # failures the tests are meant to surface.
+    def ev_auto_queue_empty(self, type):
+        """Attach the jump table references once the analysis is finished.
+
+        The only thing this does is add a dref per switch table (see
+        link_switch_tables); it does not classify code or data.
+
+        It must run on AU_FINAL only: the kernel rebuilds each jump table late
+        in the analysis, and every earlier point (including the first 3000
+        queue-empty notifications) sees no switch info yet.  This is also why
+        ev_create_switch_xrefs is never called for this module - the kernel
+        does the table build itself and drops references added before it.
+        """
+        try:
+            if type != getattr(ida_auto, "AU_FINAL", 200):
+                return 0
+        except Exception:
+            if type != 200:
+                return 0
+        if self._tables_linked:
+            return 0
+        self._tables_linked = True
+        try:
+            n = link_switch_tables()
+            if n:
+                print("nxu8: linked %d jump table(s) to their loading insn" % n)
+        except Exception as e:
+            print("nxu8: link_switch_tables failed: %s" % e)
         return 0
 
     # ---------------- decode ----------------
@@ -392,41 +837,40 @@ class nxu8_processor_base(processor_t):
         return {1: dt_byte, 2: dt_word, 4: dt_dword, 8: dt_qword}.get(size, dt_byte)
 
     def _data_addr(self, value, d):
-        """Resolve a static data address to an IDB address.
-
-        The full 24 bit data address (DSR:offset) is resolved through the device
-        map, so data segments that the MMU aliases onto program/code memory
-        (SEGCON / ROM window, e.g. data seg 8..13 on ClassWiz II) point into the
-        code segment and produce code references.
-        """
-        seg = 0
-        if d.dsr_kind == 1:
-            seg = d.dsr_value & 0xFF
-        daddr = (seg << 16) | (value & 0xFFFF)
-        return self.memmap.resolve(daddr)[1]
+        """Static data address -> IDB address (see resolve_data_addr)."""
+        return resolve_data_addr(self.memmap, value, d.dsr_kind, d.dsr_value)
 
     # ---------------- emulation / xrefs ----------------
     def ev_emu_insn(self, insn):
         """Create all cross references for one instruction.
 
-        Per instruction class:
-          * data operands           -> dr_R / dr_W into the data segment, or
-                                       into the code segment for ROM-window
-                                       addresses (already resolved by the
-                                       loader/profile)
-          * BL (direct)             -> fl_CN to the callee
-          * B / BAL / BC (direct)   -> fl_JN to the branch target
-          * SWI #n                  -> fl_CN to the handler taken from the
-                                       vector table (0x80 + 2n)
-          * every non-stopping insn -> fl_F to the next instruction; without it
-                                       IDA treats each instruction as isolated
-                                       (no flow, no functions, "; ---" lines)
+        Per operand kind:
+          * o_mem (Dadr / bit address)  -> dr_R / dr_W, dr_O for LEA
+          * o_near (Radr / Cadr)        -> fl_CN for BL, fl_JN otherwise
+          * o_phrase / o_reg / o_imm    -> no reference (register indirect or
+                                           a value, not an address)
+          * o_displ ([reg+disp])        -> no reference in general: the
+                                           displacement is an address for a
+                                           table base but a member offset for
+                                           "L ER2,0x20[ER0]", and nothing at
+                                           this level can tell them apart
+                                           without guessing.  A *verified*
+                                           jump table gets its reference from
+                                           ev_is_switch, which knows the base
+                                           from the "L ... / B ERn" pattern.
+          * SWI #n                      -> fl_CN to the handler taken from the
+                                           vector table (0x80 + 2n)
+          * every non-stopping insn     -> fl_F to the next instruction; without
+                                           it IDA treats each instruction as
+                                           isolated (no flow, no functions,
+                                           "; ---" lines)
           * stops (B, BAL, RT, RTI, BRK, BC with the undefined condition 0xF)
-                                    -> no fl_F
+                                        -> no fl_F
         """
         feat = C.MNEMONICS[insn.itype][1]
         name = C.MNEMONICS[insn.itype][0]
         nxt = insn.ea + insn.size
+        self._refresh_map()
 
         for i in range(6):
             op = insn[i]
@@ -542,7 +986,8 @@ class nxu8_processor_base(processor_t):
             return True
         if t == o_imm:
             ctx.out_symbol("#")
-            signed = op.value < 0 or (op.dtype == dt_word and (op.value & 0x8000))
+            v = op_signed_value(op)
+            signed = v < 0 or (op.dtype == dt_word and (v & 0x8000))
             ctx.out_value(op, OOFW_IMM | OOF_SIGNED if signed else OOFW_IMM)
             return True
         if t == o_near:
@@ -571,6 +1016,16 @@ class nxu8_processor_base(processor_t):
                 ctx.out_symbol("]")
             return True
         if t == o_displ:
+            # frame-pointer relative access: show the stack variable name
+            if k != C.K.MEM_DISP6_BP and op.reg == REG_IDX[FRAME_POINTER]:
+                d = op.addr - 0x10000 if op.addr & 0x8000 else op.addr
+                if d:
+                    f = ida_funcs.get_func(ctx.insn.ea) if ctx.insn else None
+                    if f is not None:
+                        nm = find_stkvar_name(f, d)
+                        if nm:
+                            ctx.out_line(nm, ida_lines.COLOR_DNAME)
+                            return True
             # manual style: -0x40[FP] / 0x12[ER12]
             d = op.addr
             if d & 0x8000:
@@ -587,6 +1042,28 @@ class nxu8_processor_base(processor_t):
             ctx.out_symbol("]")
             return True
         return False
+
+    def ev_out_data(self, ctx, analyze_only):
+        """Data items are left entirely to the kernel - deliberately.
+
+        For this ISA the default is already correct: the item type gives
+        ``.db``/``.dw``/``.dd``, ``op_plain_offset`` gives ``.dw handler`` with
+        a cross reference for the vector table and the jump tables, and byte
+        runs get their string form.  A specialization was attempted and
+        dropped because IDA 9.5 does not expose the means to build one:
+
+          * ``processor_t.out_data`` (the base implementation) is not a
+            Python-visible attribute, so the default line cannot be produced
+            and then extended;
+          * ``outctx_t.gencmt`` is not exposed at all, so a trailing comment
+            cannot be queued;
+          * ``ctx.out_line()`` called from ``out_data`` does not reach the
+            item buffer - returning a positive count yields an empty line.
+
+        The hook is kept, returning 0, so that the behaviour is explicit
+        rather than an accidental absence.
+        """
+        return 0
 
     def _print_mem(self, ctx, op, addr):
         """Print a memory address, keeping the bus visible (C:code / D:data)."""
@@ -699,8 +1176,250 @@ class nxu8_processor_base(processor_t):
     def ev_get_frame_retsize(self, frsize, pfn):
         return self.ev_get_function_retsize(frsize, pfn.start_ea)
 
+    # ---------------- stack frame ----------------
+    def ev_create_func_frame(self, pfn):
+        """Build the frame from the prologue (see define_frame).
+
+        Locals live below FP at negative displacements, incoming stack
+        arguments above it at positive ones, so both become real stack
+        variables and the listing shows "var_6" instead of "0xFFFFFFFA[FP]".
+        """
+        try:
+            return 1 if define_frame(pfn) else 0
+        except Exception as e:
+            print("nxu8: create_func_frame(%#x) failed: %s" % (pfn.start_ea, e))
+            return 0
+
+    # ---------------- calling convention ----------------
+    # Measured on 3366 BL sites (tools/abi_probe.py):
+    #   * arguments are set up in ER0, ER2 (occasionally R0/R1/R2/R3 for
+    #     sub-word parameters) -> the first two word arguments live in
+    #     ER0 and ER2, further ones are pushed on the stack
+    #   * the result is read back from R0 / ER0
+    #   * ER4..ER14 are callee saved: prologues push XR4 (ER4..ER6) and
+    #     QR8 (ER8..ER14) when they need those registers
+    ARG_REGS = ("ER0", "ER2")
+    RET_REGS = ("ER0",)
+
+    def ev_get_cc_regs(self, regs, cc):
+        try:
+            arg = regs.argregs
+            ret = regs.retregs
+        except Exception:
+            return 0
+        try:
+            arg.clear()
+            ret.clear()
+            for name in self.ARG_REGS:
+                arg.push_back(REG_IDX[name])
+            for name in self.RET_REGS:
+                ret.push_back(REG_IDX[name])
+            regs.nregs = len(REG_NAMES)
+            # registers a call may destroy: everything except the callee saved
+            # set ER4..ER14 and the stack pointer
+            spoils = 0
+            keep = set([REG_IDX[FRAME_POINTER], REG_IDX[BASE_POINTER],
+                        REG_IDX["SP"]])
+            for name in ("ER4", "ER6", "ER8", "ER10", "ER12"):
+                keep.add(REG_IDX[name])
+            for r in range(len(REG_NAMES)):
+                if r not in keep:
+                    spoils |= (1 << r)
+            regs.spoils = spoils
+        except Exception:
+            pass
+        return 1
+
+    def ev_calc_arglocs(self, fti):
+        """Assign the first word arguments to ER0/ER2, the rest to the stack.
+
+        The frame/stack layout for the remaining arguments is left to IDA:
+        they are pushed by the caller, which matches the [FP+16] style reads
+        seen in real code.
+        """
+        try:
+            n = fti.size()
+        except Exception:
+            return 0
+        nreg = len(self.ARG_REGS)
+        for i in range(n):
+            try:
+                arg = fti[i]
+                size = arg.type.get_size()
+                if size <= 0:
+                    size = 2
+                if i < nreg and size <= 2:
+                    arg.argloc.set_reg1(REG_IDX[self.ARG_REGS[i]])
+                else:
+                    # stack argument: offset is filled in by IDA
+                    arg.argloc.set_stkoff(0)
+            except Exception:
+                return 0
+        return 1
+
+    def ev_calc_retloc(self, retloc, rettype, cc):
+        try:
+            size = rettype.get_size()
+        except Exception:
+            size = 2
+        if size <= 0:
+            return 0
+        try:
+            retloc.set_reg1(REG_IDX[self.RET_REGS[0]])
+        except Exception:
+            return 0
+        return 1
+
+    # ---------------- switch tables ----------------
+    def ev_is_switch(self, si, insn):
+        """Recognise the nX-U8 switch idiom.
+
+        The Casio compiler emits a table of 16 bit absolute code addresses and
+        dispatches through a register:
+
+            CMP  R0, #0Ah            ; bounds check
+            BGT  default
+            SLL  R0, #1              ; index -> byte offset
+            L    ER0, 0x5D4A[ER0]    ; target = table[index]
+            B    ER0
+
+        so the table base is the displacement of the load and the index
+        register is the one the load adds.  fx-991CNX has 15 such indirect
+        jumps; the alternative form (base assembled with MOV R,#lo / R,#hi)
+        is left to the kernel.
+        """
+        if os.environ.get("NXU8_NO_SWITCH"):
+            return 0            # diagnostic: is IDA's own detection enough?
+        if C.MNEMONICS[insn.itype][0] not in ("B", "BL"):
+            return 0
+        if insn[0].type != o_reg or insn[0].specval != C.K.ER:
+            return 0
+        jumped = insn[0].reg
+        f = ida_funcs.get_func(insn.ea)
+        lo = f.start_ea if f is not None else 0
+
+        ea = insn.ea
+        for _ in range(8):
+            ea = idc.prev_head(ea)
+            if ea == idc.BADADDR or ea < lo:
+                return 0
+            ins = ida_ua.insn_t()
+            if ida_ua.decode_insn(ins, ea) <= 0:
+                return 0
+            name = C.MNEMONICS[ins.itype][0]
+            if name == "L" and ins[0].type == o_reg and ins[0].reg == jumped \
+                    and ins[1].type == o_displ:
+                # a DSR prefix means the displacement is an offset inside a
+                # data segment, not a code table base
+                if ins.auxpref & 3:
+                    return 0
+                base = ins[1].addr
+                if base >= C.DATA_BASE or base == 0 or (base & 1):
+                    return 0
+                idx_reg = ins[1].reg
+                seg_base = insn.ea & ~0xFFFF
+                ncases, _last = scan_switch_table(base, insn.ea, idx_reg,
+                                                  seg_base)
+                if ncases <= 0:
+                    return 0
+                try:
+                    si.jumps = base
+                    si.ncases = ncases
+                    # entries are 16 bit offsets inside the segment of the
+                    # dispatching code (see scan_switch_table)
+                    si.elbase = seg_base
+                    si.regnum = idx_reg
+                    si.startea = insn.ea
+                    si.lowcase = 0
+                    si.ind_lowcase = 0
+                    si.set_jtable_element_size(2)
+                    si.set_jtable_size(ncases)
+                    # The entries are 16 bit offsets inside the segment of the
+                    # dispatching code, and "B ERn" keeps CSR, so the target is
+                    # seg_base | entry.  SWI_ELBASE is what makes IDA add
+                    # si.elbase to every element - setting elbase without the
+                    # flag is silently ignored.
+                    if seg_base:
+                        si.elbase = seg_base
+                        si.flags |= ida_nalt.SWI_ELBASE
+                    else:
+                        si.elbase = 0
+                except Exception:
+                    return 0
+                # The table base is a displacement, not an o_mem operand, so
+                # nothing references it.  Build the table here and then add the
+                # reference: whoever builds the table redefines the items over
+                # its range, and a dref attached inside that range before the
+                # build does not survive.  (ev_create_switch_xrefs is never
+                # called by the kernel for this module, so this is the only
+                # point where the table can be finished in-band.)
+                try:
+                    ida_xref.create_switch_table(insn.ea, si)
+                    ida_xref.add_dref(insn.ea, base, ida_xref.dr_R)
+                except Exception as e:
+                    print("nxu8: switch table link failed at %#x: %s" % (insn.ea, e))
+                return 1
+            if name in ("B", "BL", "BAL", "RT", "RTI", "BRK", "BC"):
+                return 0
+        return 0
+
+    def ev_calc_switch_cases(self, casevec, targets, insn_ea, si):
+        """Targets of a switch table whose entries are segment-relative.
+
+        The table holds 16 bit offsets, so the real target is
+        ``(insn_ea & ~0xFFFF) | entry``.  IDA's own table walk would read the
+        entries as absolute addresses and put the code in the wrong segment, so
+        the switch is marked custom and the targets are produced here.
+        """
+        try:
+            base = si.jumps
+            n = si.ncases
+        except Exception:
+            return 0
+        if not base or n <= 0:
+            return 0
+        seg_base = insn_ea & ~0xFFFF
+        ok = 0
+        for i in range(n):
+            w = ida_bytes.get_word(base + 2 * i)
+            if w is None:
+                break
+            target = seg_base | w
+            if (target & 1) or not (0x100 <= target < C.CODE_SIZE):
+                break
+            try:
+                if casevec is not None:
+                    inner = ida_xref.casevec_t()
+                    inner.push_back(i)
+                    casevec.push_back(inner)
+                if targets is not None:
+                    targets.push_back(target)
+                ok += 1
+            except Exception:
+                return 1 if ok else 0
+        return 1 if ok else 0
+
+    def ev_create_switch_xrefs(self, jumpea, si):
+        """Create the switch table, then reference it from the loading insn.
+
+        The reference is added *after* create_switch_table(): building the
+        table redefines the items over its range, and a dref attached to the
+        table start before that does not survive.
+        """
+        ok = 0
+        try:
+            ok = 1 if ida_xref.create_switch_table(jumpea, si) else 0
+        except Exception:
+            ok = 0
+        try:
+            load_ea = _find_switch_load(jumpea, si.jumps)
+            if load_ea is not None:
+                ida_xref.add_dref(load_ea, si.jumps, ida_xref.dr_R)
+        except Exception as e:
+            print("nxu8: switch table dref failed: %s" % e)
+        return ok
+
     def ev_set_proc_options(self, options, confidence):
-        """Accept ``-pnxu16:profile=flat`` style processor options."""
         opts = (options or "").strip()
         if not opts:
             return ida_idp.IDPOPT_OK
