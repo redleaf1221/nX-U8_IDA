@@ -274,10 +274,11 @@ def scan_switch_table(base, insn_ea, idx_reg=None, seg_base=0, limit=256):
             lower = REG_IDX.get("R" + nm[2:])
 
     bound = None
+    lo = _block_start(insn_ea)
     ea = insn_ea
-    for _ in range(12):
+    while True:
         ea = idc.prev_head(ea)
-        if ea == idc.BADADDR:
+        if ea == idc.BADADDR or ea < lo:
             break
         ins = ida_ua.insn_t()
         if ida_ua.decode_insn(ins, ea) <= 0:
@@ -290,8 +291,6 @@ def scan_switch_table(base, insn_ea, idx_reg=None, seg_base=0, limit=256):
                     bound = v + 1
                 break
             continue           # a CMP on some other register: keep looking
-        if name in ("RT", "RTI", "BRK"):
-            break
     # The default target is deliberately not inferred: the conditional branch
     # near the dispatch may be the *in range* branch (BLE to the table load),
     # and setting si.defjump to it would add a wrong edge to the CFG.  The
@@ -556,12 +555,45 @@ def link_switch_tables():
     return n
 
 
+def _block_start(ea, limit=256):
+    """First address of the basic block that contains ea.
+
+    A block starts at a function entry or at an address that some branch
+    targets.  Used instead of a fixed "look N instructions back" window: the
+    dispatch sequence of a switch can have an unrelated branch inside it
+    (fx-991CNX 0x25E40) and can be arbitrarily long, while a fixed window both
+    misses real cases and wanders into unrelated blocks.
+    """
+    f = ida_funcs.get_func(ea)
+    lo = f.start_ea if f is not None else 0
+    cur = ea
+    for _ in range(limit):
+        if cur == lo:
+            return cur
+        for x in idautils.XrefsTo(cur):
+            if x.frm == cur:
+                continue
+            if x.type in (ida_xref.fl_JN, ida_xref.fl_JF,
+                          ida_xref.fl_CN, ida_xref.fl_CF):
+                return cur
+        prev = idc.prev_head(cur)
+        if prev == idc.BADADDR or prev < lo:
+            return cur
+        cur = prev
+    return cur
+
+
 def _find_switch_load(jumpea, table):
-    """Address of the "L ERn, table[ERm]" that indexes this switch table."""
+    """Address of the "L ERn, table[ERm]" that indexes this switch table.
+
+    The load sits in the same basic block as the dispatch, so the search goes
+    back to the block start instead of a fixed number of instructions.
+    """
+    lo = _block_start(jumpea)
     ea = jumpea
-    for _ in range(8):
+    while True:
         ea = idc.prev_head(ea)
-        if ea == idc.BADADDR:
+        if ea == idc.BADADDR or ea < lo:
             return None
         ins = ida_ua.insn_t()
         if ida_ua.decode_insn(ins, ea) <= 0:
@@ -569,8 +601,6 @@ def _find_switch_load(jumpea, table):
         if C.MNEMONICS[ins.itype][0] == "L" and ins[1].type == o_displ \
                 and ins[1].addr == table:
             return ea
-        if C.MNEMONICS[ins.itype][0] in ("B", "BL", "BAL", "RT", "RTI", "BRK"):
-            return None
     return None
 
 
@@ -880,11 +910,21 @@ class nxu8_processor_base(processor_t):
             is_write = bool(feat & (C.CF_CHG1 << i))
             dref = ida_xref.dr_R if is_read else ida_xref.dr_W
             if op.type == o_mem:
-                insn.create_op_data(op.addr, op)
+                # create_op_data forces a data item at the operand address.  Two
+                # cases must not do that:
+                #   * LEA only computes an address; the target is frequently
+                #     code.  fx-991CNX reset+2 is "LEA word_BEE6" while 0xBEE6
+                #     is "MOV ER12,ER0" - the forced '.dw' then blocked the
+                #     fl_F from 0xBEE2, the code never appeared, and the hole
+                #     broke the function tail around it.
+                #   * a target that is already code (a re-analysis pass).
                 if name == "LEA":
                     dref = ida_xref.dr_O
-                elif is_read and is_write:
-                    dref = ida_xref.dr_W
+                else:
+                    if not idc.is_code(idc.get_full_flags(op.addr)):
+                        insn.create_op_data(op.addr, op)
+                    if is_read and is_write:
+                        dref = ida_xref.dr_W
                 insn.add_dref(op.addr, op.offb, dref)
             elif op.type == o_near:
                 # only reference targets that really exist in the code segment:
@@ -1113,13 +1153,23 @@ class nxu8_processor_base(processor_t):
             if op.type == o_near:
                 if seg is None or op.addr < seg.start_ea or op.addr >= seg.end_ea:
                     return -1
-        # speculative conversion only: reject runs of identical words
-        # (fill patterns / tables) and lone words surrounded by data
+        # Speculative conversion ("no code reference reaches this address, the
+        # kernel is just trying the bytes"):
+        #
+        #   * inside a function it is allowed - the kernel uses it to fill a gap
+        #     in a body it is building, and refusing it loses real code (a
+        #     blanket veto on fx-991CNX left 44 holes, several of them plain
+        #     "PUSH LR" prologues);
+        #   * outside a function it is allowed only for a PUSH, because that is
+        #     how some functions are discovered at all - their entry has no
+        #     cref, and a blanket veto cost 162 functions on fx-991CNX;
+        #   * any other byte outside a function is refused: decoding an
+        #     unexplored byte pair nearly always succeeds, so allowing it
+        #     invents instructions inside tables, fonts and fill patterns, which
+        #     is where the dangling "code with no reference at all" came from.
         if no_crefs:
-            raw = ida_bytes.get_bytes(insn.ea, 6)
-            if raw and len(raw) == 6:
-                w0 = raw[0] | (raw[1] << 8)
-                if (raw[2] | (raw[3] << 8)) == w0 and (raw[4] | (raw[5] << 8)) == w0:
+            if ida_funcs.get_func(insn.ea) is None:
+                if C.MNEMONICS[insn.itype][0] != "PUSH":
                     return -1
         return 1
 
@@ -1346,18 +1396,14 @@ class nxu8_processor_base(processor_t):
                         si.elbase = 0
                 except Exception:
                     return 0
-                # The table base is a displacement, not an o_mem operand, so
-                # nothing references it.  Build the table here and then add the
-                # reference: whoever builds the table redefines the items over
-                # its range, and a dref attached inside that range before the
-                # build does not survive.  (ev_create_switch_xrefs is never
-                # called by the kernel for this module, so this is the only
-                # point where the table can be finished in-band.)
-                try:
-                    ida_xref.create_switch_table(insn.ea, si)
-                    ida_xref.add_dref(insn.ea, base, ida_xref.dr_R)
-                except Exception as e:
-                    print("nxu8: switch table link failed at %#x: %s" % (insn.ea, e))
+                # NOTE: the table is deliberately NOT built here.  ev_is_switch
+                # may be called more than once per jump while the kernel settles
+                # on a switch, and building the table from an early, still-wrong
+                # si writes .dw items over whatever that range covers - which is
+                # how fx-999CNCW lost the real code at 0x3FC2A ("BL 0x3441C"
+                # turned into ".dw 0F301h" with no switch left owning it).  The
+                # kernel builds the table itself and link_switch_tables() adds
+                # the reference to it after the analysis is finished.
                 return 1
             if name in ("B", "BL", "BAL", "RT", "RTI", "BRK", "BC"):
                 return 0
