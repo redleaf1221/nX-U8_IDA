@@ -31,6 +31,7 @@ import ida_pro
 import ida_offset
 import ida_segment
 import ida_ua
+import ida_typeinf
 import ida_xref
 import idautils
 import idc
@@ -512,6 +513,63 @@ def find_stkvar_name(pfn, off):
 
 
 
+def promote_branch_targets():
+    """Turn branch/call targets that are still unexplored into code.
+
+    A target of ``B``/``BL``/``Bcond`` is code by definition, but two things
+    keep the kernel from converting it: switch case bodies are only created at
+    the very end of the analysis (so a ``B`` inside one is processed after the
+    code queue drained), and a target that was probed earlier without a cref may
+    have been vetoed by ``ev_is_sane_insn``.  The final analysis pass then
+    converts those bytes into ``dword`` data instead, which permanently blocks
+    them (fx-991CNX 0xAB92, 0xA87C, 0x16138, 0x166A8).
+
+    This pass only *promotes* an address that some instruction already branches
+    to; it never classifies arbitrary bytes, and ``create_insn`` refuses anything
+    the decoder cannot handle.  Runs at AU_FINAL, before the data pass.
+
+    Returns the number of instructions created.
+    """
+    seg = ida_segment.getnseg(0)
+    created = 0
+    for _round in range(4):
+        todo = []
+        ea = seg.start_ea
+        while ea < seg.end_ea:
+            insn = ida_ua.insn_t()
+            if ida_ua.decode_insn(insn, ea) > 0:
+                for i in range(6):
+                    op = insn[i]
+                    if op.type == o_void:
+                        break
+                    if op.type == o_near and seg.start_ea <= op.addr < seg.end_ea \
+                            and not idc.is_code(idc.get_full_flags(op.addr)):
+                        todo.append(op.addr)
+            nxt = idc.next_head(ea, seg.end_ea)
+            if nxt == idc.BADADDR or nxt <= ea:
+                break
+            ea = nxt
+        if not todo:
+            break
+        for tgt in todo:
+            if idc.is_code(idc.get_full_flags(tgt)):
+                continue
+            # the final data pass may already have wrapped it in a dword/array
+            # item; a branch target cannot be data, so unwrap just that address
+            # (only when it decodes - create_insn does the checking)
+            head = ida_bytes.get_item_head(tgt)
+            if head != ida_idaapi_badaddr() and head != tgt:
+                ida_bytes.del_items(head, ida_bytes.DELIT_SIMPLE |
+                                    ida_bytes.DELIT_EXPAND,
+                                    ida_bytes.get_item_size(head))
+            elif ida_bytes.is_unknown(ida_bytes.get_full_flags(tgt)) is False:
+                ida_bytes.del_items(tgt, ida_bytes.DELIT_SIMPLE,
+                                    ida_bytes.get_item_size(tgt))
+            if idc.create_insn(tgt):
+                created += 1
+    return created
+
+
 def link_switch_tables():
     """Give every recognised jump table an incoming data reference.
 
@@ -528,30 +586,30 @@ def link_switch_tables():
     Returns the number of tables linked.
     """
     n = 0
-    for fea in idautils.Functions():
-        f = ida_funcs.get_func(fea)
-        if f is None:
-            continue
-        ea = f.start_ea
-        while ea < f.end_ea:
-            ins = ida_ua.insn_t()
-            if ida_ua.decode_insn(ins, ea) > 0:
-                name = C.MNEMONICS[ins.itype][0]
-                if name in ("B", "BL") and ins[0].type == o_reg:
-                    si = ida_nalt.switch_info_t()
-                    if ida_nalt.get_switch_info(si, ea) \
-                            and si.jumps != ida_idaapi_badaddr():
-                        load = _find_switch_load(ea, si.jumps)
-                        if load is not None:
-                            try:
-                                ida_xref.add_dref(load, si.jumps, ida_xref.dr_R)
-                                n += 1
-                            except Exception:
-                                pass
-            nxt = idc.next_head(ea)
-            if nxt == idc.BADADDR or nxt <= ea:
-                break
-            ea = nxt
+    # Scan the code segment instead of idautils.Functions(): a dispatch can sit
+    # in a tail chunk or outside any function (fx-991CNX 0xA422), and those
+    # tables still need their incoming reference.
+    seg = ida_segment.getnseg(0)
+    ea = seg.start_ea
+    while ea < seg.end_ea:
+        ins = ida_ua.insn_t()
+        if ida_ua.decode_insn(ins, ea) > 0:
+            name = C.MNEMONICS[ins.itype][0]
+            if name in ("B", "BL") and ins[0].type == o_reg:
+                si = ida_nalt.switch_info_t()
+                if ida_nalt.get_switch_info(si, ea) \
+                        and si.jumps != ida_idaapi_badaddr():
+                    load = _find_switch_load(ea, si.jumps)
+                    if load is not None:
+                        try:
+                            ida_xref.add_dref(load, si.jumps, ida_xref.dr_R)
+                            n += 1
+                        except Exception:
+                            pass
+        nxt = idc.next_head(ea, seg.end_ea)
+        if nxt == idc.BADADDR or nxt <= ea:
+            break
+        ea = nxt
     return n
 
 
@@ -753,12 +811,23 @@ class nxu8_processor_base(processor_t):
         if self._tables_linked:
             return 0
         self._tables_linked = True
+        if os.environ.get("NXU8_NO_LINK"):
+            # Diagnostic: measure whether ev_create_switch_xrefs' own dref
+            # survives the kernel's table rebuild, i.e. whether this pass is
+            # still needed at all.
+            return 0
         try:
             n = link_switch_tables()
             if n:
                 print("nxu8: linked %d jump table(s) to their loading insn" % n)
         except Exception as e:
             print("nxu8: link_switch_tables failed: %s" % e)
+        # try:
+        #     n = promote_branch_targets()
+        #     if n:
+        #         print("nxu8: promoted %d branch target(s) to code" % n)
+        # except Exception as e:
+        #     print("nxu8: promote_branch_targets failed: %s" % e)
         return 0
 
     # ---------------- decode ----------------
@@ -871,6 +940,120 @@ class nxu8_processor_base(processor_t):
         return resolve_data_addr(self.memmap, value, d.dsr_kind, d.dsr_value)
 
     # ---------------- emulation / xrefs ----------------
+    def _reg_name(self, reg):
+        if 0 <= reg < len(REG_NAMES):
+            return REG_NAMES[reg]
+        return ""
+
+    def _resolve_call_table(self, insn):
+        """Resolve the compiler's *computed* call table through a register.
+
+        fx-991CNX 0x1781C is the canonical shape::
+
+            CMP   R2, #0Ah
+            BGT   ...
+            SLL   R2, #1
+            MOV   R4, #46h        ; low byte of the base
+            MOV   R5, #2Eh        ; high byte
+            ADD   R4, R2
+            ADDC  R5, #0
+            L     ER4, [ER4]      ; 16 bit entry, segment relative
+            BL    ER4
+
+        The entries are offsets inside the *current* CSR, so the real target is
+        ``(insn_seg << 16) | entry``.  Nothing in the instruction stream says
+        where the table is, which is why neither IDA nor Ghidra recovers it: the
+        base is materialised in registers.  Returns ``(table_ea, targets)``.
+        """
+        if insn[0].type != o_reg:
+            return None
+        reg = insn[0].reg
+        lo = _block_start(insn.ea)
+        seq = []
+        ea = lo
+        while ea < insn.ea:
+            i2 = ida_ua.insn_t()
+            if ida_ua.decode_insn(i2, ea) <= 0:
+                return None
+            seq.append((ea, i2))
+            ea += i2.size
+        if not seq:
+            return None
+
+        # 1. the table load: L ERn, [ERm] with the branch register as target
+        load = None
+        for ea2, i2 in reversed(seq):
+            if C.MNEMONICS[i2.itype][0] != "L":
+                continue
+            if i2[1].type == o_phrase and i2[0].type == o_reg \
+                    and i2[0].reg == reg:
+                load = (ea2, i2)
+                break
+            break                      # the load must be the last L in the block
+        if load is None:
+            return None
+        ptr_name = self._reg_name(load[1][1].reg)
+        if not ptr_name.startswith("ER"):
+            return None
+        er = int(ptr_name[2:])
+
+        # 2. base: MOV R<2k>,#lo + MOV R<2k+1>,#hi, or MOV ERn,#imm16
+        b0 = b1 = None
+        base = None
+        for ea2, i2 in reversed(seq):
+            if ea2 >= load[0]:
+                continue
+            if C.MNEMONICS[i2.itype][0] != "MOV" or i2[1].type != o_imm:
+                continue
+            nm = self._reg_name(i2[0].reg)
+            if nm == "ER%d" % er:
+                base = i2[1].value & 0xFFFF
+                break
+            if not nm.startswith("R"):
+                continue
+            n = int(nm[1:])
+            if (n & ~1) != er:
+                continue
+            if n & 1:
+                b1 = i2[1].value & 0xFF
+            else:
+                b0 = i2[1].value & 0xFF
+            if b0 is not None and b1 is not None:
+                base = (b1 << 8) | b0
+                break
+        if base is None:
+            return None
+
+        # 3. bound: the last "CMP Rx,#n" of the block (the compiler always
+        #    range-checks the index before the indirect call)
+        n = None
+        for ea2, i2 in seq:
+            if C.MNEMONICS[i2.itype][0] == "CMP" and i2[1].type == o_imm:
+                n = (i2[1].value & 0xFF) + 1
+        if n is None or not (1 <= n <= 64):
+            return None
+
+        # 4. read and validate the entries: word, even, inside the image, and
+        #    the segment-relative target must be decodable code
+        seg = insn.ea & ~0xFFFF
+        lim = ida_segment.getseg(insn.ea)
+        if lim is None:
+            return None
+        targets = []
+        for i in range(n):
+            raw = ida_bytes.get_bytes(base + 2 * i, 2)
+            if not raw or len(raw) < 2:
+                return None
+            w = raw[0] | (raw[1] << 8)
+            tgt = seg | w
+            if (tgt & 1) or not (lim.start_ea <= tgt < lim.end_ea):
+                return None
+            if not _plausible_code(self._rd, tgt, lim.end_ea - lim.start_ea,
+                                   steps=8):
+                return None
+            targets.append(tgt)
+        return (base, targets)
+
     def ev_emu_insn(self, insn):
         """Create all cross references for one instruction.
 
@@ -897,6 +1080,9 @@ class nxu8_processor_base(processor_t):
           * stops (B, BAL, RT, RTI, BRK, BC with the undefined condition 0xF)
                                         -> no fl_F
         """
+        if os.environ.get("NXU8_NO_EMU"):
+            return True
+
         feat = C.MNEMONICS[insn.itype][1]
         name = C.MNEMONICS[insn.itype][0]
         nxt = insn.ea + insn.size
@@ -922,7 +1108,7 @@ class nxu8_processor_base(processor_t):
                     dref = ida_xref.dr_O
                 else:
                     if not idc.is_code(idc.get_full_flags(op.addr)):
-                        insn.create_op_data(op.addr, op)
+                        pass  # DIAG create_op_data disabled
                     if is_read and is_write:
                         dref = ida_xref.dr_W
                 insn.add_dref(op.addr, op.offb, dref)
@@ -937,6 +1123,78 @@ class nxu8_processor_base(processor_t):
                     insn.add_cref(op.addr, op.offb, ida_xref.fl_CN)
                 else:
                     insn.add_cref(op.addr, op.offb, ida_xref.fl_JN)
+
+        # BL/B ERn through a *computed* table: the table base is materialised in
+        # registers, so the entries are the only place the targets appear.  This
+        # is an additive pass: it adds refs (and therefore functions), it never
+        # reclassifies or deletes anything.
+        if name in ("BL", "B") and insn[0].type == o_reg:
+            try:
+                tbl = self._resolve_call_table(insn)
+            except Exception:
+                tbl = None
+            if tbl is not None:
+                table, targets = tbl
+                creftype = ida_xref.fl_CN if name == "BL" else ida_xref.fl_JN
+                segbase = (insn.ea >> 16) << 16
+                for i, tgt in enumerate(targets):
+                    entry = table + 2 * i
+                    insn.add_cref(tgt, 0, creftype)
+                    # The item has to exist before a dref can be attached to it:
+                    # "add_dref(from=2E5A): no defined item at 'from'" was the
+                    # last (still undefined) table entry.
+                    try:
+                        if not idc.is_code(idc.get_full_flags(entry)):
+                            ida_bytes.create_data(entry, idc.FF_WORD, 2,
+                                                  ida_idaapi_badaddr())
+                            idc.op_plain_offset(entry, 0, segbase)
+                    except Exception:
+                        pass
+                    try:
+                        ida_xref.add_dref(entry, tgt, ida_xref.dr_O)
+                    except Exception:
+                        pass
+                    # IDA renders a based offset as "target - base"; when the
+                    # base address carries a name (0x10000 is a real function)
+                    # the line reads "handler - sub_10000", which hides the CSR
+                    # semantics.  Spell the entry out the way the manual does:
+                    # 0x<csr>:<16 bit offset>.
+                    try:
+                        idc.set_cmt(entry, "-> 0x%X:%04X" % (tgt >> 16,
+                                                            tgt & 0xFFFF), 1)
+                    except Exception:
+                        pass
+                # The table must be referenced *from* the instruction that reads
+                # it.  add_dref(frm, to, type) - writing it the other way round
+                # (add_dref(table, 0, ...)) put a dref from the table to address
+                # 0: the table then had no incoming reference at all in the GUI
+                # and the vector word at 0 gained a bogus one.
+                try:
+                    ida_xref.add_dref(insn.ea, table, ida_xref.dr_R)
+                except Exception as e:
+                    print("nxu8: cannot reference table %04X from %06X: %s"
+                          % (table, insn.ea, e))
+                try:
+                    idc.set_cmt(insn.ea,
+                                "%s through a computed table at 0x%04X "
+                                "(%d entries, segment-relative; CSR=%d, so the "
+                                "targets are 0x%X:xxxx)"
+                                % (name, table, len(targets), insn.ea >> 16,
+                                   insn.ea >> 16), 1)
+                except Exception:
+                    pass
+            elif name == "BL":
+                # "BL ERn" reuses the current CSR, so the callee always lives in
+                # the instruction's own code segment.  Say so: the register value
+                # alone looks like a bare 16 bit offset.
+                try:
+                    if not ida_bytes.get_cmt(insn.ea, 1):
+                        idc.set_cmt(insn.ea,
+                                    "CSR=%d: target = 0x%X:<%s>"
+                                    % (insn.ea >> 16, insn.ea >> 16,
+                                       self._reg_name(insn[0].reg)), 1)
+                except Exception:
+                    pass
 
         # SWI #n jumps to the handler stored in the vector table
         if name == "SWI" and insn[0].type == o_imm:
@@ -974,6 +1232,10 @@ class nxu8_processor_base(processor_t):
             name = C.COND_MNEM[C.COND_NAMES[cond]]
         else:
             name = C.MNEMONICS[insn.itype][0]
+        # No size suffix: the manual defines one "L"/"ST" mnemonic and puts the
+        # width in the register operand (R=1, ER=2, XR=4, QR=8 bytes), which is
+        # also how the vendor assembler spells it.  "L ER4,[ER4]" is therefore a
+        # 16 bit load by the operand, not by any suffix.
         ctx.out_line(name, ida_lines.COLOR_INSN)
         # pad to 8 characters like IDA does
         pad = 8 - len(name)
@@ -1105,9 +1367,49 @@ class nxu8_processor_base(processor_t):
         """
         return 0
 
+    @staticmethod
+    def _struct_member_at(head, delta):
+        """Name of the struct member (or member+offset) at head + delta.
+
+        IDA's out_name_expr renders a member only when the operand points at the
+        item start, so an access to SFR_ScreenVRAM.alpha_sign would otherwise
+        degrade to a bare address.
+        """
+        tif = ida_typeinf.tinfo_t()
+        try:
+            if not ida_nalt.get_tinfo(tif, head) or not tif.is_struct():
+                return None
+            idx, udm = tif.get_udm_by_offset(delta * 8)
+            if udm is None:
+                return None
+            off = udm.offset // 8
+            if off == delta:
+                return udm.name
+            if off < delta < off + udm.size // 8:
+                return "%s+0x%X" % (udm.name, delta - off)
+        except Exception:
+            # never let operand printing die: a bare address is an acceptable
+            # fallback, an empty operand is not
+            return None
+        return None
+
     def _print_mem(self, ctx, op, addr):
         """Print a memory address, keeping the bus visible (C:code / D:data)."""
         if addr >= C.DATA_BASE:
+            # a struct member reads better than a raw address, and IDA will not
+            # render one for us when the operand is not the item start
+            head = ida_bytes.get_item_head(addr)
+            if head != ida_idaapi_badaddr() and head != addr:
+                head_name = ida_name.get_name(head)
+                member = None
+                if head_name:
+                    try:
+                        member = self._struct_member_at(head, addr - head)
+                    except Exception:
+                        member = None
+                if member:
+                    ctx.out_line(head_name + "." + member, ida_lines.COLOR_DNAME)
+                    return True
             # named data (e.g. from tags.json) wins over the numeric form
             if ida_name.get_name(addr):
                 r = ctx.out_name_expr(op, addr, ida_idaapi_badaddr())

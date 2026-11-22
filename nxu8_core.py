@@ -687,19 +687,32 @@ def _decode_one(raw, ea, memmap):
         if mode == 0x7 and (n4 & 7) == 0:
             return mk("PUSH", [Op(K.QR, reg=n4, size=8)], 2)
         if mode == 0x8:
+            # register_list = { a, p, s, l } in bits 0..3 (manual pattern
+            # "1111_lepa_1000").  For POP the list means:
+            #   bit0 a = EA
+            #   bit1 p = PC + CSR   <- this is the return (CasioEmuMsvc
+            #                          OP_POPL: "if (value & 2) reg_pc = Pop16()")
+            #   bit2 s = PSW
+            #   bit3 l = LR + LCSR
+            # The compiler's non-leaf epilogue is "PUSH LR ... POP PC": it
+            # saves the link and returns through the stack.  Treating bit1 as
+            # LR (as this table used to) turned every such return into a plain
+            # "POP LR" that fell through into the next function.
             ops = []
             if n4 & 1:
                 ops.append(Op(K.EA, size=2))
             if n4 & 2:
-                ops.append(Op(K.LR, size=3))
+                ops.append(Op(K.PC, size=3))
             if n4 & 4:
                 ops.append(Op(K.PSW, size=1))
             if n4 & 8:
-                ops.append(Op(K.PC, size=3))
+                ops.append(Op(K.LR, size=3))
             if ops:
                 return mk("POP", ops, 2)
             return None
         if mode == 0xC:
+            # same list for PUSH, but the exception side is pushed:
+            #   bit1 e = ECSR + ELR, bit2 = EPSW, bit3 l = LR + LCSR
             ops = []
             if n4 & 1:
                 ops.append(Op(K.EA, size=2))

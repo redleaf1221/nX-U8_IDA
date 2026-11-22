@@ -150,6 +150,28 @@ loader 默认写 `auto`（按 ROM 大小选），processor 也可从 netnode
 **0** 个；`tools/ida_cref_audit.py` 对全部 56185 条指令逐条核对 cref 模型，
 零违规。CW/999CNCW/880BTG/ES PLUS 同样为零违规。
 
+### 3.6.1 那些 `.dd` 大块是谁造的：IDA 自己，不是我们，也关不掉
+
+`0x100` 处 `dword_100`（696 字节）、`0x3BC` 处 1316 字节、`0xAA84` 处 840 字节……
+这些“把整块未探索字节变成一个 dword 数组”的项，一度被怀疑是 loader/processor
+或 `ev_emu_insn` 造的。实测排除：
+
+* 把 8 KB 全是 `0xFF`、**一条代码都没有**的镜像喂给本 loader，`0x100` 处照样出现
+  `data dword size=2048`——与本固件的任何代码无关，是 IDA 的“未知字节 → 数据”通病；
+* `NXU8_CLEAR_AF` 逐个试过 `AF_UNK`、`AF_FINAL`、`AF_JUMPTBL`、`AF_JFUNC`、
+  `AF_PROCPTR`、`AF_MEMFUNC`、`AF_NULLSUB`：这些块**一个都没变**（`AF_FINAL` 关掉
+  只会让 `ev_auto_queue_empty(AU_FINAL)` 不再触发，从而丢掉 §4.6 的跳转表 link）；
+* `NXU8_NO_EMU=1`、关掉 `create_op_data`、关掉 `coagulate_data` 也都无效。
+
+所以不要再为它跟 IDA 打架。它唯一的实际影响是：如果 IDA 先做了这一步、**之后**才
+从跳转表 case 里发现某个 `B` 的目标落在这些块里（`0xA80A` 的 `B 0xAB92` 就是这样，
+`0xAB92` 落在 `dword_AA84+0x10E`），那个目标就成不了代码。这与解码器无关，源头的
+顺序由内核决定。
+
+顺带记一笔排查方法上的坑：在 idalib 里用 `ida_idp.IDB_Hooks` 的
+`adding_items`/`item_added` 去抓“谁创建的项”**收不到任何事件**（`create_data`
+明明成功返回，钩子一次都不回调），所以那条路走不通；判断只能靠变量对照实验。
+
 
 
 ## 3.7 DSR 前缀：折叠进下一条指令
@@ -270,7 +292,47 @@ dref、给 `o_near` 建 cref，而跳转表的基址是 `L ER0, 0x5D4A[ER0]` 里
 索引读取（表项全部解得成代码、且有越界检查、直接喂给 `B ERn`），于是由它给
 `si.jumps` 补一条 `dr_R`。其余 `[reg+disp]` 一律不建引用，§4.7 有说明。
 
-## 4.7 引用规则一览（哪类操作数产生哪种 ref）
+### 4.6.2 计算跳转表的 dref 方向写反了（真 bug，已修）
+
+第二种表形态（`CMP` 越界 + `SLL` + `MOV` 拼基址 + `L ER4,[ER4]` + `BL ER4`）由
+`_resolve_call_table` 解析，解析成功后会给每个表项建 `op_plain_offset` + `dr_O`，
+并从**取表那条指令**指向表基址补一条 `dr_R`。最后一句话一度写成了：
+
+```python
+ida_xref.add_dref(table, 0, ida_xref.dr_O)     # 反了，而且目标是地址 0
+```
+
+`add_dref(frm, to, type)` 的第一个参数是**从**、第二个是**到**。这一行实际做了两件
+错事：表没有入引用（GUI 里 `calc_class_dispatch_table` 看起来没人用，导航栏里也
+搜不到使用者），同时地址 0（向量表里的 `sp_init`）平白多了一条引用。表现非常像
+“IDA 把我们的 dref 覆盖掉了”，但内核什么都没做——它压根没被创建过。写成
+`add_dref(insn.ea, table, dr_R)` 之后，`XrefsTo(表基址, XREF_DATA)` 立刻有值，
+并且**经过完整分析（含 `AF_FINAL`/`AF_JUMPTBL` 全开）和存盘重开都还在**。
+
+`tools/dump_table.py` 可以逐项核对某张表：它应该是一串**独立的 2 字节项**、每项
+`is_off` 且带 `dr_O`，而不是一个大的数组项：
+
+```
+002E46 data word size=2 off calc_class_dispatch_table val=709E
+002E48 data word size=2 off                            val=70AE   ...
+```
+
+### 4.6.3 `link_switch_tables()` 还需要吗：需要，实测
+
+这个 AU_FINAL 的后处理只做一件事——给每个已成型的 `switch_info` 补一条
+`add_dref(load, si.jumps, dr_R)`。它和 `ev_create_switch_xrefs` 里那段代码**重复**，
+所以一度怀疑是历史残留。关掉它（`NXU8_NO_LINK=1`）重建同一个固件，用
+`tools/link_audit.py` 数一下：
+
+| | 有入引用的表 |
+|---|---|
+| `link_switch_tables()` 跑 | **11/11** |
+| `NXU8_NO_LINK=1` | **0/11** |
+
+结论：`ev_create_switch_xrefs` 里补的 dref 会被内核随后重建跳转表时**清掉**，
+只有 AU_FINAL 之后再补的能留下来。这个 pass 不是残留，删了表就重新变成“没人引用”。
+
+
 
 这张表是 `ev_emu_insn` 的 contract，`tools/ida_cref_audit.py` 按同一份判定逐条核对
 （判定函数从 `nxu8_ida` 导入，两边不可能各写一套）。
@@ -281,7 +343,7 @@ dref、给 `o_near` 建 cref，而跳转表的基址是 `L ER0, 0x5D4A[ER0]` 里
 | `REG_BIT`（`Rn.bit`） | `o_reg`+bit | 无 | 寄存器位 |
 | `IMM` | `o_imm` | 无 | 是值不是地址 |
 | `MEM_EA` / `MEM_EA_INC`（`[EA]`/`[EA+]`） | `o_phrase` | 无 | 寄存器间接 |
-| `MEM_ER`（`[ERn]`） | `o_phrase` | 无 | 寄存器间接 |
+| `MEM_ER`（`[ERn]`） | `o_phrase` | 无；**已确认的计算跳转表**由 `_resolve_call_table` 从取表指令指向表基址补 `dr_R` | 见 §4.6.2 |
 | `MEM_DADR`（直接地址） | `o_mem` | `dr_R`/`dr_W`，`LEA` 时 `dr_O` | 走 `resolve_data_addr`，ROM 窗口内的落到代码段 |
 | `MEM_BIT`（`Dadr.bit`） | `o_mem` | `dr_R`/`dr_W` | 同上 |
 | `MEM_DISP16_ER`（`[ERn+disp]`） | `o_displ` | 一般不建；**已确认的 switch 表由 `ev_is_switch` 给 `si.jumps` 补 `dr_R`** | `0x20[ER0]` 是成员偏移、`0x5D4A[ER0]` 是表基址，指令层面分不出来，所以不做全局猜测（见 §4.6.1） |
@@ -383,12 +445,21 @@ python tools\run_ida.py _fw\fx-991CNX_VerC.bin tools\apply_tags.py
 | `tools/abi_probe2.py` | 从真实代码统计帧指针用法（`[FP+disp]` 基址、序言形态） |
 | `tools/ida_dump.py` | 导出列表（`NXU8_DUMP`/`NXU8_START`/`NXU8_END`/`NXU8_SWEEP`） |
 | `tools/ida_verify.py` | 打印段/函数/入口/xref/`[BP]`/`[FP]` 抽样 |
-| `tools/apply_tags.py` | 导入 tags.json（RAM 变量名 + 注释） |
+| `tools/sym_sources.py` | 符号来源解析：`.DCL` / `.TRG` / `labels.txt` / `tags.json`（无 IDA 依赖） |
+| `tools/sym_emu_sfr.py` | 从 CasioEmuMsvc 源码刮 `MMURegion::Setup` 的 SFR 表 |
+| `tools/sfr_report.py` | 三种 SFR 命名来源与 ROM 实际访问的对账表 |
+| `tools/sym_plan.py` | 合并四个来源、决定冲突优先级，产出 `symbols/plan-*.json` |
+| `tools/apply_symbols.py` | 把 plan 写进 IDA（默认 dry-run，`--apply` 才动数据库） |
 | `tools/check_core.py` | 离线解码覆盖率 + 与第三方 `_disas.txt` 的差异统计 |
 | `tools/cmp_listing.py` | IDA 列表 vs 第三方 `_disas.txt` 的逐条对比 |
 | `tools/disas_txt.py` | 第三方 `_disas.txt` 解析器 |
 | `tools/extract_formats.py` | 从两本手册抽取 Instruction Format 位域表（交叉核对用） |
 | `tools/formats_u8.json`、`formats_u16.json` | 上述抽取结果 |
+
+## 7.4 符号填充（名字从哪来、冲突怎么定）
+
+见 §8.5。
+
 
 ## 7.5 已实现的 processor_t 钩子
 
@@ -493,6 +564,15 @@ if seg_base:
 有效性检查。另外回溯找越界检查时**不能因中间一个无关的 `B` 就停**（`0x25E40` 就是这种），
 且 `CMP` 必须比较索引寄存器本身。
 
+**④ 计算跳转表的 dref 写反了方向。** `add_dref(frm, to, type)` 被写成
+`add_dref(table, 0, dr_O)`：表没有入引用，地址 0 反倒多一条。详见 §4.6.2。
+**⑤ 符号填充把 33 项的表建成了一个 66 字节的数组项。**
+`ida_bytes.create_data(0x303C, FF_WORD, 66)` 不是“建 33 个 word”，而是建**一个**
+“33 元素的 word 数组”项：没有逐项偏移、没有逐项引用、GUI 里也点不进任何一项。
+`apply_symbols.py` 现在对 `count`+`elem: u16` 的表**逐项**建 2 字节项，再逐项
+`op_plain_offset(entry, 0, 0x10000)` + `dr_O`（本次重建：`entry items 44/44, offsets 44`）。
+
+
 ### 8.2 解码器必须用穷举测试，不能用线性扫描
 
 线性扫描（`decode_buffer`）有个致命缺点：**一处解不出就整体错位 2 字节**，之后每条记录
@@ -524,6 +604,13 @@ if seg_base:
 因此不可能掩盖任何解码问题；它必须在 `AU_FINAL`（`type == 200`）时跑，因为 IDA 在分析
 末期才建跳转表，之前 3000 多次 `ev_auto_queue_empty` 里都还没有 switch info。
 
+还试过第二个：`promote_branch_targets()`，把“被 `B/BL/Bcond` 直接引用但仍不是代码”
+的地址从数据块里解出来建指令。它确实修好了几个点（`0xAB92`），但**没有解决真问题**，
+作者已注释掉。原因是那些看起来“没被发现”的地址大多不是分支目标，而是**未解析出来的
+表的表项**（`0x16138` = 表 `0x317E` 的第 7 项，`0x166A8` 出现在 `0x329A`）；而剩下的
+分支目标之所以不是代码，是 §3.6.1 的“IDA 先铺数据、后认跳转表 case”的顺序问题，不是
+解码器漏了什么。用一个 pass 去补救它，等于把“表没解析出来”这件事藏起来。
+
 ### 8.4 与第三方 `_disas.txt` 的差异
 
 都属于**第三方与手册不符**或纯格式差异，按用户要求以手册为准：
@@ -536,5 +623,77 @@ if seg_base:
 - 向量表 256 字节：本实现按手册当数据，第三方按线性扫描当指令；
 - DSR 前缀：本实现折叠进后续指令（`L ER0, R10:[EA+]`），第三方单独输出
   `DSR<- R10` 一行。
+
+### 8.5 符号填充：四个来源、一个优先级、版本陷阱
+
+数据库里的名字来自四个**互不依赖**的来源，由 `tools/sym_plan.py` 合并成
+`symbols/plan-fx-991CNX_VerC.json`（可审阅、可复现），再由
+`tools/apply_symbols.py` 写入。优先级（高者胜）：
+
+| 优先级 | 来源 | 内容 |
+|---|---|---|
+| 40 | `tags_new.json`（社区，`FUN_rom_*`/`LAB_rom_*`/`DAT_ram_*`） | 函数名 + 参数表 + 位级注释；**就是在这颗 ROM 上研究出来的** |
+| 30 | `ML620906.DCL`（Casio 标注版） | SFR 寄存器名、位名、读写掩码、18 个中断槽名 |
+| 25 | `labels.txt`（CasioEmuMsvc 工具链） | 代码标签 |
+| 20 | CasioEmuMsvc `MMURegion::Setup(addr,size,"Peripheral/NAME")` | DCL 没写的寄存器：LCD 控制器 0xF030-0xF03F、显存 0xF800、BCD 0xF400、UART、Port1 |
+
+两个坑，都是先踩到才发现：
+
+1. **两个 `ML620906.DCL` 互相矛盾**。`u8dev/` 里那份是 LAPIS 原厂通用件（寄存器按字合并：
+   `0xF004=FCON23`、`0xF00A=FSTAT`、`0xF040=EXICON01`，47 个向量）；工作区根目录那份是
+   Casio 专用件（`0xF004=SEGCON`、`0xF00A=FCON`、`0xF040=KID`，18 个向量）。
+   **判据是 ROM 自己的热度**：引用最多的两个 SFR 是 0xF040(8 次)/0xF046(9 次)，在 Casio
+   版里是键盘 KID/KOD，在 LAPIS 版里是外部中断配置——键盘扫描寄存器才是计算器固件最热的。
+   Emulator 也把 0xF040 叫 `Keyboard/KI`，两份独立证据一致 → **采用 Casio 版**。
+   另外槽位 0x12 的处理函数内部调用 `System_TimerHandler`（tags 给的注释），也与 Casio 版
+   “0x12 = TM0INT” 吻合。
+
+2. **`labels.txt` 是 VerF 的，不是 VerC 的**。证据：它的 `_start` 在 0x946A，而 VerC 的复位
+   向量是 0x93FE、**VerF 的复位向量正好是 0x946A**。直接套用会把 64 个标签里的 48 个落到
+   函数中间。现在的做法是按**代码字节唯一匹配**把 VerF 地址翻译到 VerC（16 字节窗口，不行
+   再退到 8），翻译不到或匹配不唯一的直接丢弃；翻译后仍落在函数中间、且离函数头 >4 字节的
+   也丢弃（那只是“某个跳转目标”，不能证明它是函数入口）。结果 64 个用了 49 个，与 tags
+   的 `strcpy_nn`/`memmove_nn`/`_memset_n` 等**逐个对上**，反过来验证了翻译是对的。
+
+向量槽的处理也改了：**不再用 DCL 给“看起来像代码”的槽起外设名**。实测 128 个槽里只有 4 个
+指向真代码（0x02 reset、0x04 brk、0x12、0x82 swi1），17 个共享 0x93EC 的 `RTI` 桩，
+107 个指向数据。所以：
+
+- 0x80-0xFF 按体系结构固定叫 `vec_swi0..63`（DCL `SWI_VECTOR 00080H,000FFH`）；
+- 0x08-0x2A 这 18 个 DCL 有定义的槽按 Casio 表命名（`vec_wdtint`、`vec_xi0int`…），
+  注释写明 “N slots share the stub 0x93EC”；
+- 其余 42 个槽只叫 `vec_XX`，不再假装知道它是哪个外设；
+- **处理函数一律不从向量槽取名**——17 个槽指向同一个桩，按哪个外设命名都是错的。
+
+SFR 区（0x0100F000-0x0100FFFF）现在有 112 个名字，含 DCL 的位名与读写掩码注释：
+
+```
+100F00A SFR_FCON    bits: [0]XTM0 [1]XTM1 [4]SYSC0..2  access: --RW 0x73/0x73
+100F031 SFR_ScreenDSPCON0   [0:1]LMD [2]BSON [4]SDR [5]CDR
+100F400 BCDCMD      100F480 BCDREGA (96 bit BCD accumulator)
+100F800 SFR_ScreenVRAM  .ds 800h        ← 一整块，不是 2048 行 db
+```
+
+显存（0xF800 起 0x800 字节）做成**一个数组**。依据：emulator 的
+`RowBufferSize() = (N_ROW+1)*ROW_SIZE = 64*32`（HW_CLASSWIZ），tags 里也写
+`uint8_t[0x800]`。代价是 **IDA 不允许给数组内部的地址起名字**，所以 5 个
+`SFR_Screen{Alpha,STO,Down,Up,Pause}Sign` 只能折进数组注释：
+
+```
+Row 0 doubles as the status indicator row:
++0x00 S, +0x01 A, +0x03 STO, +0x11 down, +0x12 up, +0x15 pause
+```
+
+`apply_symbols.py` 会把这 5 个报成 “inside SFR_ScreenVRAM (+0x11), kept only in the
+region comment”，而不是静默失败。试过用 struct（给每个指示灯一个成员）来两全，**放弃了：
+弄个 type 出来比数组更丑**。
+
+DCL `[MMAP]` 把 0x0FE00-0x0FFFF 标成 TEST，但它落在 2KB 显存内部（= 第 55..63 行），
+既不能单独建区、也没有任何代码/名字指向“TEST”语义，**因此不单独建模**。
+
+例外的那一个处理函数：槽 0x12 的目标 0x93EE 是**唯一**一个独占目标的槽（其余 17 个共享
+0x93EC 的 `RTI` 桩），所以允许按槽命名 → `tm0int_handler`，注释写明“Casio DCL: slot 0x12
+= TM0INT；body 调 System_TimerHandler；但它用 `POP PC` 收尾不是 `RTI`”。规则本身是通用的：
+**只有 `targets[目标] == 1` 时才用槽名命名处理函数**。
 
 

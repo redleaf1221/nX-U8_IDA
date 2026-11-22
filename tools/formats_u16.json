@@ -1,0 +1,4116 @@
+{
+ "pdf": "C:\\LAPIS\\LEXIDE\\Doc\\FEUL-U16-100-INST-03.pdf",
+ "tag": "u16",
+ "records": [
+  {
+   "page": 87,
+   "mnemonic": "ADD",
+   "op1": "ERn",
+   "op2": "ERm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "F",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "m",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "6",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1111nnnnmmmm0110",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 89,
+   "mnemonic": "ADD",
+   "op1": "Rn",
+   "op2": "Rm #imm8",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "8",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "1",
+     "lo": 11,
+     "hi": 11
+    },
+    {
+     "tok": "n",
+     "lo": 9,
+     "hi": 10
+    },
+    {
+     "tok": "n",
+     "lo": 7,
+     "hi": 8
+    },
+    {
+     "tok": "m",
+     "lo": 5,
+     "hi": 6
+    },
+    {
+     "tok": "imm8",
+     "lo": 3,
+     "hi": 4
+    },
+    {
+     "tok": "1",
+     "lo": 0,
+     "hi": 2
+    }
+   ],
+   "bitpat0": "10001nnnnmmimm8imm8111",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 91,
+   "mnemonic": "ADDC",
+   "op1": "Rn",
+   "op2": "Rm #imm8",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "6",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "8",
+     "lo": 11,
+     "hi": 11
+    },
+    {
+     "tok": "n",
+     "lo": 9,
+     "hi": 10
+    },
+    {
+     "tok": "n",
+     "lo": 7,
+     "hi": 8
+    },
+    {
+     "tok": "m",
+     "lo": 5,
+     "hi": 6
+    },
+    {
+     "tok": "imm8",
+     "lo": 3,
+     "hi": 4
+    },
+    {
+     "tok": "6",
+     "lo": 0,
+     "hi": 2
+    }
+   ],
+   "bitpat0": "01108nnnnmmimm8imm8666",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 93,
+   "mnemonic": "B",
+   "op1": "Cadr",
+   "op2": "",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "F",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "Cadr[19:16]",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "0",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "0",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1111Cadr[19:16]Cadr[19:16]Cadr[19:16]Cadr[19:16]00000000",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 96,
+   "mnemonic": "BC Bcond",
+   "op1": "Radr cond",
+   "op2": "Radr",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "C",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "condition",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "(Radr",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "–NextPC)>>1",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1100conditionconditionconditioncondition(Radr(Radr(Radr(Radr–NextPC)>>1–NextPC)>>1–NextPC)>>1–NextPC)>>1",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 101,
+   "mnemonic": "CMP",
+   "op1": "Rn",
+   "op2": "Rm #imm8",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "7",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "8",
+     "lo": 11,
+     "hi": 11
+    },
+    {
+     "tok": "n",
+     "lo": 9,
+     "hi": 10
+    },
+    {
+     "tok": "n",
+     "lo": 7,
+     "hi": 8
+    },
+    {
+     "tok": "m",
+     "lo": 5,
+     "hi": 6
+    },
+    {
+     "tok": "imm8",
+     "lo": 3,
+     "hi": 4
+    },
+    {
+     "tok": "7",
+     "lo": 0,
+     "hi": 2
+    }
+   ],
+   "bitpat0": "01118nnnnmmimm8imm8777",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 105,
+   "mnemonic": "DAS",
+   "op1": "Rn",
+   "op2": "",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "8",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "3",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "F",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1000nnnn00111111",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 118,
+   "mnemonic": "LEA",
+   "op1": "Dadr [ERm ] Disp16[ERm]",
+   "op2": "",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "F",
+     "lo": 15,
+     "hi": 15
+    },
+    {
+     "tok": "F",
+     "lo": 14,
+     "hi": 14
+    },
+    {
+     "tok": "F",
+     "lo": 12,
+     "hi": 13
+    },
+    {
+     "tok": "0",
+     "lo": 11,
+     "hi": 11
+    },
+    {
+     "tok": "0",
+     "lo": 10,
+     "hi": 10
+    },
+    {
+     "tok": "0",
+     "lo": 9,
+     "hi": 9
+    },
+    {
+     "tok": "m",
+     "lo": 7,
+     "hi": 8
+    },
+    {
+     "tok": "m",
+     "lo": 5,
+     "hi": 6
+    },
+    {
+     "tok": "0",
+     "lo": 4,
+     "hi": 4
+    },
+    {
+     "tok": "C",
+     "lo": 3,
+     "hi": 3
+    },
+    {
+     "tok": "B",
+     "lo": 2,
+     "hi": 2
+    },
+    {
+     "tok": "A",
+     "lo": 0,
+     "hi": 1
+    }
+   ],
+   "bitpat0": "FFFF000mmmm0CBAA",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 118,
+   "mnemonic": "LEA",
+   "op1": "Dadr",
+   "op2": "",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "F",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "0",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "0",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "C",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1111000000001100",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 118,
+   "mnemonic": "LEA",
+   "op1": "Disp16[ERm]",
+   "op2": "",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "F",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "0",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "m",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "B",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "11110000mmmm1011",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 120,
+   "mnemonic": "MOV",
+   "op1": "CQRn",
+   "op2": ": [EA]",
+   "dsr": true,
+   "word0": [
+    {
+     "tok": "F",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "6",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "D",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1111nnnn01101101",
+   "word1": "",
+   "prefix_raw": "<word>"
+  },
+  {
+   "page": 120,
+   "mnemonic": "MOV",
+   "op1": "CQRn",
+   "op2": "[EA+]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "F",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "7",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "D",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1111nnnn01111101",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 120,
+   "mnemonic": "MOV",
+   "op1": "CQRn",
+   "op2": ":[EA+]",
+   "dsr": true,
+   "word0": [
+    {
+     "tok": "F",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "7",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "D",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1111nnnn01111101",
+   "word1": "",
+   "prefix_raw": "<word>"
+  },
+  {
+   "page": 125,
+   "mnemonic": "MOV",
+   "op1": "ELR",
+   "op2": "ERm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "A",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "m",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "0",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "D",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1010mmmm00001101",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 127,
+   "mnemonic": "MOV",
+   "op1": "ERn",
+   "op2": "ELR",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "A",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "0",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "5",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1010nnnn00000101",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 129,
+   "mnemonic": "MOV",
+   "op1": "ERn",
+   "op2": "#imm7",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "E",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "0",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "imm7",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1110nnnn0000imm7imm7imm7imm7",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 131,
+   "mnemonic": "MOV",
+   "op1": ": [EA]",
+   "op2": "CERm",
+   "dsr": true,
+   "word0": [
+    {
+     "tok": "F",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "m",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "A",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "D",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1111mmmm10101101",
+   "word1": "",
+   "prefix_raw": "<word>"
+  },
+  {
+   "page": 131,
+   "mnemonic": "MOV",
+   "op1": "[EA+]",
+   "op2": "CERm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "F",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "m",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "B",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "D",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1111mmmm10111101",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 131,
+   "mnemonic": "MOV",
+   "op1": ": [EA+]",
+   "op2": "CERm",
+   "dsr": true,
+   "word0": [
+    {
+     "tok": "F",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "m",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "B",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "D",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1111mmmm10111101",
+   "word1": "",
+   "prefix_raw": "<word>"
+  },
+  {
+   "page": 135,
+   "mnemonic": "MOV",
+   "op1": "PSW",
+   "op2": "Rm #unsigned8",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "A",
+     "lo": 15,
+     "hi": 15
+    },
+    {
+     "tok": "E",
+     "lo": 13,
+     "hi": 14
+    },
+    {
+     "tok": "9",
+     "lo": 11,
+     "hi": 12
+    },
+    {
+     "tok": "0",
+     "lo": 7,
+     "hi": 10
+    },
+    {
+     "tok": "m",
+     "lo": 5,
+     "hi": 6
+    },
+    {
+     "tok": "unsigned8",
+     "lo": 3,
+     "hi": 4
+    },
+    {
+     "tok": "B",
+     "lo": 0,
+     "hi": 2
+    }
+   ],
+   "bitpat0": "AEE990000mmunsigned8unsigned8BBB",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 135,
+   "mnemonic": "MOV",
+   "op1": "PSW",
+   "op2": "Rm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "A",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "0",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "m",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "B",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "10100000mmmm1011",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 137,
+   "mnemonic": "MOV",
+   "op1": "Rn",
+   "op2": "ECSR",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "A",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "0",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "7",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1010nnnn00000111",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 139,
+   "mnemonic": "MOV",
+   "op1": "Rn",
+   "op2": "PSW",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "A",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "0",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "3",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1010nnnn00000011",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 141,
+   "mnemonic": "MOV",
+   "op1": "SP",
+   "op2": "ERm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "A",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "1",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "m",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "A",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "10100001mmmm1010",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 143,
+   "mnemonic": "NEG",
+   "op1": "Rn",
+   "op2": "",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "8",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "5",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "F",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1000nnnn01011111",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 145,
+   "mnemonic": "OR",
+   "op1": "Rn",
+   "op2": "Rm #imm8",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "3",
+     "lo": 15,
+     "hi": 15
+    },
+    {
+     "tok": "8",
+     "lo": 13,
+     "hi": 14
+    },
+    {
+     "tok": "n",
+     "lo": 11,
+     "hi": 12
+    },
+    {
+     "tok": "n",
+     "lo": 7,
+     "hi": 10
+    },
+    {
+     "tok": "m",
+     "lo": 5,
+     "hi": 6
+    },
+    {
+     "tok": "imm8",
+     "lo": 3,
+     "hi": 4
+    },
+    {
+     "tok": "3",
+     "lo": 0,
+     "hi": 2
+    }
+   ],
+   "bitpat0": "388nnnnnnmmimm8imm8333",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 153,
+   "mnemonic": "RB",
+   "op1": "Rn.bit_offset",
+   "op2": "",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "A",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "0",
+     "lo": 7,
+     "hi": 7
+    },
+    {
+     "tok": "bit",
+     "lo": 4,
+     "hi": 6
+    },
+    {
+     "tok": "2",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1010nnnn0bitbitbit0010",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 162,
+   "mnemonic": "SRA",
+   "op1": "Rn",
+   "op2": "Rm #width",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "9",
+     "lo": 15,
+     "hi": 15
+    },
+    {
+     "tok": "8",
+     "lo": 13,
+     "hi": 14
+    },
+    {
+     "tok": "n",
+     "lo": 11,
+     "hi": 12
+    },
+    {
+     "tok": "n",
+     "lo": 9,
+     "hi": 10
+    },
+    {
+     "tok": "0",
+     "lo": 7,
+     "hi": 8
+    },
+    {
+     "tok": "m",
+     "lo": 5,
+     "hi": 6
+    },
+    {
+     "tok": "width",
+     "lo": 3,
+     "hi": 4
+    },
+    {
+     "tok": "E",
+     "lo": 2,
+     "hi": 2
+    },
+    {
+     "tok": "E",
+     "lo": 0,
+     "hi": 1
+    }
+   ],
+   "bitpat0": "988nnnn00mmwidthwidthEEE",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 162,
+   "mnemonic": "SRA",
+   "op1": "Rn",
+   "op2": "#width",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "9",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "0",
+     "lo": 7,
+     "hi": 7
+    },
+    {
+     "tok": "width",
+     "lo": 4,
+     "hi": 6
+    },
+    {
+     "tok": "E",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1001nnnn0widthwidthwidth1110",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 164,
+   "mnemonic": "SRLC",
+   "op1": "Rn",
+   "op2": "Rm #width",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "9",
+     "lo": 15,
+     "hi": 15
+    },
+    {
+     "tok": "8",
+     "lo": 13,
+     "hi": 14
+    },
+    {
+     "tok": "n",
+     "lo": 11,
+     "hi": 12
+    },
+    {
+     "tok": "n",
+     "lo": 9,
+     "hi": 10
+    },
+    {
+     "tok": "0",
+     "lo": 7,
+     "hi": 8
+    },
+    {
+     "tok": "m",
+     "lo": 5,
+     "hi": 6
+    },
+    {
+     "tok": "width",
+     "lo": 3,
+     "hi": 4
+    },
+    {
+     "tok": "D",
+     "lo": 2,
+     "hi": 2
+    },
+    {
+     "tok": "D",
+     "lo": 0,
+     "hi": 1
+    }
+   ],
+   "bitpat0": "988nnnn00mmwidthwidthDDD",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 164,
+   "mnemonic": "SRLC",
+   "op1": "Rn",
+   "op2": "#width",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "9",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "0",
+     "lo": 7,
+     "hi": 7
+    },
+    {
+     "tok": "width",
+     "lo": 4,
+     "hi": 6
+    },
+    {
+     "tok": "D",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1001nnnn0widthwidthwidth1101",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 169,
+   "mnemonic": "ST",
+   "op1": "Rn",
+   "op2": ": [EA]",
+   "dsr": true,
+   "word0": [
+    {
+     "tok": "9",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "3",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "1",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1001nnnn00110001",
+   "word1": "",
+   "prefix_raw": "<word>"
+  },
+  {
+   "page": 169,
+   "mnemonic": "ST",
+   "op1": "Rn",
+   "op2": "[EA+]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "9",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "5",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "1",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1001nnnn01010001",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 169,
+   "mnemonic": "ST",
+   "op1": "Rn",
+   "op2": ":[EA+]",
+   "dsr": true,
+   "word0": [
+    {
+     "tok": "9",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "5",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "1",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1001nnnn01010001",
+   "word1": "",
+   "prefix_raw": "<word>"
+  },
+  {
+   "page": 169,
+   "mnemonic": "ST",
+   "op1": "Rn",
+   "op2": "[ERm]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "9",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "m",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "1",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1001nnnnmmmm0001",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 169,
+   "mnemonic": "ST",
+   "op1": "Rn",
+   "op2": ":[ERm]",
+   "dsr": true,
+   "word0": [
+    {
+     "tok": "9",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "m",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "1",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1001nnnnmmmm0001",
+   "word1": "",
+   "prefix_raw": "<word>"
+  },
+  {
+   "page": 169,
+   "mnemonic": "ST",
+   "op1": "Rn",
+   "op2": "Disp16[ERm]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "9",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "m",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "9",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1001nnnnmmmm1001",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 169,
+   "mnemonic": "ST",
+   "op1": "Rn",
+   "op2": ":Disp16[ERm]",
+   "dsr": true,
+   "word0": [
+    {
+     "tok": "9",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "m",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "9",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1001nnnnmmmm1001",
+   "word1": "",
+   "prefix_raw": "<word>"
+  },
+  {
+   "page": 169,
+   "mnemonic": "ST",
+   "op1": "Rn",
+   "op2": "Disp6[BP]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "D",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "1",
+     "lo": 7,
+     "hi": 7
+    },
+    {
+     "tok": "0",
+     "lo": 6,
+     "hi": 6
+    },
+    {
+     "tok": "Disp6",
+     "lo": 0,
+     "hi": 5
+    }
+   ],
+   "bitpat0": "1101nnnn10Disp6Disp6Disp6Disp6Disp6Disp6",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 169,
+   "mnemonic": "ST",
+   "op1": "Rn",
+   "op2": ":Disp6[BP]",
+   "dsr": true,
+   "word0": [
+    {
+     "tok": "D",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "1",
+     "lo": 7,
+     "hi": 7
+    },
+    {
+     "tok": "0",
+     "lo": 6,
+     "hi": 6
+    },
+    {
+     "tok": "Disp6",
+     "lo": 0,
+     "hi": 5
+    }
+   ],
+   "bitpat0": "1101nnnn10Disp6Disp6Disp6Disp6Disp6Disp6",
+   "word1": "",
+   "prefix_raw": "<word>"
+  },
+  {
+   "page": 169,
+   "mnemonic": "ST",
+   "op1": "Rn",
+   "op2": "Disp6[FP]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "D",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "1",
+     "lo": 7,
+     "hi": 7
+    },
+    {
+     "tok": "1",
+     "lo": 6,
+     "hi": 6
+    },
+    {
+     "tok": "Disp6",
+     "lo": 0,
+     "hi": 5
+    }
+   ],
+   "bitpat0": "1101nnnn11Disp6Disp6Disp6Disp6Disp6Disp6",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 169,
+   "mnemonic": "ST",
+   "op1": "Rn",
+   "op2": ":Disp6[FP]",
+   "dsr": true,
+   "word0": [
+    {
+     "tok": "D",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "1",
+     "lo": 7,
+     "hi": 7
+    },
+    {
+     "tok": "1",
+     "lo": 6,
+     "hi": 6
+    },
+    {
+     "tok": "Disp6",
+     "lo": 0,
+     "hi": 5
+    }
+   ],
+   "bitpat0": "1101nnnn11Disp6Disp6Disp6Disp6Disp6Disp6",
+   "word1": "",
+   "prefix_raw": "<word>"
+  },
+  {
+   "page": 169,
+   "mnemonic": "ST",
+   "op1": "Rn",
+   "op2": "Dadr",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "9",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "1",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "1",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1001nnnn00010001",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 169,
+   "mnemonic": "ST",
+   "op1": "Rn",
+   "op2": ": Dadr",
+   "dsr": true,
+   "word0": [
+    {
+     "tok": "9",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "1",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "1",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1001nnnn00010001",
+   "word1": "",
+   "prefix_raw": "<word>"
+  },
+  {
+   "page": 171,
+   "mnemonic": "SUB",
+   "op1": "Rn",
+   "op2": "Rm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "8",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "m",
+     "lo": 4,
+     "hi": 7
+    },
+    {
+     "tok": "8",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1000nnnnmmmm1000",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 175,
+   "mnemonic": "TB",
+   "op1": "Rn.bit",
+   "op2": "",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "A",
+     "lo": 12,
+     "hi": 15
+    },
+    {
+     "tok": "n",
+     "lo": 8,
+     "hi": 11
+    },
+    {
+     "tok": "0",
+     "lo": 7,
+     "hi": 7
+    },
+    {
+     "tok": "bit",
+     "lo": 4,
+     "hi": 6
+    },
+    {
+     "tok": "1",
+     "lo": 0,
+     "hi": 3
+    }
+   ],
+   "bitpat0": "1010nnnn0bitbitbit0001",
+   "word1": "",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "#imm8",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "0001_nnnn_iiii_iiii",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "0001_nnnn_iiii_iiii0001_nnnn_iiii_iiii0001_nnnn_iiii_iiii0001_nnnn_iiii_iiii0001_nnnn_iiii_iiii0001_nnnn_iiii_iiii0001_nnnn_iiii_iiii0001_nnnn_iiii_iiii0001_nnnn_iiii_iiii0001_nnnn_iiii_iiii0001_nnnn_iiii_iiii0001_nnnn_iiii_iiii0001_nnnn_iiii_iiii0001_nnnn_iiii_iiii0001_nnnn_iiii_iiii0001_nnnn_iiii_iiii",
+   "word1": "0001_nnnn_iiii_iiii",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "ADD",
+   "op1": "ERn",
+   "op2": "ERm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_nnn0_mmm0_0110",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_nnn0_mmm0_01101111_nnn0_mmm0_01101111_nnn0_mmm0_01101111_nnn0_mmm0_01101111_nnn0_mmm0_01101111_nnn0_mmm0_01101111_nnn0_mmm0_01101111_nnn0_mmm0_01101111_nnn0_mmm0_01101111_nnn0_mmm0_01101111_nnn0_mmm0_01101111_nnn0_mmm0_01101111_nnn0_mmm0_01101111_nnn0_mmm0_01101111_nnn0_mmm0_01101111_nnn0_mmm0_0110",
+   "word1": "1111_nnn0_mmm0_0110",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "ADD",
+   "op1": "ERn",
+   "op2": "#imm7",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1110_nnn0_1iii_iiii",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1110_nnn0_1iii_iiii1110_nnn0_1iii_iiii1110_nnn0_1iii_iiii1110_nnn0_1iii_iiii1110_nnn0_1iii_iiii1110_nnn0_1iii_iiii1110_nnn0_1iii_iiii1110_nnn0_1iii_iiii1110_nnn0_1iii_iiii1110_nnn0_1iii_iiii1110_nnn0_1iii_iiii1110_nnn0_1iii_iiii1110_nnn0_1iii_iiii1110_nnn0_1iii_iiii1110_nnn0_1iii_iiii1110_nnn0_1iii_iiii",
+   "word1": "1110_nnn0_1iii_iiii",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "ADDC",
+   "op1": "Rn",
+   "op2": "Rm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1000_nnnn_mmmm_0110",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1000_nnnn_mmmm_01101000_nnnn_mmmm_01101000_nnnn_mmmm_01101000_nnnn_mmmm_01101000_nnnn_mmmm_01101000_nnnn_mmmm_01101000_nnnn_mmmm_01101000_nnnn_mmmm_01101000_nnnn_mmmm_01101000_nnnn_mmmm_01101000_nnnn_mmmm_01101000_nnnn_mmmm_01101000_nnnn_mmmm_01101000_nnnn_mmmm_01101000_nnnn_mmmm_01101000_nnnn_mmmm_0110",
+   "word1": "1000_nnnn_mmmm_0110",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "ADDC",
+   "op1": "Rn",
+   "op2": "#imm8",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "0110_nnnn_iiii_iiii",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "0110_nnnn_iiii_iiii0110_nnnn_iiii_iiii0110_nnnn_iiii_iiii0110_nnnn_iiii_iiii0110_nnnn_iiii_iiii0110_nnnn_iiii_iiii0110_nnnn_iiii_iiii0110_nnnn_iiii_iiii0110_nnnn_iiii_iiii0110_nnnn_iiii_iiii0110_nnnn_iiii_iiii0110_nnnn_iiii_iiii0110_nnnn_iiii_iiii0110_nnnn_iiii_iiii0110_nnnn_iiii_iiii0110_nnnn_iiii_iiii",
+   "word1": "0110_nnnn_iiii_iiii",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "AND",
+   "op1": "Rn",
+   "op2": "Rm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1000_nnnn_mmmm_0010",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1000_nnnn_mmmm_00101000_nnnn_mmmm_00101000_nnnn_mmmm_00101000_nnnn_mmmm_00101000_nnnn_mmmm_00101000_nnnn_mmmm_00101000_nnnn_mmmm_00101000_nnnn_mmmm_00101000_nnnn_mmmm_00101000_nnnn_mmmm_00101000_nnnn_mmmm_00101000_nnnn_mmmm_00101000_nnnn_mmmm_00101000_nnnn_mmmm_00101000_nnnn_mmmm_00101000_nnnn_mmmm_0010",
+   "word1": "1000_nnnn_mmmm_0010",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "AND",
+   "op1": "Rn",
+   "op2": "#imm8",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "0010_nnnn_iiii_iiii",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "0010_nnnn_iiii_iiii0010_nnnn_iiii_iiii0010_nnnn_iiii_iiii0010_nnnn_iiii_iiii0010_nnnn_iiii_iiii0010_nnnn_iiii_iiii0010_nnnn_iiii_iiii0010_nnnn_iiii_iiii0010_nnnn_iiii_iiii0010_nnnn_iiii_iiii0010_nnnn_iiii_iiii0010_nnnn_iiii_iiii0010_nnnn_iiii_iiii0010_nnnn_iiii_iiii0010_nnnn_iiii_iiii0010_nnnn_iiii_iiii",
+   "word1": "0010_nnnn_iiii_iiii",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "CMP",
+   "op1": "Rn",
+   "op2": "Rm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1000_nnnn_mmmm_0111",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1000_nnnn_mmmm_01111000_nnnn_mmmm_01111000_nnnn_mmmm_01111000_nnnn_mmmm_01111000_nnnn_mmmm_01111000_nnnn_mmmm_01111000_nnnn_mmmm_01111000_nnnn_mmmm_01111000_nnnn_mmmm_01111000_nnnn_mmmm_01111000_nnnn_mmmm_01111000_nnnn_mmmm_01111000_nnnn_mmmm_01111000_nnnn_mmmm_01111000_nnnn_mmmm_01111000_nnnn_mmmm_0111",
+   "word1": "1000_nnnn_mmmm_0111",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "CMP",
+   "op1": "Rn",
+   "op2": "#imm8",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "0111_nnnn_iiii_iiii",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "0111_nnnn_iiii_iiii0111_nnnn_iiii_iiii0111_nnnn_iiii_iiii0111_nnnn_iiii_iiii0111_nnnn_iiii_iiii0111_nnnn_iiii_iiii0111_nnnn_iiii_iiii0111_nnnn_iiii_iiii0111_nnnn_iiii_iiii0111_nnnn_iiii_iiii0111_nnnn_iiii_iiii0111_nnnn_iiii_iiii0111_nnnn_iiii_iiii0111_nnnn_iiii_iiii0111_nnnn_iiii_iiii0111_nnnn_iiii_iiii",
+   "word1": "0111_nnnn_iiii_iiii",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "CMPC",
+   "op1": "Rn",
+   "op2": "Rm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1000_nnnn_mmmm_0101",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1000_nnnn_mmmm_01011000_nnnn_mmmm_01011000_nnnn_mmmm_01011000_nnnn_mmmm_01011000_nnnn_mmmm_01011000_nnnn_mmmm_01011000_nnnn_mmmm_01011000_nnnn_mmmm_01011000_nnnn_mmmm_01011000_nnnn_mmmm_01011000_nnnn_mmmm_01011000_nnnn_mmmm_01011000_nnnn_mmmm_01011000_nnnn_mmmm_01011000_nnnn_mmmm_01011000_nnnn_mmmm_0101",
+   "word1": "1000_nnnn_mmmm_0101",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "CMPC",
+   "op1": "Rn",
+   "op2": "#imm8",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "0101_nnnn_iiii_iiii",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "0101_nnnn_iiii_iiii0101_nnnn_iiii_iiii0101_nnnn_iiii_iiii0101_nnnn_iiii_iiii0101_nnnn_iiii_iiii0101_nnnn_iiii_iiii0101_nnnn_iiii_iiii0101_nnnn_iiii_iiii0101_nnnn_iiii_iiii0101_nnnn_iiii_iiii0101_nnnn_iiii_iiii0101_nnnn_iiii_iiii0101_nnnn_iiii_iiii0101_nnnn_iiii_iiii0101_nnnn_iiii_iiii0101_nnnn_iiii_iiii",
+   "word1": "0101_nnnn_iiii_iiii",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "MOV",
+   "op1": "ERn",
+   "op2": "ERm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_nnn0_mmm0_0101",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_nnn0_mmm0_01011111_nnn0_mmm0_01011111_nnn0_mmm0_01011111_nnn0_mmm0_01011111_nnn0_mmm0_01011111_nnn0_mmm0_01011111_nnn0_mmm0_01011111_nnn0_mmm0_01011111_nnn0_mmm0_01011111_nnn0_mmm0_01011111_nnn0_mmm0_01011111_nnn0_mmm0_01011111_nnn0_mmm0_01011111_nnn0_mmm0_01011111_nnn0_mmm0_01011111_nnn0_mmm0_0101",
+   "word1": "1111_nnn0_mmm0_0101",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "MOV",
+   "op1": "ERn",
+   "op2": "#imm7",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1110_nnn0_0iii_iiii",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1110_nnn0_0iii_iiii1110_nnn0_0iii_iiii1110_nnn0_0iii_iiii1110_nnn0_0iii_iiii1110_nnn0_0iii_iiii1110_nnn0_0iii_iiii1110_nnn0_0iii_iiii1110_nnn0_0iii_iiii1110_nnn0_0iii_iiii1110_nnn0_0iii_iiii1110_nnn0_0iii_iiii1110_nnn0_0iii_iiii1110_nnn0_0iii_iiii1110_nnn0_0iii_iiii1110_nnn0_0iii_iiii1110_nnn0_0iii_iiii",
+   "word1": "1110_nnn0_0iii_iiii",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "MOV",
+   "op1": "Rn",
+   "op2": "Rm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1000_nnnn_mmmm_0000",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1000_nnnn_mmmm_00001000_nnnn_mmmm_00001000_nnnn_mmmm_00001000_nnnn_mmmm_00001000_nnnn_mmmm_00001000_nnnn_mmmm_00001000_nnnn_mmmm_00001000_nnnn_mmmm_00001000_nnnn_mmmm_00001000_nnnn_mmmm_00001000_nnnn_mmmm_00001000_nnnn_mmmm_00001000_nnnn_mmmm_00001000_nnnn_mmmm_00001000_nnnn_mmmm_00001000_nnnn_mmmm_0000",
+   "word1": "1000_nnnn_mmmm_0000",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "MOV",
+   "op1": "Rn",
+   "op2": "#imm8",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "0000_nnnn_iiii_iiii",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "0000_nnnn_iiii_iiii0000_nnnn_iiii_iiii0000_nnnn_iiii_iiii0000_nnnn_iiii_iiii0000_nnnn_iiii_iiii0000_nnnn_iiii_iiii0000_nnnn_iiii_iiii0000_nnnn_iiii_iiii0000_nnnn_iiii_iiii0000_nnnn_iiii_iiii0000_nnnn_iiii_iiii0000_nnnn_iiii_iiii0000_nnnn_iiii_iiii0000_nnnn_iiii_iiii0000_nnnn_iiii_iiii0000_nnnn_iiii_iiii",
+   "word1": "0000_nnnn_iiii_iiii",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "OR",
+   "op1": "Rn",
+   "op2": "Rm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1000_nnnn_mmmm_0011",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1000_nnnn_mmmm_00111000_nnnn_mmmm_00111000_nnnn_mmmm_00111000_nnnn_mmmm_00111000_nnnn_mmmm_00111000_nnnn_mmmm_00111000_nnnn_mmmm_00111000_nnnn_mmmm_00111000_nnnn_mmmm_00111000_nnnn_mmmm_00111000_nnnn_mmmm_00111000_nnnn_mmmm_00111000_nnnn_mmmm_00111000_nnnn_mmmm_00111000_nnnn_mmmm_00111000_nnnn_mmmm_0011",
+   "word1": "1000_nnnn_mmmm_0011",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "OR",
+   "op1": "Rn",
+   "op2": "#imm8",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "0011_nnnn_iiii_iiii",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "0011_nnnn_iiii_iiii0011_nnnn_iiii_iiii0011_nnnn_iiii_iiii0011_nnnn_iiii_iiii0011_nnnn_iiii_iiii0011_nnnn_iiii_iiii0011_nnnn_iiii_iiii0011_nnnn_iiii_iiii0011_nnnn_iiii_iiii0011_nnnn_iiii_iiii0011_nnnn_iiii_iiii0011_nnnn_iiii_iiii0011_nnnn_iiii_iiii0011_nnnn_iiii_iiii0011_nnnn_iiii_iiii0011_nnnn_iiii_iiii",
+   "word1": "0011_nnnn_iiii_iiii",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "XOR",
+   "op1": "Rn",
+   "op2": "Rm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1000_nnnn_mmmm_0100",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1000_nnnn_mmmm_01001000_nnnn_mmmm_01001000_nnnn_mmmm_01001000_nnnn_mmmm_01001000_nnnn_mmmm_01001000_nnnn_mmmm_01001000_nnnn_mmmm_01001000_nnnn_mmmm_01001000_nnnn_mmmm_01001000_nnnn_mmmm_01001000_nnnn_mmmm_01001000_nnnn_mmmm_01001000_nnnn_mmmm_01001000_nnnn_mmmm_01001000_nnnn_mmmm_01001000_nnnn_mmmm_0100",
+   "word1": "1000_nnnn_mmmm_0100",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "XOR",
+   "op1": "Rn",
+   "op2": "#imm8",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "0100_nnnn_iiii_iiii",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "0100_nnnn_iiii_iiii0100_nnnn_iiii_iiii0100_nnnn_iiii_iiii0100_nnnn_iiii_iiii0100_nnnn_iiii_iiii0100_nnnn_iiii_iiii0100_nnnn_iiii_iiii0100_nnnn_iiii_iiii0100_nnnn_iiii_iiii0100_nnnn_iiii_iiii0100_nnnn_iiii_iiii0100_nnnn_iiii_iiii0100_nnnn_iiii_iiii0100_nnnn_iiii_iiii0100_nnnn_iiii_iiii0100_nnnn_iiii_iiii",
+   "word1": "0100_nnnn_iiii_iiii",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "CMP",
+   "op1": "ERn",
+   "op2": "ERm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_nnn0_mmm0_0111",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_nnn0_mmm0_01111111_nnn0_mmm0_01111111_nnn0_mmm0_01111111_nnn0_mmm0_01111111_nnn0_mmm0_01111111_nnn0_mmm0_01111111_nnn0_mmm0_01111111_nnn0_mmm0_01111111_nnn0_mmm0_01111111_nnn0_mmm0_01111111_nnn0_mmm0_01111111_nnn0_mmm0_01111111_nnn0_mmm0_01111111_nnn0_mmm0_01111111_nnn0_mmm0_01111111_nnn0_mmm0_0111",
+   "word1": "1111_nnn0_mmm0_0111",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "SUB",
+   "op1": "Rn",
+   "op2": "Rm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1000_nnnn_mmmm_1000",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1000_nnnn_mmmm_10001000_nnnn_mmmm_10001000_nnnn_mmmm_10001000_nnnn_mmmm_10001000_nnnn_mmmm_10001000_nnnn_mmmm_10001000_nnnn_mmmm_10001000_nnnn_mmmm_10001000_nnnn_mmmm_10001000_nnnn_mmmm_10001000_nnnn_mmmm_10001000_nnnn_mmmm_10001000_nnnn_mmmm_10001000_nnnn_mmmm_10001000_nnnn_mmmm_10001000_nnnn_mmmm_1000",
+   "word1": "1000_nnnn_mmmm_1000",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "SUBC",
+   "op1": "Rn",
+   "op2": "Rm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1000_nnnn_mmmm_1001",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1000_nnnn_mmmm_10011000_nnnn_mmmm_10011000_nnnn_mmmm_10011000_nnnn_mmmm_10011000_nnnn_mmmm_10011000_nnnn_mmmm_10011000_nnnn_mmmm_10011000_nnnn_mmmm_10011000_nnnn_mmmm_10011000_nnnn_mmmm_10011000_nnnn_mmmm_10011000_nnnn_mmmm_10011000_nnnn_mmmm_10011000_nnnn_mmmm_10011000_nnnn_mmmm_10011000_nnnn_mmmm_1001",
+   "word1": "1000_nnnn_mmmm_1001",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "#width",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nnnn_0www_1010",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1001_nnnn_0www_10101001_nnnn_0www_10101001_nnnn_0www_10101001_nnnn_0www_10101001_nnnn_0www_10101001_nnnn_0www_10101001_nnnn_0www_10101001_nnnn_0www_10101001_nnnn_0www_10101001_nnnn_0www_10101001_nnnn_0www_10101001_nnnn_0www_10101001_nnnn_0www_10101001_nnnn_0www_10101001_nnnn_0www_10101001_nnnn_0www_1010",
+   "word1": "1001_nnnn_0www_1010",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "SLLC",
+   "op1": "Rn",
+   "op2": "Rm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1000_nnnn_mmmm_1011",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1000_nnnn_mmmm_10111000_nnnn_mmmm_10111000_nnnn_mmmm_10111000_nnnn_mmmm_10111000_nnnn_mmmm_10111000_nnnn_mmmm_10111000_nnnn_mmmm_10111000_nnnn_mmmm_10111000_nnnn_mmmm_10111000_nnnn_mmmm_10111000_nnnn_mmmm_10111000_nnnn_mmmm_10111000_nnnn_mmmm_10111000_nnnn_mmmm_10111000_nnnn_mmmm_10111000_nnnn_mmmm_1011",
+   "word1": "1000_nnnn_mmmm_1011",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "SLLC",
+   "op1": "Rn",
+   "op2": "#width",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nnnn_0www_1011",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1001_nnnn_0www_10111001_nnnn_0www_10111001_nnnn_0www_10111001_nnnn_0www_10111001_nnnn_0www_10111001_nnnn_0www_10111001_nnnn_0www_10111001_nnnn_0www_10111001_nnnn_0www_10111001_nnnn_0www_10111001_nnnn_0www_10111001_nnnn_0www_10111001_nnnn_0www_10111001_nnnn_0www_10111001_nnnn_0www_10111001_nnnn_0www_1011",
+   "word1": "1001_nnnn_0www_1011",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "SRA",
+   "op1": "Rn",
+   "op2": "Rm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1000_nnnn_mmmm_1110",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1000_nnnn_mmmm_11101000_nnnn_mmmm_11101000_nnnn_mmmm_11101000_nnnn_mmmm_11101000_nnnn_mmmm_11101000_nnnn_mmmm_11101000_nnnn_mmmm_11101000_nnnn_mmmm_11101000_nnnn_mmmm_11101000_nnnn_mmmm_11101000_nnnn_mmmm_11101000_nnnn_mmmm_11101000_nnnn_mmmm_11101000_nnnn_mmmm_11101000_nnnn_mmmm_11101000_nnnn_mmmm_1110",
+   "word1": "1000_nnnn_mmmm_1110",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "SRA",
+   "op1": "Rn",
+   "op2": "#width",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nnnn_0www_1110",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1001_nnnn_0www_11101001_nnnn_0www_11101001_nnnn_0www_11101001_nnnn_0www_11101001_nnnn_0www_11101001_nnnn_0www_11101001_nnnn_0www_11101001_nnnn_0www_11101001_nnnn_0www_11101001_nnnn_0www_11101001_nnnn_0www_11101001_nnnn_0www_11101001_nnnn_0www_11101001_nnnn_0www_11101001_nnnn_0www_11101001_nnnn_0www_1110",
+   "word1": "1001_nnnn_0www_1110",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "SRL",
+   "op1": "Rn",
+   "op2": "Rm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1000_nnnn_mmmm_1100",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1000_nnnn_mmmm_11001000_nnnn_mmmm_11001000_nnnn_mmmm_11001000_nnnn_mmmm_11001000_nnnn_mmmm_11001000_nnnn_mmmm_11001000_nnnn_mmmm_11001000_nnnn_mmmm_11001000_nnnn_mmmm_11001000_nnnn_mmmm_11001000_nnnn_mmmm_11001000_nnnn_mmmm_11001000_nnnn_mmmm_11001000_nnnn_mmmm_11001000_nnnn_mmmm_11001000_nnnn_mmmm_1100",
+   "word1": "1000_nnnn_mmmm_1100",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "SRL",
+   "op1": "Rn",
+   "op2": "#width",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nnnn_0www_1100",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1001_nnnn_0www_11001001_nnnn_0www_11001001_nnnn_0www_11001001_nnnn_0www_11001001_nnnn_0www_11001001_nnnn_0www_11001001_nnnn_0www_11001001_nnnn_0www_11001001_nnnn_0www_11001001_nnnn_0www_11001001_nnnn_0www_11001001_nnnn_0www_11001001_nnnn_0www_11001001_nnnn_0www_11001001_nnnn_0www_11001001_nnnn_0www_1100",
+   "word1": "1001_nnnn_0www_1100",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "SRLC",
+   "op1": "Rn",
+   "op2": "Rm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1000_nnnn_mmmm_1101",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1000_nnnn_mmmm_11011000_nnnn_mmmm_11011000_nnnn_mmmm_11011000_nnnn_mmmm_11011000_nnnn_mmmm_11011000_nnnn_mmmm_11011000_nnnn_mmmm_11011000_nnnn_mmmm_11011000_nnnn_mmmm_11011000_nnnn_mmmm_11011000_nnnn_mmmm_11011000_nnnn_mmmm_11011000_nnnn_mmmm_11011000_nnnn_mmmm_11011000_nnnn_mmmm_11011000_nnnn_mmmm_1101",
+   "word1": "1000_nnnn_mmmm_1101",
+   "prefix_raw": ""
+  },
+  {
+   "page": 179,
+   "mnemonic": "SRLC",
+   "op1": "Rn",
+   "op2": "#width",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nnnn_0www_1101",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1001_nnnn_0www_11011001_nnnn_0www_11011001_nnnn_0www_11011001_nnnn_0www_11011001_nnnn_0www_11011001_nnnn_0www_11011001_nnnn_0www_11011001_nnnn_0www_11011001_nnnn_0www_11011001_nnnn_0www_11011001_nnnn_0www_11011001_nnnn_0www_11011001_nnnn_0www_11011001_nnnn_0www_11011001_nnnn_0www_11011001_nnnn_0www_1101",
+   "word1": "1001_nnnn_0www_1101",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "[EA+]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nnn0_0101_0010",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1001_nnn0_0101_00101001_nnn0_0101_00101001_nnn0_0101_00101001_nnn0_0101_00101001_nnn0_0101_00101001_nnn0_0101_00101001_nnn0_0101_00101001_nnn0_0101_00101001_nnn0_0101_00101001_nnn0_0101_00101001_nnn0_0101_00101001_nnn0_0101_00101001_nnn0_0101_00101001_nnn0_0101_00101001_nnn0_0101_00101001_nnn0_0101_0010",
+   "word1": "1001_nnn0_0101_0010",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "[ERm]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nnn0_mmm0_0010",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1001_nnn0_mmm0_00101001_nnn0_mmm0_00101001_nnn0_mmm0_00101001_nnn0_mmm0_00101001_nnn0_mmm0_00101001_nnn0_mmm0_00101001_nnn0_mmm0_00101001_nnn0_mmm0_00101001_nnn0_mmm0_00101001_nnn0_mmm0_00101001_nnn0_mmm0_00101001_nnn0_mmm0_00101001_nnn0_mmm0_00101001_nnn0_mmm0_00101001_nnn0_mmm0_00101001_nnn0_mmm0_0010",
+   "word1": "1001_nnn0_mmm0_0010",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "Disp16[ERm]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1010_nnn0_mmm0_1000",
+     "lo": 8,
+     "hi": 15
+    },
+    {
+     "tok": "DDDD_DDDD_DDDD_DDDD",
+     "lo": 0,
+     "hi": 7
+    }
+   ],
+   "bitpat0": "1010_nnn0_mmm0_10001010_nnn0_mmm0_10001010_nnn0_mmm0_10001010_nnn0_mmm0_10001010_nnn0_mmm0_10001010_nnn0_mmm0_10001010_nnn0_mmm0_10001010_nnn0_mmm0_1000DDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDD",
+   "word1": "1010_nnn0_mmm0_1000 DDDD_DDDD_DDDD_DDDD",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "Disp6[BP]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1011_nnn0_00DD_DDDD",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1011_nnn0_00DD_DDDD1011_nnn0_00DD_DDDD1011_nnn0_00DD_DDDD1011_nnn0_00DD_DDDD1011_nnn0_00DD_DDDD1011_nnn0_00DD_DDDD1011_nnn0_00DD_DDDD1011_nnn0_00DD_DDDD1011_nnn0_00DD_DDDD1011_nnn0_00DD_DDDD1011_nnn0_00DD_DDDD1011_nnn0_00DD_DDDD1011_nnn0_00DD_DDDD1011_nnn0_00DD_DDDD1011_nnn0_00DD_DDDD1011_nnn0_00DD_DDDD",
+   "word1": "1011_nnn0_00DD_DDDD",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "Disp6[FP]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1011_nnn0_01DD_DDDD",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1011_nnn0_01DD_DDDD1011_nnn0_01DD_DDDD1011_nnn0_01DD_DDDD1011_nnn0_01DD_DDDD1011_nnn0_01DD_DDDD1011_nnn0_01DD_DDDD1011_nnn0_01DD_DDDD1011_nnn0_01DD_DDDD1011_nnn0_01DD_DDDD1011_nnn0_01DD_DDDD1011_nnn0_01DD_DDDD1011_nnn0_01DD_DDDD1011_nnn0_01DD_DDDD1011_nnn0_01DD_DDDD1011_nnn0_01DD_DDDD1011_nnn0_01DD_DDDD",
+   "word1": "1011_nnn0_01DD_DDDD",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "Dadr",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nnn0_0001_0010",
+     "lo": 8,
+     "hi": 15
+    },
+    {
+     "tok": "DDDD_DDDD_DDDD_DDDD",
+     "lo": 0,
+     "hi": 7
+    }
+   ],
+   "bitpat0": "1001_nnn0_0001_00101001_nnn0_0001_00101001_nnn0_0001_00101001_nnn0_0001_00101001_nnn0_0001_00101001_nnn0_0001_00101001_nnn0_0001_00101001_nnn0_0001_0010DDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDD",
+   "word1": "1001_nnn0_0001_0010 DDDD_DDDD_DDDD_DDDD",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "Rn",
+   "op2": "[EA]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nnnn_0011_0000",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1001_nnnn_0011_00001001_nnnn_0011_00001001_nnnn_0011_00001001_nnnn_0011_00001001_nnnn_0011_00001001_nnnn_0011_00001001_nnnn_0011_00001001_nnnn_0011_00001001_nnnn_0011_00001001_nnnn_0011_00001001_nnnn_0011_00001001_nnnn_0011_00001001_nnnn_0011_00001001_nnnn_0011_00001001_nnnn_0011_00001001_nnnn_0011_0000",
+   "word1": "1001_nnnn_0011_0000",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "[EA+]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nnnn_0101_0000",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1001_nnnn_0101_00001001_nnnn_0101_00001001_nnnn_0101_00001001_nnnn_0101_00001001_nnnn_0101_00001001_nnnn_0101_00001001_nnnn_0101_00001001_nnnn_0101_00001001_nnnn_0101_00001001_nnnn_0101_00001001_nnnn_0101_00001001_nnnn_0101_00001001_nnnn_0101_00001001_nnnn_0101_00001001_nnnn_0101_00001001_nnnn_0101_0000",
+   "word1": "1001_nnnn_0101_0000",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "[ERm]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nnnn_mmm0_0000",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1001_nnnn_mmm0_00001001_nnnn_mmm0_00001001_nnnn_mmm0_00001001_nnnn_mmm0_00001001_nnnn_mmm0_00001001_nnnn_mmm0_00001001_nnnn_mmm0_00001001_nnnn_mmm0_00001001_nnnn_mmm0_00001001_nnnn_mmm0_00001001_nnnn_mmm0_00001001_nnnn_mmm0_00001001_nnnn_mmm0_00001001_nnnn_mmm0_00001001_nnnn_mmm0_00001001_nnnn_mmm0_0000",
+   "word1": "1001_nnnn_mmm0_0000",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "Disp16[ERm]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nnnn_mmm0_1000",
+     "lo": 8,
+     "hi": 15
+    },
+    {
+     "tok": "DDDD_DDDD_DDDD_DDDD",
+     "lo": 0,
+     "hi": 7
+    }
+   ],
+   "bitpat0": "1001_nnnn_mmm0_10001001_nnnn_mmm0_10001001_nnnn_mmm0_10001001_nnnn_mmm0_10001001_nnnn_mmm0_10001001_nnnn_mmm0_10001001_nnnn_mmm0_10001001_nnnn_mmm0_1000DDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDD",
+   "word1": "1001_nnnn_mmm0_1000 DDDD_DDDD_DDDD_DDDD",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "Disp6[BP]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1101_nnnn_00DD_DDDD",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1101_nnnn_00DD_DDDD1101_nnnn_00DD_DDDD1101_nnnn_00DD_DDDD1101_nnnn_00DD_DDDD1101_nnnn_00DD_DDDD1101_nnnn_00DD_DDDD1101_nnnn_00DD_DDDD1101_nnnn_00DD_DDDD1101_nnnn_00DD_DDDD1101_nnnn_00DD_DDDD1101_nnnn_00DD_DDDD1101_nnnn_00DD_DDDD1101_nnnn_00DD_DDDD1101_nnnn_00DD_DDDD1101_nnnn_00DD_DDDD1101_nnnn_00DD_DDDD",
+   "word1": "1101_nnnn_00DD_DDDD",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "Disp6[FP]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1101_nnnn_01DD_DDDD",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1101_nnnn_01DD_DDDD1101_nnnn_01DD_DDDD1101_nnnn_01DD_DDDD1101_nnnn_01DD_DDDD1101_nnnn_01DD_DDDD1101_nnnn_01DD_DDDD1101_nnnn_01DD_DDDD1101_nnnn_01DD_DDDD1101_nnnn_01DD_DDDD1101_nnnn_01DD_DDDD1101_nnnn_01DD_DDDD1101_nnnn_01DD_DDDD1101_nnnn_01DD_DDDD1101_nnnn_01DD_DDDD1101_nnnn_01DD_DDDD1101_nnnn_01DD_DDDD",
+   "word1": "1101_nnnn_01DD_DDDD",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "Dadr",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nnnn_0001_0000",
+     "lo": 8,
+     "hi": 15
+    },
+    {
+     "tok": "DDDD_DDDD_DDDD_DDDD",
+     "lo": 0,
+     "hi": 7
+    }
+   ],
+   "bitpat0": "1001_nnnn_0001_00001001_nnnn_0001_00001001_nnnn_0001_00001001_nnnn_0001_00001001_nnnn_0001_00001001_nnnn_0001_00001001_nnnn_0001_00001001_nnnn_0001_0000DDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDD",
+   "word1": "1001_nnnn_0001_0000 DDDD_DDDD_DDDD_DDDD",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "XRn",
+   "op2": "[EA]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nn00_0011_0100",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1001_nn00_0011_01001001_nn00_0011_01001001_nn00_0011_01001001_nn00_0011_01001001_nn00_0011_01001001_nn00_0011_01001001_nn00_0011_01001001_nn00_0011_01001001_nn00_0011_01001001_nn00_0011_01001001_nn00_0011_01001001_nn00_0011_01001001_nn00_0011_01001001_nn00_0011_01001001_nn00_0011_01001001_nn00_0011_0100",
+   "word1": "1001_nn00_0011_0100",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "[EA+]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nn00_0101_0100",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1001_nn00_0101_01001001_nn00_0101_01001001_nn00_0101_01001001_nn00_0101_01001001_nn00_0101_01001001_nn00_0101_01001001_nn00_0101_01001001_nn00_0101_01001001_nn00_0101_01001001_nn00_0101_01001001_nn00_0101_01001001_nn00_0101_01001001_nn00_0101_01001001_nn00_0101_01001001_nn00_0101_01001001_nn00_0101_0100",
+   "word1": "1001_nn00_0101_0100",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "QRn",
+   "op2": "[EA]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_n000_0011_0110",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1001_n000_0011_01101001_n000_0011_01101001_n000_0011_01101001_n000_0011_01101001_n000_0011_01101001_n000_0011_01101001_n000_0011_01101001_n000_0011_01101001_n000_0011_01101001_n000_0011_01101001_n000_0011_01101001_n000_0011_01101001_n000_0011_01101001_n000_0011_01101001_n000_0011_01101001_n000_0011_0110",
+   "word1": "1001_n000_0011_0110",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "[EA+]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_n000_0101_0110",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1001_n000_0101_01101001_n000_0101_01101001_n000_0101_01101001_n000_0101_01101001_n000_0101_01101001_n000_0101_01101001_n000_0101_01101001_n000_0101_01101001_n000_0101_01101001_n000_0101_01101001_n000_0101_01101001_n000_0101_01101001_n000_0101_01101001_n000_0101_01101001_n000_0101_01101001_n000_0101_0110",
+   "word1": "1001_n000_0101_0110",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "[EA+]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nnn0_0101_0011",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1001_nnn0_0101_00111001_nnn0_0101_00111001_nnn0_0101_00111001_nnn0_0101_00111001_nnn0_0101_00111001_nnn0_0101_00111001_nnn0_0101_00111001_nnn0_0101_00111001_nnn0_0101_00111001_nnn0_0101_00111001_nnn0_0101_00111001_nnn0_0101_00111001_nnn0_0101_00111001_nnn0_0101_00111001_nnn0_0101_00111001_nnn0_0101_0011",
+   "word1": "1001_nnn0_0101_0011",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "[ERm]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nnn0_mmm0_0011",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1001_nnn0_mmm0_00111001_nnn0_mmm0_00111001_nnn0_mmm0_00111001_nnn0_mmm0_00111001_nnn0_mmm0_00111001_nnn0_mmm0_00111001_nnn0_mmm0_00111001_nnn0_mmm0_00111001_nnn0_mmm0_00111001_nnn0_mmm0_00111001_nnn0_mmm0_00111001_nnn0_mmm0_00111001_nnn0_mmm0_00111001_nnn0_mmm0_00111001_nnn0_mmm0_00111001_nnn0_mmm0_0011",
+   "word1": "1001_nnn0_mmm0_0011",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "Disp16[ERm]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1010_nnn0_mmm0_1001",
+     "lo": 8,
+     "hi": 15
+    },
+    {
+     "tok": "DDDD_DDDD_DDDD_DDDD",
+     "lo": 0,
+     "hi": 7
+    }
+   ],
+   "bitpat0": "1010_nnn0_mmm0_10011010_nnn0_mmm0_10011010_nnn0_mmm0_10011010_nnn0_mmm0_10011010_nnn0_mmm0_10011010_nnn0_mmm0_10011010_nnn0_mmm0_10011010_nnn0_mmm0_1001DDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDD",
+   "word1": "1010_nnn0_mmm0_1001 DDDD_DDDD_DDDD_DDDD",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "Disp6[BP]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1011_nnn0_10DD_DDDD",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1011_nnn0_10DD_DDDD1011_nnn0_10DD_DDDD1011_nnn0_10DD_DDDD1011_nnn0_10DD_DDDD1011_nnn0_10DD_DDDD1011_nnn0_10DD_DDDD1011_nnn0_10DD_DDDD1011_nnn0_10DD_DDDD1011_nnn0_10DD_DDDD1011_nnn0_10DD_DDDD1011_nnn0_10DD_DDDD1011_nnn0_10DD_DDDD1011_nnn0_10DD_DDDD1011_nnn0_10DD_DDDD1011_nnn0_10DD_DDDD1011_nnn0_10DD_DDDD",
+   "word1": "1011_nnn0_10DD_DDDD",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "Disp6[FP]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1011_nnn0_11DD_DDDD",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1011_nnn0_11DD_DDDD1011_nnn0_11DD_DDDD1011_nnn0_11DD_DDDD1011_nnn0_11DD_DDDD1011_nnn0_11DD_DDDD1011_nnn0_11DD_DDDD1011_nnn0_11DD_DDDD1011_nnn0_11DD_DDDD1011_nnn0_11DD_DDDD1011_nnn0_11DD_DDDD1011_nnn0_11DD_DDDD1011_nnn0_11DD_DDDD1011_nnn0_11DD_DDDD1011_nnn0_11DD_DDDD1011_nnn0_11DD_DDDD1011_nnn0_11DD_DDDD",
+   "word1": "1011_nnn0_11DD_DDDD",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "Dadr",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nnn0_0001_0011",
+     "lo": 8,
+     "hi": 15
+    },
+    {
+     "tok": "DDDD_DDDD_DDDD_DDDD",
+     "lo": 0,
+     "hi": 7
+    }
+   ],
+   "bitpat0": "1001_nnn0_0001_00111001_nnn0_0001_00111001_nnn0_0001_00111001_nnn0_0001_00111001_nnn0_0001_00111001_nnn0_0001_00111001_nnn0_0001_00111001_nnn0_0001_0011DDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDD",
+   "word1": "1001_nnn0_0001_0011 DDDD_DDDD_DDDD_DDDD",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "Rn",
+   "op2": "[EA]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nnnn_0011_0001",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1001_nnnn_0011_00011001_nnnn_0011_00011001_nnnn_0011_00011001_nnnn_0011_00011001_nnnn_0011_00011001_nnnn_0011_00011001_nnnn_0011_00011001_nnnn_0011_00011001_nnnn_0011_00011001_nnnn_0011_00011001_nnnn_0011_00011001_nnnn_0011_00011001_nnnn_0011_00011001_nnnn_0011_00011001_nnnn_0011_00011001_nnnn_0011_0001",
+   "word1": "1001_nnnn_0011_0001",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "[EA+]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nnnn_0101_0001",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1001_nnnn_0101_00011001_nnnn_0101_00011001_nnnn_0101_00011001_nnnn_0101_00011001_nnnn_0101_00011001_nnnn_0101_00011001_nnnn_0101_00011001_nnnn_0101_00011001_nnnn_0101_00011001_nnnn_0101_00011001_nnnn_0101_00011001_nnnn_0101_00011001_nnnn_0101_00011001_nnnn_0101_00011001_nnnn_0101_00011001_nnnn_0101_0001",
+   "word1": "1001_nnnn_0101_0001",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "[ERm]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nnnn_mmm0_0001",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1001_nnnn_mmm0_00011001_nnnn_mmm0_00011001_nnnn_mmm0_00011001_nnnn_mmm0_00011001_nnnn_mmm0_00011001_nnnn_mmm0_00011001_nnnn_mmm0_00011001_nnnn_mmm0_00011001_nnnn_mmm0_00011001_nnnn_mmm0_00011001_nnnn_mmm0_00011001_nnnn_mmm0_00011001_nnnn_mmm0_00011001_nnnn_mmm0_00011001_nnnn_mmm0_00011001_nnnn_mmm0_0001",
+   "word1": "1001_nnnn_mmm0_0001",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "Disp16[ERm]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nnnn_mmm0_1001",
+     "lo": 8,
+     "hi": 15
+    },
+    {
+     "tok": "DDDD_DDDD_DDDD_DDDD",
+     "lo": 0,
+     "hi": 7
+    }
+   ],
+   "bitpat0": "1001_nnnn_mmm0_10011001_nnnn_mmm0_10011001_nnnn_mmm0_10011001_nnnn_mmm0_10011001_nnnn_mmm0_10011001_nnnn_mmm0_10011001_nnnn_mmm0_10011001_nnnn_mmm0_1001DDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDD",
+   "word1": "1001_nnnn_mmm0_1001 DDDD_DDDD_DDDD_DDDD",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "Disp6[BP]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1101_nnnn_10DD_DDDD",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1101_nnnn_10DD_DDDD1101_nnnn_10DD_DDDD1101_nnnn_10DD_DDDD1101_nnnn_10DD_DDDD1101_nnnn_10DD_DDDD1101_nnnn_10DD_DDDD1101_nnnn_10DD_DDDD1101_nnnn_10DD_DDDD1101_nnnn_10DD_DDDD1101_nnnn_10DD_DDDD1101_nnnn_10DD_DDDD1101_nnnn_10DD_DDDD1101_nnnn_10DD_DDDD1101_nnnn_10DD_DDDD1101_nnnn_10DD_DDDD1101_nnnn_10DD_DDDD",
+   "word1": "1101_nnnn_10DD_DDDD",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "Disp6[FP]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1101_nnnn_11DD_DDDD",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1101_nnnn_11DD_DDDD1101_nnnn_11DD_DDDD1101_nnnn_11DD_DDDD1101_nnnn_11DD_DDDD1101_nnnn_11DD_DDDD1101_nnnn_11DD_DDDD1101_nnnn_11DD_DDDD1101_nnnn_11DD_DDDD1101_nnnn_11DD_DDDD1101_nnnn_11DD_DDDD1101_nnnn_11DD_DDDD1101_nnnn_11DD_DDDD1101_nnnn_11DD_DDDD1101_nnnn_11DD_DDDD1101_nnnn_11DD_DDDD1101_nnnn_11DD_DDDD",
+   "word1": "1101_nnnn_11DD_DDDD",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "Dadr",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nnnn_0001_0001",
+     "lo": 8,
+     "hi": 15
+    },
+    {
+     "tok": "DDDD_DDDD_DDDD_DDDD",
+     "lo": 0,
+     "hi": 7
+    }
+   ],
+   "bitpat0": "1001_nnnn_0001_00011001_nnnn_0001_00011001_nnnn_0001_00011001_nnnn_0001_00011001_nnnn_0001_00011001_nnnn_0001_00011001_nnnn_0001_00011001_nnnn_0001_0001DDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDD",
+   "word1": "1001_nnnn_0001_0001 DDDD_DDDD_DDDD_DDDD",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "XRn",
+   "op2": "[EA]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nn00_0011_0101",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1001_nn00_0011_01011001_nn00_0011_01011001_nn00_0011_01011001_nn00_0011_01011001_nn00_0011_01011001_nn00_0011_01011001_nn00_0011_01011001_nn00_0011_01011001_nn00_0011_01011001_nn00_0011_01011001_nn00_0011_01011001_nn00_0011_01011001_nn00_0011_01011001_nn00_0011_01011001_nn00_0011_01011001_nn00_0011_0101",
+   "word1": "1001_nn00_0011_0101",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "[EA+]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_nn00_0101_0101",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1001_nn00_0101_01011001_nn00_0101_01011001_nn00_0101_01011001_nn00_0101_01011001_nn00_0101_01011001_nn00_0101_01011001_nn00_0101_01011001_nn00_0101_01011001_nn00_0101_01011001_nn00_0101_01011001_nn00_0101_01011001_nn00_0101_01011001_nn00_0101_01011001_nn00_0101_01011001_nn00_0101_01011001_nn00_0101_0101",
+   "word1": "1001_nn00_0101_0101",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "QRn",
+   "op2": "[EA]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_n000_0011_0111",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1001_n000_0011_01111001_n000_0011_01111001_n000_0011_01111001_n000_0011_01111001_n000_0011_01111001_n000_0011_01111001_n000_0011_01111001_n000_0011_01111001_n000_0011_01111001_n000_0011_01111001_n000_0011_01111001_n000_0011_01111001_n000_0011_01111001_n000_0011_01111001_n000_0011_01111001_n000_0011_0111",
+   "word1": "1001_n000_0011_0111",
+   "prefix_raw": ""
+  },
+  {
+   "page": 180,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "[EA+]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1001_n000_0101_0111",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1001_n000_0101_01111001_n000_0101_01111001_n000_0101_01111001_n000_0101_01111001_n000_0101_01111001_n000_0101_01111001_n000_0101_01111001_n000_0101_01111001_n000_0101_01111001_n000_0101_01111001_n000_0101_01111001_n000_0101_01111001_n000_0101_01111001_n000_0101_01111001_n000_0101_01111001_n000_0101_0111",
+   "word1": "1001_n000_0101_0111",
+   "prefix_raw": ""
+  },
+  {
+   "page": 181,
+   "mnemonic": "MOV",
+   "op1": "ECSR",
+   "op2": "Rm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1010_0000_mmmm_1111",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1010_0000_mmmm_11111010_0000_mmmm_11111010_0000_mmmm_11111010_0000_mmmm_11111010_0000_mmmm_11111010_0000_mmmm_11111010_0000_mmmm_11111010_0000_mmmm_11111010_0000_mmmm_11111010_0000_mmmm_11111010_0000_mmmm_11111010_0000_mmmm_11111010_0000_mmmm_11111010_0000_mmmm_11111010_0000_mmmm_11111010_0000_mmmm_1111",
+   "word1": "1010_0000_mmmm_1111",
+   "prefix_raw": ""
+  },
+  {
+   "page": 181,
+   "mnemonic": "MOV",
+   "op1": "ELR",
+   "op2": "ERm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1010_mmm0_0000_1101",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1010_mmm0_0000_11011010_mmm0_0000_11011010_mmm0_0000_11011010_mmm0_0000_11011010_mmm0_0000_11011010_mmm0_0000_11011010_mmm0_0000_11011010_mmm0_0000_11011010_mmm0_0000_11011010_mmm0_0000_11011010_mmm0_0000_11011010_mmm0_0000_11011010_mmm0_0000_11011010_mmm0_0000_11011010_mmm0_0000_11011010_mmm0_0000_1101",
+   "word1": "1010_mmm0_0000_1101",
+   "prefix_raw": ""
+  },
+  {
+   "page": 181,
+   "mnemonic": "MOV",
+   "op1": "EPSW",
+   "op2": "Rm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1010_0000_mmmm_1100",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1010_0000_mmmm_11001010_0000_mmmm_11001010_0000_mmmm_11001010_0000_mmmm_11001010_0000_mmmm_11001010_0000_mmmm_11001010_0000_mmmm_11001010_0000_mmmm_11001010_0000_mmmm_11001010_0000_mmmm_11001010_0000_mmmm_11001010_0000_mmmm_11001010_0000_mmmm_11001010_0000_mmmm_11001010_0000_mmmm_11001010_0000_mmmm_1100",
+   "word1": "1010_0000_mmmm_1100",
+   "prefix_raw": ""
+  },
+  {
+   "page": 181,
+   "mnemonic": "MOV",
+   "op1": "ERn",
+   "op2": "ELR",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1010_nnn0_0000_0101",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1010_nnn0_0000_01011010_nnn0_0000_01011010_nnn0_0000_01011010_nnn0_0000_01011010_nnn0_0000_01011010_nnn0_0000_01011010_nnn0_0000_01011010_nnn0_0000_01011010_nnn0_0000_01011010_nnn0_0000_01011010_nnn0_0000_01011010_nnn0_0000_01011010_nnn0_0000_01011010_nnn0_0000_01011010_nnn0_0000_01011010_nnn0_0000_0101",
+   "word1": "1010_nnn0_0000_0101",
+   "prefix_raw": ""
+  },
+  {
+   "page": 181,
+   "mnemonic": "MOV",
+   "op1": "ECSR",
+   "op2": "SP",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1010_nnn0_0001_1010",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1010_nnn0_0001_10101010_nnn0_0001_10101010_nnn0_0001_10101010_nnn0_0001_10101010_nnn0_0001_10101010_nnn0_0001_10101010_nnn0_0001_10101010_nnn0_0001_10101010_nnn0_0001_10101010_nnn0_0001_10101010_nnn0_0001_10101010_nnn0_0001_10101010_nnn0_0001_10101010_nnn0_0001_10101010_nnn0_0001_10101010_nnn0_0001_1010",
+   "word1": "1010_nnn0_0001_1010",
+   "prefix_raw": ""
+  },
+  {
+   "page": 181,
+   "mnemonic": "MOV",
+   "op1": "PSW",
+   "op2": "Rm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1010_0000_mmmm_1011",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1010_0000_mmmm_10111010_0000_mmmm_10111010_0000_mmmm_10111010_0000_mmmm_10111010_0000_mmmm_10111010_0000_mmmm_10111010_0000_mmmm_10111010_0000_mmmm_10111010_0000_mmmm_10111010_0000_mmmm_10111010_0000_mmmm_10111010_0000_mmmm_10111010_0000_mmmm_10111010_0000_mmmm_10111010_0000_mmmm_10111010_0000_mmmm_1011",
+   "word1": "1010_0000_mmmm_1011",
+   "prefix_raw": ""
+  },
+  {
+   "page": 181,
+   "mnemonic": "MOV",
+   "op1": "ECSR",
+   "op2": "#unsigned8",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1110_1001_iiii_iiii",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1110_1001_iiii_iiii1110_1001_iiii_iiii1110_1001_iiii_iiii1110_1001_iiii_iiii1110_1001_iiii_iiii1110_1001_iiii_iiii1110_1001_iiii_iiii1110_1001_iiii_iiii1110_1001_iiii_iiii1110_1001_iiii_iiii1110_1001_iiii_iiii1110_1001_iiii_iiii1110_1001_iiii_iiii1110_1001_iiii_iiii1110_1001_iiii_iiii1110_1001_iiii_iiii",
+   "word1": "1110_1001_iiii_iiii",
+   "prefix_raw": ""
+  },
+  {
+   "page": 181,
+   "mnemonic": "MOV",
+   "op1": "Rn",
+   "op2": "ECSR",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1010_nnnn_0000_0111",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1010_nnnn_0000_01111010_nnnn_0000_01111010_nnnn_0000_01111010_nnnn_0000_01111010_nnnn_0000_01111010_nnnn_0000_01111010_nnnn_0000_01111010_nnnn_0000_01111010_nnnn_0000_01111010_nnnn_0000_01111010_nnnn_0000_01111010_nnnn_0000_01111010_nnnn_0000_01111010_nnnn_0000_01111010_nnnn_0000_01111010_nnnn_0000_0111",
+   "word1": "1010_nnnn_0000_0111",
+   "prefix_raw": ""
+  },
+  {
+   "page": 181,
+   "mnemonic": "MOV",
+   "op1": "ECSR",
+   "op2": "EPSW",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1010_nnnn_0000_0100",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1010_nnnn_0000_01001010_nnnn_0000_01001010_nnnn_0000_01001010_nnnn_0000_01001010_nnnn_0000_01001010_nnnn_0000_01001010_nnnn_0000_01001010_nnnn_0000_01001010_nnnn_0000_01001010_nnnn_0000_01001010_nnnn_0000_01001010_nnnn_0000_01001010_nnnn_0000_01001010_nnnn_0000_01001010_nnnn_0000_01001010_nnnn_0000_0100",
+   "word1": "1010_nnnn_0000_0100",
+   "prefix_raw": ""
+  },
+  {
+   "page": 181,
+   "mnemonic": "MOV",
+   "op1": "ECSR",
+   "op2": "PSW",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1010_nnnn_0000_0011",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1010_nnnn_0000_00111010_nnnn_0000_00111010_nnnn_0000_00111010_nnnn_0000_00111010_nnnn_0000_00111010_nnnn_0000_00111010_nnnn_0000_00111010_nnnn_0000_00111010_nnnn_0000_00111010_nnnn_0000_00111010_nnnn_0000_00111010_nnnn_0000_00111010_nnnn_0000_00111010_nnnn_0000_00111010_nnnn_0000_00111010_nnnn_0000_0011",
+   "word1": "1010_nnnn_0000_0011",
+   "prefix_raw": ""
+  },
+  {
+   "page": 181,
+   "mnemonic": "MOV",
+   "op1": "SP",
+   "op2": "ERm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1010_0001_mmm0_1010",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1010_0001_mmm0_10101010_0001_mmm0_10101010_0001_mmm0_10101010_0001_mmm0_10101010_0001_mmm0_10101010_0001_mmm0_10101010_0001_mmm0_10101010_0001_mmm0_10101010_0001_mmm0_10101010_0001_mmm0_10101010_0001_mmm0_10101010_0001_mmm0_10101010_0001_mmm0_10101010_0001_mmm0_10101010_0001_mmm0_10101010_0001_mmm0_1010",
+   "word1": "1010_0001_mmm0_1010",
+   "prefix_raw": ""
+  },
+  {
+   "page": 181,
+   "mnemonic": "PUSH",
+   "op1": "ERn",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_nnn0_0101_1110",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_nnn0_0101_11101111_nnn0_0101_11101111_nnn0_0101_11101111_nnn0_0101_11101111_nnn0_0101_11101111_nnn0_0101_11101111_nnn0_0101_11101111_nnn0_0101_11101111_nnn0_0101_11101111_nnn0_0101_11101111_nnn0_0101_11101111_nnn0_0101_11101111_nnn0_0101_11101111_nnn0_0101_11101111_nnn0_0101_11101111_nnn0_0101_1110",
+   "word1": "1111_nnn0_0101_1110",
+   "prefix_raw": ""
+  },
+  {
+   "page": 181,
+   "mnemonic": "PUSH",
+   "op1": "QRn",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_n000_0111_1110",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_n000_0111_11101111_n000_0111_11101111_n000_0111_11101111_n000_0111_11101111_n000_0111_11101111_n000_0111_11101111_n000_0111_11101111_n000_0111_11101111_n000_0111_11101111_n000_0111_11101111_n000_0111_11101111_n000_0111_11101111_n000_0111_11101111_n000_0111_11101111_n000_0111_11101111_n000_0111_1110",
+   "word1": "1111_n000_0111_1110",
+   "prefix_raw": ""
+  },
+  {
+   "page": 181,
+   "mnemonic": "PUSH",
+   "op1": "Rn",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_nnnn_0100_1110",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_nnnn_0100_11101111_nnnn_0100_11101111_nnnn_0100_11101111_nnnn_0100_11101111_nnnn_0100_11101111_nnnn_0100_11101111_nnnn_0100_11101111_nnnn_0100_11101111_nnnn_0100_11101111_nnnn_0100_11101111_nnnn_0100_11101111_nnnn_0100_11101111_nnnn_0100_11101111_nnnn_0100_11101111_nnnn_0100_11101111_nnnn_0100_1110",
+   "word1": "1111_nnnn_0100_1110",
+   "prefix_raw": ""
+  },
+  {
+   "page": 181,
+   "mnemonic": "PUSH",
+   "op1": "XRn",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_nn00_0110_1110",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_nn00_0110_11101111_nn00_0110_11101111_nn00_0110_11101111_nn00_0110_11101111_nn00_0110_11101111_nn00_0110_11101111_nn00_0110_11101111_nn00_0110_11101111_nn00_0110_11101111_nn00_0110_11101111_nn00_0110_11101111_nn00_0110_11101111_nn00_0110_11101111_nn00_0110_11101111_nn00_0110_11101111_nn00_0110_1110",
+   "word1": "1111_nn00_0110_1110",
+   "prefix_raw": ""
+  },
+  {
+   "page": 181,
+   "mnemonic": "PUSH",
+   "op1": "register_list",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_lepa_1100_1110",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_lepa_1100_11101111_lepa_1100_11101111_lepa_1100_11101111_lepa_1100_11101111_lepa_1100_11101111_lepa_1100_11101111_lepa_1100_11101111_lepa_1100_11101111_lepa_1100_11101111_lepa_1100_11101111_lepa_1100_11101111_lepa_1100_11101111_lepa_1100_11101111_lepa_1100_11101111_lepa_1100_11101111_lepa_1100_1110",
+   "word1": "1111_lepa_1100_1110",
+   "prefix_raw": ""
+  },
+  {
+   "page": 181,
+   "mnemonic": "POP",
+   "op1": "ERn",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_nnn0_0001_1110",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_nnn0_0001_11101111_nnn0_0001_11101111_nnn0_0001_11101111_nnn0_0001_11101111_nnn0_0001_11101111_nnn0_0001_11101111_nnn0_0001_11101111_nnn0_0001_11101111_nnn0_0001_11101111_nnn0_0001_11101111_nnn0_0001_11101111_nnn0_0001_11101111_nnn0_0001_11101111_nnn0_0001_11101111_nnn0_0001_11101111_nnn0_0001_1110",
+   "word1": "1111_nnn0_0001_1110",
+   "prefix_raw": ""
+  },
+  {
+   "page": 181,
+   "mnemonic": "POP",
+   "op1": "QRn",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_n000_0011_1110",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_n000_0011_11101111_n000_0011_11101111_n000_0011_11101111_n000_0011_11101111_n000_0011_11101111_n000_0011_11101111_n000_0011_11101111_n000_0011_11101111_n000_0011_11101111_n000_0011_11101111_n000_0011_11101111_n000_0011_11101111_n000_0011_11101111_n000_0011_11101111_n000_0011_11101111_n000_0011_1110",
+   "word1": "1111_n000_0011_1110",
+   "prefix_raw": ""
+  },
+  {
+   "page": 181,
+   "mnemonic": "POP",
+   "op1": "Rn",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_nnnn_0000_1110",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_nnnn_0000_11101111_nnnn_0000_11101111_nnnn_0000_11101111_nnnn_0000_11101111_nnnn_0000_11101111_nnnn_0000_11101111_nnnn_0000_11101111_nnnn_0000_11101111_nnnn_0000_11101111_nnnn_0000_11101111_nnnn_0000_11101111_nnnn_0000_11101111_nnnn_0000_11101111_nnnn_0000_11101111_nnnn_0000_11101111_nnnn_0000_1110",
+   "word1": "1111_nnnn_0000_1110",
+   "prefix_raw": ""
+  },
+  {
+   "page": 181,
+   "mnemonic": "POP",
+   "op1": "XRn",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_nn00_0010_1110",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_nn00_0010_11101111_nn00_0010_11101111_nn00_0010_11101111_nn00_0010_11101111_nn00_0010_11101111_nn00_0010_11101111_nn00_0010_11101111_nn00_0010_11101111_nn00_0010_11101111_nn00_0010_11101111_nn00_0010_11101111_nn00_0010_11101111_nn00_0010_11101111_nn00_0010_11101111_nn00_0010_11101111_nn00_0010_1110",
+   "word1": "1111_nn00_0010_1110",
+   "prefix_raw": ""
+  },
+  {
+   "page": 181,
+   "mnemonic": "POP",
+   "op1": "register_list",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_lepa_1000_1110",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_lepa_1000_11101111_lepa_1000_11101111_lepa_1000_11101111_lepa_1000_11101111_lepa_1000_11101111_lepa_1000_11101111_lepa_1000_11101111_lepa_1000_11101111_lepa_1000_11101111_lepa_1000_11101111_lepa_1000_11101111_lepa_1000_11101111_lepa_1000_11101111_lepa_1000_11101111_lepa_1000_11101111_lepa_1000_1110",
+   "word1": "1111_lepa_1000_1110",
+   "prefix_raw": ""
+  },
+  {
+   "page": 182,
+   "mnemonic": "XOR",
+   "op1": "CERn",
+   "op2": "[EA]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_nnn0_0010_1101",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_nnn0_0010_11011111_nnn0_0010_11011111_nnn0_0010_11011111_nnn0_0010_11011111_nnn0_0010_11011111_nnn0_0010_11011111_nnn0_0010_11011111_nnn0_0010_11011111_nnn0_0010_11011111_nnn0_0010_11011111_nnn0_0010_11011111_nnn0_0010_11011111_nnn0_0010_11011111_nnn0_0010_11011111_nnn0_0010_11011111_nnn0_0010_1101",
+   "word1": "1111_nnn0_0010_1101",
+   "prefix_raw": ""
+  },
+  {
+   "page": 182,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "[EA+]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_nnn0_0011_1101",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_nnn0_0011_11011111_nnn0_0011_11011111_nnn0_0011_11011111_nnn0_0011_11011111_nnn0_0011_11011111_nnn0_0011_11011111_nnn0_0011_11011111_nnn0_0011_11011111_nnn0_0011_11011111_nnn0_0011_11011111_nnn0_0011_11011111_nnn0_0011_11011111_nnn0_0011_11011111_nnn0_0011_11011111_nnn0_0011_11011111_nnn0_0011_1101",
+   "word1": "1111_nnn0_0011_1101",
+   "prefix_raw": ""
+  },
+  {
+   "page": 182,
+   "mnemonic": "XOR",
+   "op1": "CRn",
+   "op2": "[EA]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_nnnn_0000_1101",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_nnnn_0000_11011111_nnnn_0000_11011111_nnnn_0000_11011111_nnnn_0000_11011111_nnnn_0000_11011111_nnnn_0000_11011111_nnnn_0000_11011111_nnnn_0000_11011111_nnnn_0000_11011111_nnnn_0000_11011111_nnnn_0000_11011111_nnnn_0000_11011111_nnnn_0000_11011111_nnnn_0000_11011111_nnnn_0000_11011111_nnnn_0000_1101",
+   "word1": "1111_nnnn_0000_1101",
+   "prefix_raw": ""
+  },
+  {
+   "page": 182,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "[EA+]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_nnnn_0001_1101",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_nnnn_0001_11011111_nnnn_0001_11011111_nnnn_0001_11011111_nnnn_0001_11011111_nnnn_0001_11011111_nnnn_0001_11011111_nnnn_0001_11011111_nnnn_0001_11011111_nnnn_0001_11011111_nnnn_0001_11011111_nnnn_0001_11011111_nnnn_0001_11011111_nnnn_0001_11011111_nnnn_0001_11011111_nnnn_0001_11011111_nnnn_0001_1101",
+   "word1": "1111_nnnn_0001_1101",
+   "prefix_raw": ""
+  },
+  {
+   "page": 182,
+   "mnemonic": "XOR",
+   "op1": "CXRn",
+   "op2": "[EA]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_nn00_0100_1101",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_nn00_0100_11011111_nn00_0100_11011111_nn00_0100_11011111_nn00_0100_11011111_nn00_0100_11011111_nn00_0100_11011111_nn00_0100_11011111_nn00_0100_11011111_nn00_0100_11011111_nn00_0100_11011111_nn00_0100_11011111_nn00_0100_11011111_nn00_0100_11011111_nn00_0100_11011111_nn00_0100_11011111_nn00_0100_1101",
+   "word1": "1111_nn00_0100_1101",
+   "prefix_raw": ""
+  },
+  {
+   "page": 182,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "[EA+]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_nn00_0101_1101",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_nn00_0101_11011111_nn00_0101_11011111_nn00_0101_11011111_nn00_0101_11011111_nn00_0101_11011111_nn00_0101_11011111_nn00_0101_11011111_nn00_0101_11011111_nn00_0101_11011111_nn00_0101_11011111_nn00_0101_11011111_nn00_0101_11011111_nn00_0101_11011111_nn00_0101_11011111_nn00_0101_11011111_nn00_0101_1101",
+   "word1": "1111_nn00_0101_1101",
+   "prefix_raw": ""
+  },
+  {
+   "page": 182,
+   "mnemonic": "XOR",
+   "op1": "CQRn",
+   "op2": "[EA]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_n000_0110_1101",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_n000_0110_11011111_n000_0110_11011111_n000_0110_11011111_n000_0110_11011111_n000_0110_11011111_n000_0110_11011111_n000_0110_11011111_n000_0110_11011111_n000_0110_11011111_n000_0110_11011111_n000_0110_11011111_n000_0110_11011111_n000_0110_11011111_n000_0110_11011111_n000_0110_11011111_n000_0110_1101",
+   "word1": "1111_n000_0110_1101",
+   "prefix_raw": ""
+  },
+  {
+   "page": 182,
+   "mnemonic": "XOR",
+   "op1": "R n",
+   "op2": "[EA+]",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_n000_0111_1101",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_n000_0111_11011111_n000_0111_11011111_n000_0111_11011111_n000_0111_11011111_n000_0111_11011111_n000_0111_11011111_n000_0111_11011111_n000_0111_11011111_n000_0111_11011111_n000_0111_11011111_n000_0111_11011111_n000_0111_11011111_n000_0111_11011111_n000_0111_11011111_n000_0111_11011111_n000_0111_1101",
+   "word1": "1111_n000_0111_1101",
+   "prefix_raw": ""
+  },
+  {
+   "page": 182,
+   "mnemonic": "XOR",
+   "op1": "Rn",
+   "op2": "CRm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1010_nnnn_mmmm_0110",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1010_nnnn_mmmm_01101010_nnnn_mmmm_01101010_nnnn_mmmm_01101010_nnnn_mmmm_01101010_nnnn_mmmm_01101010_nnnn_mmmm_01101010_nnnn_mmmm_01101010_nnnn_mmmm_01101010_nnnn_mmmm_01101010_nnnn_mmmm_01101010_nnnn_mmmm_01101010_nnnn_mmmm_01101010_nnnn_mmmm_01101010_nnnn_mmmm_01101010_nnnn_mmmm_01101010_nnnn_mmmm_0110",
+   "word1": "1010_nnnn_mmmm_0110",
+   "prefix_raw": ""
+  },
+  {
+   "page": 182,
+   "mnemonic": "XOR",
+   "op1": "[EA]",
+   "op2": "CERm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_mmm0_1010_1101",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_mmm0_1010_11011111_mmm0_1010_11011111_mmm0_1010_11011111_mmm0_1010_11011111_mmm0_1010_11011111_mmm0_1010_11011111_mmm0_1010_11011111_mmm0_1010_11011111_mmm0_1010_11011111_mmm0_1010_11011111_mmm0_1010_11011111_mmm0_1010_11011111_mmm0_1010_11011111_mmm0_1010_11011111_mmm0_1010_11011111_mmm0_1010_1101",
+   "word1": "1111_mmm0_1010_1101",
+   "prefix_raw": ""
+  },
+  {
+   "page": 182,
+   "mnemonic": "XOR",
+   "op1": "[EA+]",
+   "op2": "CERm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_mmm0_1011_1101",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_mmm0_1011_11011111_mmm0_1011_11011111_mmm0_1011_11011111_mmm0_1011_11011111_mmm0_1011_11011111_mmm0_1011_11011111_mmm0_1011_11011111_mmm0_1011_11011111_mmm0_1011_11011111_mmm0_1011_11011111_mmm0_1011_11011111_mmm0_1011_11011111_mmm0_1011_11011111_mmm0_1011_11011111_mmm0_1011_11011111_mmm0_1011_1101",
+   "word1": "1111_mmm0_1011_1101",
+   "prefix_raw": ""
+  },
+  {
+   "page": 182,
+   "mnemonic": "XOR",
+   "op1": "[EA]",
+   "op2": "CRm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_mmmm_1000_1101",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_mmmm_1000_11011111_mmmm_1000_11011111_mmmm_1000_11011111_mmmm_1000_11011111_mmmm_1000_11011111_mmmm_1000_11011111_mmmm_1000_11011111_mmmm_1000_11011111_mmmm_1000_11011111_mmmm_1000_11011111_mmmm_1000_11011111_mmmm_1000_11011111_mmmm_1000_11011111_mmmm_1000_11011111_mmmm_1000_11011111_mmmm_1000_1101",
+   "word1": "1111_mmmm_1000_1101",
+   "prefix_raw": ""
+  },
+  {
+   "page": 182,
+   "mnemonic": "XOR",
+   "op1": "[EA+]",
+   "op2": "CRm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_mmmm_1001_1101",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_mmmm_1001_11011111_mmmm_1001_11011111_mmmm_1001_11011111_mmmm_1001_11011111_mmmm_1001_11011111_mmmm_1001_11011111_mmmm_1001_11011111_mmmm_1001_11011111_mmmm_1001_11011111_mmmm_1001_11011111_mmmm_1001_11011111_mmmm_1001_11011111_mmmm_1001_11011111_mmmm_1001_11011111_mmmm_1001_11011111_mmmm_1001_1101",
+   "word1": "1111_mmmm_1001_1101",
+   "prefix_raw": ""
+  },
+  {
+   "page": 182,
+   "mnemonic": "XOR",
+   "op1": "[EA]",
+   "op2": "CXRm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_mm00_1100_1101",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_mm00_1100_11011111_mm00_1100_11011111_mm00_1100_11011111_mm00_1100_11011111_mm00_1100_11011111_mm00_1100_11011111_mm00_1100_11011111_mm00_1100_11011111_mm00_1100_11011111_mm00_1100_11011111_mm00_1100_11011111_mm00_1100_11011111_mm00_1100_11011111_mm00_1100_11011111_mm00_1100_11011111_mm00_1100_1101",
+   "word1": "1111_mm00_1100_1101",
+   "prefix_raw": ""
+  },
+  {
+   "page": 182,
+   "mnemonic": "XOR",
+   "op1": "[EA+]",
+   "op2": "CXRm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_mm00_1101_1101",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_mm00_1101_11011111_mm00_1101_11011111_mm00_1101_11011111_mm00_1101_11011111_mm00_1101_11011111_mm00_1101_11011111_mm00_1101_11011111_mm00_1101_11011111_mm00_1101_11011111_mm00_1101_11011111_mm00_1101_11011111_mm00_1101_11011111_mm00_1101_11011111_mm00_1101_11011111_mm00_1101_11011111_mm00_1101_1101",
+   "word1": "1111_mm00_1101_1101",
+   "prefix_raw": ""
+  },
+  {
+   "page": 182,
+   "mnemonic": "XOR",
+   "op1": "[EA]",
+   "op2": "CQRm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_m000_1110_1101",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_m000_1110_11011111_m000_1110_11011111_m000_1110_11011111_m000_1110_11011111_m000_1110_11011111_m000_1110_11011111_m000_1110_11011111_m000_1110_11011111_m000_1110_11011111_m000_1110_11011111_m000_1110_11011111_m000_1110_11011111_m000_1110_11011111_m000_1110_11011111_m000_1110_11011111_m000_1110_1101",
+   "word1": "1111_m000_1110_1101",
+   "prefix_raw": ""
+  },
+  {
+   "page": 182,
+   "mnemonic": "XOR",
+   "op1": "[EA+]",
+   "op2": "CQRm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_m000_1111_1101",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_m000_1111_11011111_m000_1111_11011111_m000_1111_11011111_m000_1111_11011111_m000_1111_11011111_m000_1111_11011111_m000_1111_11011111_m000_1111_11011111_m000_1111_11011111_m000_1111_11011111_m000_1111_11011111_m000_1111_11011111_m000_1111_11011111_m000_1111_11011111_m000_1111_11011111_m000_1111_1101",
+   "word1": "1111_m000_1111_1101",
+   "prefix_raw": ""
+  },
+  {
+   "page": 182,
+   "mnemonic": "XOR",
+   "op1": "Disp16[ERm]",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_0000_mmm0_1011",
+     "lo": 8,
+     "hi": 15
+    },
+    {
+     "tok": "DDDD_DDDD_DDDD_DDDD",
+     "lo": 0,
+     "hi": 7
+    }
+   ],
+   "bitpat0": "1111_0000_mmm0_10111111_0000_mmm0_10111111_0000_mmm0_10111111_0000_mmm0_10111111_0000_mmm0_10111111_0000_mmm0_10111111_0000_mmm0_10111111_0000_mmm0_1011DDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDD",
+   "word1": "1111_0000_mmm0_1011 DDDD_DDDD_DDDD_DDDD",
+   "prefix_raw": ""
+  },
+  {
+   "page": 182,
+   "mnemonic": "XOR",
+   "op1": "Dadr",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_0000_0000_1100",
+     "lo": 8,
+     "hi": 15
+    },
+    {
+     "tok": "DDDD_DDDD_DDDD_DDDD",
+     "lo": 0,
+     "hi": 7
+    }
+   ],
+   "bitpat0": "1111_0000_0000_11001111_0000_0000_11001111_0000_0000_11001111_0000_0000_11001111_0000_0000_11001111_0000_0000_11001111_0000_0000_11001111_0000_0000_1100DDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDD",
+   "word1": "1111_0000_0000_1100 DDDD_DDDD_DDDD_DDDD",
+   "prefix_raw": ""
+  },
+  {
+   "page": 182,
+   "mnemonic": "DAS",
+   "op1": "Rn",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1000_nnnn_0011_1111",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1000_nnnn_0011_11111000_nnnn_0011_11111000_nnnn_0011_11111000_nnnn_0011_11111000_nnnn_0011_11111000_nnnn_0011_11111000_nnnn_0011_11111000_nnnn_0011_11111000_nnnn_0011_11111000_nnnn_0011_11111000_nnnn_0011_11111000_nnnn_0011_11111000_nnnn_0011_11111000_nnnn_0011_11111000_nnnn_0011_11111000_nnnn_0011_1111",
+   "word1": "1000_nnnn_0011_1111",
+   "prefix_raw": ""
+  },
+  {
+   "page": 182,
+   "mnemonic": "NEG",
+   "op1": "Rn",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1000_nnnn_0101_1111",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1000_nnnn_0101_11111000_nnnn_0101_11111000_nnnn_0101_11111000_nnnn_0101_11111000_nnnn_0101_11111000_nnnn_0101_11111000_nnnn_0101_11111000_nnnn_0101_11111000_nnnn_0101_11111000_nnnn_0101_11111000_nnnn_0101_11111000_nnnn_0101_11111000_nnnn_0101_11111000_nnnn_0101_11111000_nnnn_0101_11111000_nnnn_0101_1111",
+   "word1": "1000_nnnn_0101_1111",
+   "prefix_raw": ""
+  },
+  {
+   "page": 183,
+   "mnemonic": "XOR",
+   "op1": "Dbitadr",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1010_0000_1bbb_0000",
+     "lo": 8,
+     "hi": 15
+    },
+    {
+     "tok": "DDDD_DDDD_DDDD_DDDD",
+     "lo": 0,
+     "hi": 7
+    }
+   ],
+   "bitpat0": "1010_0000_1bbb_00001010_0000_1bbb_00001010_0000_1bbb_00001010_0000_1bbb_00001010_0000_1bbb_00001010_0000_1bbb_00001010_0000_1bbb_00001010_0000_1bbb_0000DDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDD",
+   "word1": "1010_0000_1bbb_0000 DDDD_DDDD_DDDD_DDDD",
+   "prefix_raw": ""
+  },
+  {
+   "page": 183,
+   "mnemonic": "RB",
+   "op1": "Rn. bit_offset",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1010_nnnn_0bbb_0010",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1010_nnnn_0bbb_00101010_nnnn_0bbb_00101010_nnnn_0bbb_00101010_nnnn_0bbb_00101010_nnnn_0bbb_00101010_nnnn_0bbb_00101010_nnnn_0bbb_00101010_nnnn_0bbb_00101010_nnnn_0bbb_00101010_nnnn_0bbb_00101010_nnnn_0bbb_00101010_nnnn_0bbb_00101010_nnnn_0bbb_00101010_nnnn_0bbb_00101010_nnnn_0bbb_00101010_nnnn_0bbb_0010",
+   "word1": "1010_nnnn_0bbb_0010",
+   "prefix_raw": ""
+  },
+  {
+   "page": 183,
+   "mnemonic": "RB",
+   "op1": "Dbitadr",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1010_0000_1bbb_0010",
+     "lo": 8,
+     "hi": 15
+    },
+    {
+     "tok": "DDDD_DDDD_DDDD_DDDD",
+     "lo": 0,
+     "hi": 7
+    }
+   ],
+   "bitpat0": "1010_0000_1bbb_00101010_0000_1bbb_00101010_0000_1bbb_00101010_0000_1bbb_00101010_0000_1bbb_00101010_0000_1bbb_00101010_0000_1bbb_00101010_0000_1bbb_0010DDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDD",
+   "word1": "1010_0000_1bbb_0010 DDDD_DDDD_DDDD_DDDD",
+   "prefix_raw": ""
+  },
+  {
+   "page": 183,
+   "mnemonic": "TB",
+   "op1": "Rn. bit_offset",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1010_nnnn_0bbb_0001",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1010_nnnn_0bbb_00011010_nnnn_0bbb_00011010_nnnn_0bbb_00011010_nnnn_0bbb_00011010_nnnn_0bbb_00011010_nnnn_0bbb_00011010_nnnn_0bbb_00011010_nnnn_0bbb_00011010_nnnn_0bbb_00011010_nnnn_0bbb_00011010_nnnn_0bbb_00011010_nnnn_0bbb_00011010_nnnn_0bbb_00011010_nnnn_0bbb_00011010_nnnn_0bbb_00011010_nnnn_0bbb_0001",
+   "word1": "1010_nnnn_0bbb_0001",
+   "prefix_raw": ""
+  },
+  {
+   "page": 183,
+   "mnemonic": "TB",
+   "op1": "Dbitadr",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1010_0000_1bbb_0001",
+     "lo": 8,
+     "hi": 15
+    },
+    {
+     "tok": "DDDD_DDDD_DDDD_DDDD",
+     "lo": 0,
+     "hi": 7
+    }
+   ],
+   "bitpat0": "1010_0000_1bbb_00011010_0000_1bbb_00011010_0000_1bbb_00011010_0000_1bbb_00011010_0000_1bbb_00011010_0000_1bbb_00011010_0000_1bbb_00011010_0000_1bbb_0001DDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDDDDDD_DDDD_DDDD_DDDD",
+   "word1": "1010_0000_1bbb_0001 DDDD_DDDD_DDDD_DDDD",
+   "prefix_raw": ""
+  },
+  {
+   "page": 183,
+   "mnemonic": "DI",
+   "op1": "R n",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1110_1011_1111_0111",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1110_1011_1111_01111110_1011_1111_01111110_1011_1111_01111110_1011_1111_01111110_1011_1111_01111110_1011_1111_01111110_1011_1111_01111110_1011_1111_01111110_1011_1111_01111110_1011_1111_01111110_1011_1111_01111110_1011_1111_01111110_1011_1111_01111110_1011_1111_01111110_1011_1111_01111110_1011_1111_0111",
+   "word1": "1110_1011_1111_0111",
+   "prefix_raw": ""
+  },
+  {
+   "page": 183,
+   "mnemonic": "SC",
+   "op1": "R n",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1110_1101_1000_0000",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1110_1101_1000_00001110_1101_1000_00001110_1101_1000_00001110_1101_1000_00001110_1101_1000_00001110_1101_1000_00001110_1101_1000_00001110_1101_1000_00001110_1101_1000_00001110_1101_1000_00001110_1101_1000_00001110_1101_1000_00001110_1101_1000_00001110_1101_1000_00001110_1101_1000_00001110_1101_1000_0000",
+   "word1": "1110_1101_1000_0000",
+   "prefix_raw": ""
+  },
+  {
+   "page": 183,
+   "mnemonic": "RC",
+   "op1": "R n",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1110_1011_0111_1111",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1110_1011_0111_11111110_1011_0111_11111110_1011_0111_11111110_1011_0111_11111110_1011_0111_11111110_1011_0111_11111110_1011_0111_11111110_1011_0111_11111110_1011_0111_11111110_1011_0111_11111110_1011_0111_11111110_1011_0111_11111110_1011_0111_11111110_1011_0111_11111110_1011_0111_11111110_1011_0111_1111",
+   "word1": "1110_1011_0111_1111",
+   "prefix_raw": ""
+  },
+  {
+   "page": 183,
+   "mnemonic": "CPLC",
+   "op1": "R n",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_1110_1100_1111",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_1110_1100_11111111_1110_1100_11111111_1110_1100_11111111_1110_1100_11111111_1110_1100_11111111_1110_1100_11111111_1110_1100_11111111_1110_1100_11111111_1110_1100_11111111_1110_1100_11111111_1110_1100_11111111_1110_1100_11111111_1110_1100_11111111_1110_1100_11111111_1110_1100_11111111_1110_1100_1111",
+   "word1": "1111_1110_1100_1111",
+   "prefix_raw": ""
+  },
+  {
+   "page": 183,
+   "mnemonic": "BLT",
+   "op1": "R n",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1100_0001_rrrr_rrrr",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1100_0001_rrrr_rrrr1100_0001_rrrr_rrrr1100_0001_rrrr_rrrr1100_0001_rrrr_rrrr1100_0001_rrrr_rrrr1100_0001_rrrr_rrrr1100_0001_rrrr_rrrr1100_0001_rrrr_rrrr1100_0001_rrrr_rrrr1100_0001_rrrr_rrrr1100_0001_rrrr_rrrr1100_0001_rrrr_rrrr1100_0001_rrrr_rrrr1100_0001_rrrr_rrrr1100_0001_rrrr_rrrr1100_0001_rrrr_rrrr",
+   "word1": "1100_0001_rrrr_rrrr",
+   "prefix_raw": ""
+  },
+  {
+   "page": 183,
+   "mnemonic": "BGT",
+   "op1": "R n",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1100_0010_rrrr_rrrr",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1100_0010_rrrr_rrrr1100_0010_rrrr_rrrr1100_0010_rrrr_rrrr1100_0010_rrrr_rrrr1100_0010_rrrr_rrrr1100_0010_rrrr_rrrr1100_0010_rrrr_rrrr1100_0010_rrrr_rrrr1100_0010_rrrr_rrrr1100_0010_rrrr_rrrr1100_0010_rrrr_rrrr1100_0010_rrrr_rrrr1100_0010_rrrr_rrrr1100_0010_rrrr_rrrr1100_0010_rrrr_rrrr1100_0010_rrrr_rrrr",
+   "word1": "1100_0010_rrrr_rrrr",
+   "prefix_raw": ""
+  },
+  {
+   "page": 183,
+   "mnemonic": "BLE",
+   "op1": "R n",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1100_0011_rrrr_rrrr",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1100_0011_rrrr_rrrr1100_0011_rrrr_rrrr1100_0011_rrrr_rrrr1100_0011_rrrr_rrrr1100_0011_rrrr_rrrr1100_0011_rrrr_rrrr1100_0011_rrrr_rrrr1100_0011_rrrr_rrrr1100_0011_rrrr_rrrr1100_0011_rrrr_rrrr1100_0011_rrrr_rrrr1100_0011_rrrr_rrrr1100_0011_rrrr_rrrr1100_0011_rrrr_rrrr1100_0011_rrrr_rrrr1100_0011_rrrr_rrrr",
+   "word1": "1100_0011_rrrr_rrrr",
+   "prefix_raw": ""
+  },
+  {
+   "page": 183,
+   "mnemonic": "BGES",
+   "op1": "R n",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1100_0100_rrrr_rrrr",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1100_0100_rrrr_rrrr1100_0100_rrrr_rrrr1100_0100_rrrr_rrrr1100_0100_rrrr_rrrr1100_0100_rrrr_rrrr1100_0100_rrrr_rrrr1100_0100_rrrr_rrrr1100_0100_rrrr_rrrr1100_0100_rrrr_rrrr1100_0100_rrrr_rrrr1100_0100_rrrr_rrrr1100_0100_rrrr_rrrr1100_0100_rrrr_rrrr1100_0100_rrrr_rrrr1100_0100_rrrr_rrrr1100_0100_rrrr_rrrr",
+   "word1": "1100_0100_rrrr_rrrr",
+   "prefix_raw": ""
+  },
+  {
+   "page": 183,
+   "mnemonic": "BLTS",
+   "op1": "R n",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1100_0101_rrrr_rrrr",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1100_0101_rrrr_rrrr1100_0101_rrrr_rrrr1100_0101_rrrr_rrrr1100_0101_rrrr_rrrr1100_0101_rrrr_rrrr1100_0101_rrrr_rrrr1100_0101_rrrr_rrrr1100_0101_rrrr_rrrr1100_0101_rrrr_rrrr1100_0101_rrrr_rrrr1100_0101_rrrr_rrrr1100_0101_rrrr_rrrr1100_0101_rrrr_rrrr1100_0101_rrrr_rrrr1100_0101_rrrr_rrrr1100_0101_rrrr_rrrr",
+   "word1": "1100_0101_rrrr_rrrr",
+   "prefix_raw": ""
+  },
+  {
+   "page": 183,
+   "mnemonic": "BGTS",
+   "op1": "R n",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1100_0110_rrrr_rrrr",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1100_0110_rrrr_rrrr1100_0110_rrrr_rrrr1100_0110_rrrr_rrrr1100_0110_rrrr_rrrr1100_0110_rrrr_rrrr1100_0110_rrrr_rrrr1100_0110_rrrr_rrrr1100_0110_rrrr_rrrr1100_0110_rrrr_rrrr1100_0110_rrrr_rrrr1100_0110_rrrr_rrrr1100_0110_rrrr_rrrr1100_0110_rrrr_rrrr1100_0110_rrrr_rrrr1100_0110_rrrr_rrrr1100_0110_rrrr_rrrr",
+   "word1": "1100_0110_rrrr_rrrr",
+   "prefix_raw": ""
+  },
+  {
+   "page": 183,
+   "mnemonic": "BLES",
+   "op1": "R n",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1100_0111_rrrr_rrrr",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1100_0111_rrrr_rrrr1100_0111_rrrr_rrrr1100_0111_rrrr_rrrr1100_0111_rrrr_rrrr1100_0111_rrrr_rrrr1100_0111_rrrr_rrrr1100_0111_rrrr_rrrr1100_0111_rrrr_rrrr1100_0111_rrrr_rrrr1100_0111_rrrr_rrrr1100_0111_rrrr_rrrr1100_0111_rrrr_rrrr1100_0111_rrrr_rrrr1100_0111_rrrr_rrrr1100_0111_rrrr_rrrr1100_0111_rrrr_rrrr",
+   "word1": "1100_0111_rrrr_rrrr",
+   "prefix_raw": ""
+  },
+  {
+   "page": 183,
+   "mnemonic": "BNE",
+   "op1": "R n",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1100_1000_rrrr_rrrr",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1100_1000_rrrr_rrrr1100_1000_rrrr_rrrr1100_1000_rrrr_rrrr1100_1000_rrrr_rrrr1100_1000_rrrr_rrrr1100_1000_rrrr_rrrr1100_1000_rrrr_rrrr1100_1000_rrrr_rrrr1100_1000_rrrr_rrrr1100_1000_rrrr_rrrr1100_1000_rrrr_rrrr1100_1000_rrrr_rrrr1100_1000_rrrr_rrrr1100_1000_rrrr_rrrr1100_1000_rrrr_rrrr1100_1000_rrrr_rrrr",
+   "word1": "1100_1000_rrrr_rrrr",
+   "prefix_raw": ""
+  },
+  {
+   "page": 183,
+   "mnemonic": "BEQ",
+   "op1": "R n",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1100_1001_rrrr_rrrr",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1100_1001_rrrr_rrrr1100_1001_rrrr_rrrr1100_1001_rrrr_rrrr1100_1001_rrrr_rrrr1100_1001_rrrr_rrrr1100_1001_rrrr_rrrr1100_1001_rrrr_rrrr1100_1001_rrrr_rrrr1100_1001_rrrr_rrrr1100_1001_rrrr_rrrr1100_1001_rrrr_rrrr1100_1001_rrrr_rrrr1100_1001_rrrr_rrrr1100_1001_rrrr_rrrr1100_1001_rrrr_rrrr1100_1001_rrrr_rrrr",
+   "word1": "1100_1001_rrrr_rrrr",
+   "prefix_raw": ""
+  },
+  {
+   "page": 183,
+   "mnemonic": "BNV",
+   "op1": "R n",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1100_1010_rrrr_rrrr",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1100_1010_rrrr_rrrr1100_1010_rrrr_rrrr1100_1010_rrrr_rrrr1100_1010_rrrr_rrrr1100_1010_rrrr_rrrr1100_1010_rrrr_rrrr1100_1010_rrrr_rrrr1100_1010_rrrr_rrrr1100_1010_rrrr_rrrr1100_1010_rrrr_rrrr1100_1010_rrrr_rrrr1100_1010_rrrr_rrrr1100_1010_rrrr_rrrr1100_1010_rrrr_rrrr1100_1010_rrrr_rrrr1100_1010_rrrr_rrrr",
+   "word1": "1100_1010_rrrr_rrrr",
+   "prefix_raw": ""
+  },
+  {
+   "page": 183,
+   "mnemonic": "BOV",
+   "op1": "R n",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1100_1011_rrrr_rrrr",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1100_1011_rrrr_rrrr1100_1011_rrrr_rrrr1100_1011_rrrr_rrrr1100_1011_rrrr_rrrr1100_1011_rrrr_rrrr1100_1011_rrrr_rrrr1100_1011_rrrr_rrrr1100_1011_rrrr_rrrr1100_1011_rrrr_rrrr1100_1011_rrrr_rrrr1100_1011_rrrr_rrrr1100_1011_rrrr_rrrr1100_1011_rrrr_rrrr1100_1011_rrrr_rrrr1100_1011_rrrr_rrrr1100_1011_rrrr_rrrr",
+   "word1": "1100_1011_rrrr_rrrr",
+   "prefix_raw": ""
+  },
+  {
+   "page": 183,
+   "mnemonic": "BPS",
+   "op1": "R n",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1100_1100_rrrr_rrrr",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1100_1100_rrrr_rrrr1100_1100_rrrr_rrrr1100_1100_rrrr_rrrr1100_1100_rrrr_rrrr1100_1100_rrrr_rrrr1100_1100_rrrr_rrrr1100_1100_rrrr_rrrr1100_1100_rrrr_rrrr1100_1100_rrrr_rrrr1100_1100_rrrr_rrrr1100_1100_rrrr_rrrr1100_1100_rrrr_rrrr1100_1100_rrrr_rrrr1100_1100_rrrr_rrrr1100_1100_rrrr_rrrr1100_1100_rrrr_rrrr",
+   "word1": "1100_1100_rrrr_rrrr",
+   "prefix_raw": ""
+  },
+  {
+   "page": 183,
+   "mnemonic": "BNS",
+   "op1": "R n",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1100_1101_rrrr_rrrr",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1100_1101_rrrr_rrrr1100_1101_rrrr_rrrr1100_1101_rrrr_rrrr1100_1101_rrrr_rrrr1100_1101_rrrr_rrrr1100_1101_rrrr_rrrr1100_1101_rrrr_rrrr1100_1101_rrrr_rrrr1100_1101_rrrr_rrrr1100_1101_rrrr_rrrr1100_1101_rrrr_rrrr1100_1101_rrrr_rrrr1100_1101_rrrr_rrrr1100_1101_rrrr_rrrr1100_1101_rrrr_rrrr1100_1101_rrrr_rrrr",
+   "word1": "1100_1101_rrrr_rrrr",
+   "prefix_raw": ""
+  },
+  {
+   "page": 183,
+   "mnemonic": "BAL",
+   "op1": "R n",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1100_1110_rrrr_rrrr",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1100_1110_rrrr_rrrr1100_1110_rrrr_rrrr1100_1110_rrrr_rrrr1100_1110_rrrr_rrrr1100_1110_rrrr_rrrr1100_1110_rrrr_rrrr1100_1110_rrrr_rrrr1100_1110_rrrr_rrrr1100_1110_rrrr_rrrr1100_1110_rrrr_rrrr1100_1110_rrrr_rrrr1100_1110_rrrr_rrrr1100_1110_rrrr_rrrr1100_1110_rrrr_rrrr1100_1110_rrrr_rrrr1100_1110_rrrr_rrrr",
+   "word1": "1100_1110_rrrr_rrrr",
+   "prefix_raw": ""
+  },
+  {
+   "page": 184,
+   "mnemonic": "BRK",
+   "op1": "R n",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_1111_1111_1111",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_1111_1111_11111111_1111_1111_11111111_1111_1111_11111111_1111_1111_11111111_1111_1111_11111111_1111_1111_11111111_1111_1111_11111111_1111_1111_11111111_1111_1111_11111111_1111_1111_11111111_1111_1111_11111111_1111_1111_11111111_1111_1111_11111111_1111_1111_11111111_1111_1111_11111111_1111_1111_1111",
+   "word1": "1111_1111_1111_1111",
+   "prefix_raw": ""
+  },
+  {
+   "page": 184,
+   "mnemonic": "XOR",
+   "op1": "ERn",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_0000_nnn0_0010",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_0000_nnn0_00101111_0000_nnn0_00101111_0000_nnn0_00101111_0000_nnn0_00101111_0000_nnn0_00101111_0000_nnn0_00101111_0000_nnn0_00101111_0000_nnn0_00101111_0000_nnn0_00101111_0000_nnn0_00101111_0000_nnn0_00101111_0000_nnn0_00101111_0000_nnn0_00101111_0000_nnn0_00101111_0000_nnn0_00101111_0000_nnn0_0010",
+   "word1": "1111_0000_nnn0_0010",
+   "prefix_raw": ""
+  },
+  {
+   "page": 184,
+   "mnemonic": "BL",
+   "op1": "Cadr",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_gggg_0000_0001",
+     "lo": 8,
+     "hi": 15
+    },
+    {
+     "tok": "CCCC_CCCC_CCCC_CCCC",
+     "lo": 0,
+     "hi": 7
+    }
+   ],
+   "bitpat0": "1111_gggg_0000_00011111_gggg_0000_00011111_gggg_0000_00011111_gggg_0000_00011111_gggg_0000_00011111_gggg_0000_00011111_gggg_0000_00011111_gggg_0000_0001CCCC_CCCC_CCCC_CCCCCCCC_CCCC_CCCC_CCCCCCCC_CCCC_CCCC_CCCCCCCC_CCCC_CCCC_CCCCCCCC_CCCC_CCCC_CCCCCCCC_CCCC_CCCC_CCCCCCCC_CCCC_CCCC_CCCCCCCC_CCCC_CCCC_CCCC",
+   "word1": "1111_gggg_0000_0001 CCCC_CCCC_CCCC_CCCC",
+   "prefix_raw": ""
+  },
+  {
+   "page": 184,
+   "mnemonic": "BL",
+   "op1": "ERn",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_0000_nnn0_0011",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_0000_nnn0_00111111_0000_nnn0_00111111_0000_nnn0_00111111_0000_nnn0_00111111_0000_nnn0_00111111_0000_nnn0_00111111_0000_nnn0_00111111_0000_nnn0_00111111_0000_nnn0_00111111_0000_nnn0_00111111_0000_nnn0_00111111_0000_nnn0_00111111_0000_nnn0_00111111_0000_nnn0_00111111_0000_nnn0_00111111_0000_nnn0_0011",
+   "word1": "1111_0000_nnn0_0011",
+   "prefix_raw": ""
+  },
+  {
+   "page": 184,
+   "mnemonic": "DIV",
+   "op1": "ERn",
+   "op2": "Rm",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_nnn0_mmmm_1001",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_nnn0_mmmm_10011111_nnn0_mmmm_10011111_nnn0_mmmm_10011111_nnn0_mmmm_10011111_nnn0_mmmm_10011111_nnn0_mmmm_10011111_nnn0_mmmm_10011111_nnn0_mmmm_10011111_nnn0_mmmm_10011111_nnn0_mmmm_10011111_nnn0_mmmm_10011111_nnn0_mmmm_10011111_nnn0_mmmm_10011111_nnn0_mmmm_10011111_nnn0_mmmm_10011111_nnn0_mmmm_1001",
+   "word1": "1111_nnn0_mmmm_1001",
+   "prefix_raw": ""
+  },
+  {
+   "page": 184,
+   "mnemonic": "DEC",
+   "op1": "[EA]",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_1110_0011_1111",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_1110_0011_11111111_1110_0011_11111111_1110_0011_11111111_1110_0011_11111111_1110_0011_11111111_1110_0011_11111111_1110_0011_11111111_1110_0011_11111111_1110_0011_11111111_1110_0011_11111111_1110_0011_11111111_1110_0011_11111111_1110_0011_11111111_1110_0011_11111111_1110_0011_11111111_1110_0011_1111",
+   "word1": "1111_1110_0011_1111",
+   "prefix_raw": ""
+  },
+  {
+   "page": 184,
+   "mnemonic": "RT",
+   "op1": "R n",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_1110_0001_1111",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_1110_0001_11111111_1110_0001_11111111_1110_0001_11111111_1110_0001_11111111_1110_0001_11111111_1110_0001_11111111_1110_0001_11111111_1110_0001_11111111_1110_0001_11111111_1110_0001_11111111_1110_0001_11111111_1110_0001_11111111_1110_0001_11111111_1110_0001_11111111_1110_0001_11111111_1110_0001_1111",
+   "word1": "1111_1110_0001_1111",
+   "prefix_raw": ""
+  },
+  {
+   "page": 184,
+   "mnemonic": "RTI",
+   "op1": "R n",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_1110_0000_1111",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_1110_0000_11111111_1110_0000_11111111_1110_0000_11111111_1110_0000_11111111_1110_0000_11111111_1110_0000_11111111_1110_0000_11111111_1110_0000_11111111_1110_0000_11111111_1110_0000_11111111_1110_0000_11111111_1110_0000_11111111_1110_0000_11111111_1110_0000_11111111_1110_0000_11111111_1110_0000_1111",
+   "word1": "1111_1110_0000_1111",
+   "prefix_raw": ""
+  },
+  {
+   "page": 184,
+   "mnemonic": "NOP",
+   "op1": "R n",
+   "op2": "obj",
+   "dsr": false,
+   "word0": [
+    {
+     "tok": "1111_1110_1000_1111",
+     "lo": 0,
+     "hi": 15
+    }
+   ],
+   "bitpat0": "1111_1110_1000_11111111_1110_1000_11111111_1110_1000_11111111_1110_1000_11111111_1110_1000_11111111_1110_1000_11111111_1110_1000_11111111_1110_1000_11111111_1110_1000_11111111_1110_1000_11111111_1110_1000_11111111_1110_1000_11111111_1110_1000_11111111_1110_1000_11111111_1110_1000_11111111_1110_1000_1111",
+   "word1": "1111_1110_1000_1111",
+   "prefix_raw": ""
+  }
+ ]
+}

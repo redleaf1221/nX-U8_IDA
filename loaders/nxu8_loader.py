@@ -115,6 +115,38 @@ def _set_processor(name):
     return False
 
 
+def _analysis_flags():
+    """Analysis flags for a raw firmware image.
+
+    ``AF_MARKCODE`` ("mark typical code sequences as code") is always cleared:
+    with a 16 bit ISA almost every byte pair decodes to *something*, so that
+    pass would turn fonts, tables and fill patterns into thousands of bogus
+    instructions.  Code is discovered from the entry points and the instruction
+    flow; everything else stays data.
+
+    ``NXU8_CLEAR_AF`` adds more flags to clear, by name or by mask:
+    ``NXU8_CLEAR_AF=AF_UNK`` or ``NXU8_CLEAR_AF=0x20``.
+    """
+    af = ida_ida.inf_get_af()
+    clear = int(getattr(ida_ida, "AF_MARKCODE", 0))
+    spec = os.environ.get("NXU8_CLEAR_AF") or ""
+    for tok in spec.replace(" ", "").split(","):
+        if not tok:
+            continue
+        if tok.upper().startswith("AF_"):
+            v = getattr(ida_ida, tok.upper(), None)
+            if isinstance(v, int):
+                clear |= v
+            else:
+                print("nxu8: no such analysis flag: %s" % tok)
+        else:
+            try:
+                clear |= int(tok, 0)
+            except ValueError:
+                print("nxu8: bad NXU8_CLEAR_AF token: %s" % tok)
+    return af, af & ~clear
+
+
 def load_file(li, neflags, format):
     size = _filesize(li)
     if size <= 0:
@@ -134,16 +166,14 @@ def load_file(li, neflags, format):
                  ida_segment.SEGPERM_READ | ida_segment.SEGPERM_EXEC)
     li.file2base(0, 0, size, 0)
 
-    # Keep the kernel from guessing code: AF_MARKCODE is the "mark typical code
-    # sequences as code" pass.  With a 16 bit ISA almost every byte pair decodes
-    # to something, so that pass would turn fonts/tables/fill patterns into
-    # thousands of bogus instructions.  Code is discovered from the entry points
-    # and the instruction flow; everything else stays data.
+    # Keep the kernel from guessing: see _analysis_flags().
     try:
-        af = ida_ida.inf_get_af()
-        ida_ida.inf_set_af(af & ~ida_ida.AF_MARKCODE)
+        af, new_af = _analysis_flags()
+        ida_ida.inf_set_af(new_af)
+        print("nxu8: analysis flags 0x%08X -> 0x%08X"
+              % (af, ida_ida.inf_get_af()))
     except Exception as e:
-        print("cannot clear AF_MARKCODE: %s" % e)
+        print("cannot set the analysis flags: %s" % e)
 
     # ---- data space ----
     # Only data physical segment #0 is materialised: the firmware in practice
