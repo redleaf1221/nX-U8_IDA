@@ -25,8 +25,8 @@
   },
   "ida": {
    "path": "C:\\UserData\\projects\\Casio\\workspace\\fx-991CNX_VerC.ida_symbols.json",
-   "sha": "32fa014a854b2e27",
-   "symbols": 25
+   "sha": "a4b012058ffbe392",
+   "symbols": 43
   },
   "emu": {
    "path": "CasioEmuMsvc/CasioEmuMsvc/src",
@@ -41,13 +41,13 @@
   "emu": 20
  },
  "stats": {
-  "code_symbols": 298,
+  "code_symbols": 310,
   "data_symbols": 161,
   "sfr_symbols": 135,
   "ram_symbols": 26,
   "tag_sfr_entries": 25,
   "duplicate_names": 8,
-  "conflicts": 80,
+  "conflicts": 81,
   "aliases": 1,
   "labels_used": 49,
   "labels_skipped": 15
@@ -65,6 +65,7 @@
    "count": 11,
    "elem": "u16 seg-relative",
    "split": null,
+   "loader": null,
    "comment": "class -> handler, index = class*2; target = 0x10000|entry\n11 x u16 seg-relative",
    "also": []
   },
@@ -79,7 +80,8 @@
    "size": 300,
    "count": null,
    "elem": "10-byte record",
-   "split": null,
+   "split": 300,
+   "loader": null,
    "comment": "FD30+ physical constants: (byte2-0x30)*10 + 0x2E66",
    "also": []
   },
@@ -94,7 +96,8 @@
    "size": 66,
    "count": 33,
    "elem": "u16 seg-relative",
-   "split": null,
+   "split": 124,
+   "loader": null,
    "comment": "FD00..FD1F -> handler; index = (byte2+1)*2; only byte2<0x30 is checked\n33 x u16 seg-relative",
    "also": []
   },
@@ -110,7 +113,88 @@
    "count": null,
    "elem": "u16 seg-relative",
    "split": null,
+   "loader": null,
    "comment": "OOB for an=FD20: 0x5402 -> 0x15402 (first word past the table)",
+   "also": []
+  },
+  {
+   "space": "code",
+   "off": 12670,
+   "ea": 12670,
+   "name": "token_action_table",
+   "source": "ida",
+   "kind": "data",
+   "alias": null,
+   "size": 384,
+   "count": 192,
+   "elem": "u16 seg-relative",
+   "split": null,
+   "loader": "0x16AB4",
+   "comment": "index = R1 at 0x16A92 (base 0x317E) or 21+R1 at 0x16B40 (base 0x31A8); last reachable index 191 = 0x32FE; 0x6154 = 'return 2' stub fills the unused slots\n192 x u16 seg-relative",
+   "also": []
+  },
+  {
+   "space": "code",
+   "off": 13570,
+   "ea": 13570,
+   "name": "submode_dispatch_table_3502",
+   "source": "ida",
+   "kind": "data",
+   "alias": null,
+   "size": 14,
+   "count": 7,
+   "elem": "u16 seg-relative",
+   "split": null,
+   "loader": null,
+   "comment": "index = (submode-2)*2 from loader 0x119AA; the four submode tables are 7 entries apart and the pointer run ends at 0x353C\n7 x u16 seg-relative",
+   "also": []
+  },
+  {
+   "space": "code",
+   "off": 13584,
+   "ea": 13584,
+   "name": "submode_dispatch_table_3510",
+   "source": "ida",
+   "kind": "data",
+   "alias": null,
+   "size": 14,
+   "count": 7,
+   "elem": "u16 seg-relative",
+   "split": null,
+   "loader": null,
+   "comment": "index = (submode-2)*2 from loader 0x12B4A\n7 x u16 seg-relative",
+   "also": []
+  },
+  {
+   "space": "code",
+   "off": 13598,
+   "ea": 13598,
+   "name": "submode_dispatch_table_351E",
+   "source": "ida",
+   "kind": "data",
+   "alias": null,
+   "size": 14,
+   "count": 7,
+   "elem": "u16 seg-relative",
+   "split": null,
+   "loader": null,
+   "comment": "index = (submode-2)*2 from loader 0x12AD8\n7 x u16 seg-relative",
+   "also": []
+  },
+  {
+   "space": "code",
+   "off": 13612,
+   "ea": 13612,
+   "name": "submode_dispatch_table_352C",
+   "source": "ida",
+   "kind": "data",
+   "alias": null,
+   "size": 14,
+   "count": 7,
+   "elem": "u16 seg-relative",
+   "split": null,
+   "loader": null,
+   "comment": "index = (submode-2)*2 from loader 0x12B26\n7 x u16 seg-relative",
    "also": []
   },
   {
@@ -125,6 +209,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "清除ddd4 y-最后一行\nparams: uint8_t y",
    "also": []
   },
@@ -140,6 +225,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "清除ScreenBuffer1的0-y行\nparams: uint8_t y",
    "also": []
   },
@@ -155,6 +241,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "填充屏幕# r1: bit 0: clear DDD4, bit 1: clear real screen, bit 2: clear E3D4\n.l_03E\t\t.bit_2_on\n.l_022\t\t.bit_0_off\n.l_03A\t\t.bit_1_off\n# legal values: 0-4 (if the value is >=4 then it's as if it's and'd with 3)\n# (compiler bug? if the enum is (0, 1, 2, 4) then the compiler assumes that any value not in (0..4) is undefined behavior)\n\nparams: uint8_t pattern,enum screenbuffer",
    "also": []
   },
@@ -170,6 +257,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "清除DDD4屏幕缓冲区\nparams: void",
    "also": [
     {
@@ -196,6 +284,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把y-末尾移动到第一行然后清除y-末尾。原谅我糟糕的命名\nparams: uint8_t y",
    "also": []
   },
@@ -211,6 +300,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "从(r0,r1)画一条长r2的竖线，\nr3\n位7(0x80)：起始点右侧像素\n\n位6(0x40)：结束点右侧像素\n\n位5(0x20)：起始点左侧像素\n\n位4(0x10)：结束点左侧像素\nparams: uint8_t x,uint8_t y,uint8_t height,uint8_t style",
    "also": []
   },
@@ -226,6 +316,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "向量矩阵使用，在(r0,r1)绘制中括号\nParam位字段结构：\n * 位 15 (0x8000): 绘制右括号的下半部分\n * 位 14 (0x4000): 绘制右括号的上半部分  \n * 位 13 (0x2000): 绘制左括号的下半部分\n * 位 12 (0x1000): 绘制左括号的上半部分\n * 位 7-0: Y方向结束坐标（控制括号高度）\nparams: uint8_t x,uint8_t y,uint16_t param",
    "also": []
   },
@@ -241,6 +332,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "绘制斜线\nparams: char x1,char y1,char x2,char y2",
    "also": []
   },
@@ -256,6 +348,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "labels.txt@VerF 008170 (window 16)",
    "also": []
   },
@@ -271,6 +364,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "将列锁定为0，然后运行Graph_Lineprint，即在(0,r1)行处打印er2处字符串，r0返回打印字符数，er2返回打印到的字符的指针",
    "also": []
   },
@@ -286,6 +380,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "在(r0,r1)处打印er2处字符串，r0返回打印字符数，er2返回打印到的字符的指针\nparams: {uint8_t num,char* end}(uint8_t x,int8_t y,char* str)",
    "also": [
     {
@@ -307,6 +402,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "labels.txt@VerF 00828C (window 16)",
    "also": []
   },
@@ -322,6 +418,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "(r0，r1)处打印单字节字符\nparams: uint8_t x,uint8_t y,char char",
    "also": []
   },
@@ -337,6 +434,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "labels.txt@VerF 00835C (window 16)",
    "also": []
   },
@@ -352,6 +450,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "在(r0,r1)打印单字符\nparams: uint8_t col,uint8_t row,wchar char",
    "also": [
     {
@@ -373,6 +472,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "labels.txt@VerF 0083DE (window 8)",
    "also": []
   },
@@ -388,6 +488,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "清除(r0,r1)处像素，带范围检测",
    "also": []
   },
@@ -403,6 +504,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "在(r0,r1)处绘制像素，带范围检测\nparams: uint8_t x,uint8_t y",
    "also": []
   },
@@ -418,6 +520,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "设置(r0,r1)处的像素颜色，0黑1白\nparams: uint8_t x,uint8_t y,bool color",
    "also": [
     {
@@ -439,6 +542,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "混合像素绘制\nparams: uint8_t src,uint8_t mask,uint8_t* dst",
    "also": []
   },
@@ -454,6 +558,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "绘制混合像素\nparams: uint8_t* dst,uint8_t* src,uint8_t mask",
    "also": [
     {
@@ -475,6 +580,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把ddd4复制到e3d4",
    "also": [
     {
@@ -501,6 +607,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把E3D4绘制到屏幕上",
    "also": []
   },
@@ -516,6 +623,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "labels.txt@VerF 008766 (window 16)",
    "also": []
   },
@@ -531,6 +639,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把DDD4绘制到屏幕上",
    "also": []
   },
@@ -546,6 +655,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "labels.txt@VerF 008772 (window 16)",
    "also": []
   },
@@ -561,6 +671,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把坐标(r0,r1)转换为内存地址存到[er2]\nparams: uint8_t x,int8_t y,&uint8_t* addr",
    "also": []
   },
@@ -576,6 +687,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "绘制Shift，Alpha，Sto指示灯",
    "also": []
   },
@@ -591,6 +703,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "在DDD4设置指示灯并绘制到屏幕\nparams: void",
    "also": []
   },
@@ -606,6 +719,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "绘制变量，格式就是变量格式，只在向量统计矩阵那些地方用，长度是固定的6\n[er0]是变量，er2坐标，sp+1高亮\nparams: num* num,char x,char y,char isHighlight",
    "also": []
   },
@@ -621,6 +735,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "绘制白色矩形\nparams: ER0 xy, ER2 size",
    "also": []
   },
@@ -636,6 +751,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "绘制黑色矩形\nparams: ER0 xy, ER2 size",
    "also": []
   },
@@ -651,6 +767,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "r0：x轴位置，r1：y轴位置，r2：x轴范围，r3：y轴范围，堆栈后4字节:bitmap位置\nparams: uint8_t x,int8_t y,uint8_t x_range,uint8_t y_range, uint8_t* bitmap",
    "also": []
   },
@@ -666,6 +783,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "labels.txt@VerF 008B3C (window 16)",
    "also": []
   },
@@ -681,6 +799,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "labels.txt@VerF 008C2C (window 16)",
    "also": []
   },
@@ -696,6 +815,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "将0xF050读取至R0\nparams: void",
    "also": []
   },
@@ -711,6 +831,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -719,14 +840,15 @@
    "off": 36078,
    "ea": 36078,
    "name": "ramReset",
-   "source": "tags",
-   "kind": "FUN",
+   "source": "ida",
+   "kind": "func",
    "alias": null,
    "size": null,
    "count": null,
-   "elem": null,
+   "elem": "",
    "split": null,
-   "comment": "",
+   "loader": null,
+   "comment": "boot/common reset: calls history_reset_by_mode at 0x8D50",
    "also": []
   },
   {
@@ -741,6 +863,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "判断按键内码是否为字符（含多字节字符、带框字符）\nparams: ER0 keycode",
    "also": []
   },
@@ -756,6 +879,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "labels.txt@VerF 008F10 (window 16)",
    "also": []
   },
@@ -771,6 +895,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "填充D16C至D180为0，这里是内部计算结果存储位置\nparams: void",
    "also": []
   },
@@ -786,6 +911,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "填充0\nparams: ER0 *ptr, ER2 length\nlabels.txt@VerF 009024 (window 8)",
    "also": []
   },
@@ -801,7 +927,24 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把src指向的10字节复制到第idx个变量，若模式为45或C4，还复制下10字节到虚部\nparams: R0 idx, ER2 * src",
+   "also": []
+  },
+  {
+   "space": "code",
+   "off": 37056,
+   "ea": 37056,
+   "name": "ram_signature_init",
+   "source": "ida",
+   "kind": "func",
+   "alias": null,
+   "size": null,
+   "count": null,
+   "elem": "",
+   "split": null,
+   "loader": null,
+   "comment": "writes 0F 0E 0D ... 00 to 0xDBD0",
    "also": []
   },
   {
@@ -809,14 +952,15 @@
    "off": 37070,
    "ea": 37070,
    "name": "SystemResetTest",
-   "source": "tags",
-   "kind": "FUN",
+   "source": "ida",
+   "kind": "func",
    "alias": null,
    "size": null,
    "count": null,
-   "elem": null,
+   "elem": "",
    "split": null,
-   "comment": "决定开机是否触发全局初始化 r0=01触发初始化 否则不触发",
+   "loader": null,
+   "comment": "boot RAM-integrity test: signature 0xDBD0 (0F..00) + contrast 0B..1F + 10 vars at 0xD31A; mainMode NOT checked\n决定开机是否触发全局初始化 r0=01触发初始化 否则不触发",
    "also": []
   },
   {
@@ -831,6 +975,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "关机函数(带logo)",
    "also": []
   },
@@ -846,6 +991,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "等待er0个tick(1 tick 是1/8192秒 )\nparams: unsigned int tick\nlabels.txt@VerF 0091D6 (window 12)",
    "also": []
   },
@@ -861,6 +1007,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -876,6 +1023,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -891,6 +1039,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -906,6 +1055,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -921,6 +1071,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -936,6 +1087,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "params: void",
    "also": []
   },
@@ -951,6 +1103,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "关闭屏幕显示",
    "also": []
   },
@@ -966,6 +1119,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "设置屏幕对比度\nparams: uint8_t contrast",
    "also": []
   },
@@ -981,6 +1135,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "初始化时钟配置",
    "also": []
   },
@@ -996,6 +1151,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "初始化并打开屏幕",
    "also": [
     {
@@ -1022,6 +1178,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "进入计算时界面，根据计算模式决定是否计算时关闭主屏幕\nparams: void",
    "also": []
   },
@@ -1037,6 +1194,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "关闭屏幕但是保留状态栏\n留出功耗给cpu计算\nparams: void",
    "also": []
   },
@@ -1052,6 +1210,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "清除上方非状态函数标志",
    "also": []
   },
@@ -1067,6 +1226,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "设置左上角⏸灯\nparams: bool sign",
    "also": []
   },
@@ -1082,6 +1242,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "打开KI中断\nparams: void",
    "also": []
   },
@@ -1097,6 +1258,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "关闭KI中断\nparams: void",
    "also": []
   },
@@ -1112,6 +1274,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "设置所有KO高电平\nparams: void",
    "also": []
   },
@@ -1127,6 +1290,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "设置所有KO低电平\nparams: void",
    "also": []
   },
@@ -1142,6 +1306,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "检测是否有任意键按下\nparams: bool(void)",
    "also": []
   },
@@ -1157,6 +1322,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "返回等于键是否按下,会更新D150\nparams: bool(void)",
    "also": []
   },
@@ -1172,6 +1338,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "labels.txt@VerF 00946A (window 8)",
    "also": []
   },
@@ -1187,6 +1354,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "低elevel的brk处理函数，大多数时候死机pc的地方",
    "also": []
   },
@@ -1202,6 +1370,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "程序入口",
    "also": []
   },
@@ -1217,6 +1386,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "计算在当前字体设置的字符串显示总长\nparams: ER0 *pzstr",
    "also": []
   },
@@ -1232,6 +1402,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "内存移动\nparams: char* dst,char* src,size_t n",
    "also": [
     {
@@ -1253,6 +1424,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "等待按下=或AC，=返回1，AC返回0\nparams: void",
    "also": []
   },
@@ -1268,6 +1440,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "函数开头备份\nparams: void",
    "also": [
     {
@@ -1289,6 +1462,7 @@
    "count": null,
    "elem": "",
    "split": null,
+   "loader": null,
    "comment": "MOV ER14, SP; establishes FP",
    "also": []
   },
@@ -1304,6 +1478,7 @@
    "count": null,
    "elem": "",
    "split": null,
+   "loader": null,
    "comment": "MOV SP, ER14; POP XR4; POP QR8; POP PC (quickcpy++ gadget)",
    "also": [
     {
@@ -1330,6 +1505,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "按照index和语言，找到相应字符串并复制到target，然后返回字符串长度\nparams: ER0 index, ER2 *target",
    "also": []
   },
@@ -1345,6 +1521,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "功能: 计算上一个完整字符（可能是双字节字符）的起始位置\n参数: ER0 - 缓冲区起始地址, ER2 - 当前指针位置\n返回: ER0 - 上一个字符的起始地址\nparams: ER0 *buffer_start, ER2 *current",
    "also": []
   },
@@ -1360,6 +1537,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "基数模式主函数\nparams: void",
    "also": []
   },
@@ -1375,6 +1553,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "更新右上角太阳能标志",
    "also": []
   },
@@ -1390,6 +1569,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "很重要的地址 掌管了计算器常规按键处理\n还在研究",
    "also": []
   },
@@ -1405,6 +1585,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -1420,6 +1601,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -1435,6 +1617,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "判断按键内码是否为右键",
    "also": []
   },
@@ -1450,7 +1633,24 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
+   "also": []
+  },
+  {
+   "space": "code",
+   "off": 49996,
+   "ea": 49996,
+   "name": "redo_buffer_clear",
+   "source": "ida",
+   "kind": "func",
+   "alias": null,
+   "size": null,
+   "count": null,
+   "elem": "",
+   "split": null,
+   "loader": null,
+   "comment": "memzero(0xD248,0xC8) redo buffer; runs even in 68 mode",
    "also": []
   },
   {
@@ -1465,6 +1665,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把er0处以变量格式设为2**16\nparams: Num* a",
    "also": []
   },
@@ -1480,6 +1681,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "字符串复制\nparams: char* dst,chat* src",
    "also": [
     {
@@ -1506,6 +1708,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "return R0>=0xF0;\nparams: R0",
    "also": []
   },
@@ -1521,6 +1724,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "如果键码是带框字符，就把他转化成对应的单字节字符\nparams: ER0 keycode",
    "also": []
   },
@@ -1536,7 +1740,24 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "矩阵模式主函数",
+   "also": []
+  },
+  {
+   "space": "code",
+   "off": 56272,
+   "ea": 56272,
+   "name": "ram_signature_16",
+   "source": "ida",
+   "kind": "data",
+   "alias": null,
+   "size": 16,
+   "count": null,
+   "elem": "u8",
+   "split": null,
+   "loader": null,
+   "comment": "16-byte RAM signature 0F..00",
    "also": []
   },
   {
@@ -1551,7 +1772,24 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
+   "also": []
+  },
+  {
+   "space": "code",
+   "off": 60444,
+   "ea": 60444,
+   "name": "reset_defaults_after_full",
+   "source": "ida",
+   "kind": "func",
+   "alias": null,
+   "size": null,
+   "count": null,
+   "elem": "",
+   "split": null,
+   "loader": null,
+   "comment": "after full init: ramReset_1, Copy_default_settings, mainMode=0xC1",
    "also": []
   },
   {
@@ -1566,6 +1804,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "内存填充\nparams: void *addr, char c, size_t n",
    "also": [
     {
@@ -1587,6 +1826,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "返回a*b，16位*16位=32位，无符号\nparams: uint32_t(uint16_t a,uint16_t b)",
    "also": []
   },
@@ -1602,6 +1842,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "等待按下任意按键并把16位键码储存在er0传入地址\nparams: uint16_t &key",
    "also": []
   },
@@ -1617,6 +1858,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "a=a**b\nparams: num* a,num* b",
    "also": []
   },
@@ -1632,6 +1874,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "将er12设置为4之后运行get_system_info，即从[0x03ffd8+0x04]处读取数据到r0",
    "also": []
   },
@@ -1647,6 +1890,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "将er12设置为2之后运行get_system_info，即从[0x03ffd8+0x02]处读取数据到r0",
    "also": []
   },
@@ -1662,6 +1906,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "将er12设置为1之后运行get_system_info，即从[0x03ffd8+0x01]处读取数据到r0",
    "also": []
   },
@@ -1677,6 +1922,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "将er12设置为0之后运行get_system_info，即从[0x03ffd8]处读取数据到r0",
    "also": []
   },
@@ -1692,6 +1938,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "从[0x03ffd8+er12]处读取数据到r0",
    "also": []
   },
@@ -1707,6 +1954,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "将序列号从后往前复制到[ER0]处",
    "also": []
   },
@@ -1722,6 +1970,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "从0x3FFC0处复制0x10(24)个字节到0xD11A处，用于重置flag",
    "also": []
   },
@@ -1737,6 +1986,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "labels.txt@VerF 01385A (window 16)",
    "also": []
   },
@@ -1752,6 +2002,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "labels.txt@VerF 0138F8 (window 16)",
    "also": []
   },
@@ -1767,6 +2018,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "labels.txt@VerF 013960 (window 16)",
    "also": []
   },
@@ -1782,6 +2034,7 @@
    "count": null,
    "elem": "",
    "split": null,
+   "loader": null,
    "comment": "shared LEAVE: MOV SP, ER14 (ER14/FP is a general register) then POP XR4/QR8/LR",
    "also": [
     {
@@ -1803,6 +2056,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "*(num*)er8 *= *(num*)er2",
    "also": []
   },
@@ -1818,6 +2072,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "er8指向的num复制到er2",
    "also": []
   },
@@ -1833,6 +2088,7 @@
    "count": null,
    "elem": "",
    "split": null,
+   "loader": null,
    "comment": "middle of sub_15320 (BNE), reached via FD20 OOB; prologue skipped",
    "also": []
   },
@@ -1848,6 +2104,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "将变量格式数据转化为字符串，基数模式输出格式，具体格式由D112决定\nparams: ER0 *var, ER2 *output",
    "also": []
   },
@@ -1863,6 +2120,7 @@
    "count": null,
    "elem": "",
    "split": null,
+   "loader": null,
    "comment": "fetch next token: sub_D4C8 builds 0xFExx/0xFDxx, token_class returns class",
    "also": []
   },
@@ -1878,6 +2136,7 @@
    "count": null,
    "elem": "",
    "split": null,
+   "loader": null,
    "comment": "token->class: FD=>6, FE/FA=>3, FB=>7/8, else by byte range (0..0x0F)",
    "also": []
   },
@@ -1893,6 +2152,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -1908,6 +2168,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "labels.txt@VerF 016458 (window 16)",
    "also": []
   },
@@ -1923,6 +2184,7 @@
    "count": null,
    "elem": "",
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -1938,6 +2200,7 @@
    "count": null,
    "elem": "",
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -1953,6 +2216,7 @@
    "count": null,
    "elem": "",
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -1968,6 +2232,7 @@
    "count": null,
    "elem": "",
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -1983,6 +2248,7 @@
    "count": null,
    "elem": "",
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -1998,6 +2264,7 @@
    "count": null,
    "elem": "",
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -2013,6 +2280,7 @@
    "count": null,
    "elem": "",
    "split": null,
+   "loader": null,
    "comment": "class 6 handler: FD/FE/FB/FA prefixed tokens",
    "also": []
   },
@@ -2028,6 +2296,7 @@
    "count": null,
    "elem": "",
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -2043,6 +2312,7 @@
    "count": null,
    "elem": "",
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -2058,6 +2328,7 @@
    "count": null,
    "elem": "",
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -2073,6 +2344,7 @@
    "count": null,
    "elem": "",
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -2088,6 +2360,7 @@
    "count": null,
    "elem": "",
    "split": null,
+   "loader": null,
    "comment": "expression evaluator main loop\nlabels.txt@VerF 0177DA (window 16)",
    "also": []
   },
@@ -2103,6 +2376,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "从index获取中间变量地址，主要根式计算在用\nparams: uint8_t index",
    "also": []
   },
@@ -2118,6 +2392,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "带合法性检查的a/=b\nparams: num* a,num* b",
    "also": []
   },
@@ -2133,6 +2408,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "Var2=1",
    "also": []
   },
@@ -2148,6 +2424,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把Var2设为1.11111111111111",
    "also": []
   },
@@ -2163,6 +2440,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "Var2=0.9",
    "also": []
   },
@@ -2178,6 +2456,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "Var2=200",
    "also": []
   },
@@ -2193,6 +2472,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "Var2=80但是不是规范数字，注意",
    "also": []
   },
@@ -2208,6 +2488,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把Var1设为e（2.71828...）",
    "also": []
   },
@@ -2223,6 +2504,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -2238,6 +2520,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "复制Var5到Var2",
    "also": []
   },
@@ -2253,6 +2536,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "复制Var2到Var5",
    "also": []
   },
@@ -2268,6 +2552,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "复制Var1到Var5",
    "also": []
   },
@@ -2283,6 +2568,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "复制Var3到Var1",
    "also": []
   },
@@ -2298,6 +2584,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "复制Var3到Var2",
    "also": []
   },
@@ -2313,6 +2600,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "复制Var1到Var3",
    "also": []
   },
@@ -2328,6 +2616,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "复制Var6到Var2",
    "also": []
   },
@@ -2343,6 +2632,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "复制Var1到Var6",
    "also": []
   },
@@ -2358,6 +2648,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "复制Var4到Var2",
    "also": []
   },
@@ -2373,6 +2664,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "复制Var1到Var4",
    "also": []
   },
@@ -2388,6 +2680,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "复制Var1到Var2",
    "also": []
   },
@@ -2403,6 +2696,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "复制Var2到Var1",
    "also": []
   },
@@ -2418,6 +2712,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把Var2复制到Var6",
    "also": []
   },
@@ -2433,6 +2728,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把Var6复制到Var1",
    "also": []
   },
@@ -2448,6 +2744,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把Var4复制到Var1",
    "also": []
   },
@@ -2463,6 +2760,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把D010复制到D030",
    "also": []
   },
@@ -2478,6 +2776,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "判断Var1在10位有效数字下是不是整数，0是，1不是\nparams: int(void)",
    "also": []
   },
@@ -2493,6 +2792,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "判断Var1是不是整数，1不是，0是\nparams: int(void)",
    "also": []
   },
@@ -2508,6 +2808,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "qr0 |= qr8",
    "also": []
   },
@@ -2523,6 +2824,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -2538,6 +2840,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "B把Var2从分数转换为浮点，无检测，float保持不变",
    "also": []
   },
@@ -2553,6 +2856,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "这里会把Var2设成1",
    "also": []
   },
@@ -2568,6 +2872,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -2583,6 +2888,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "获取Var4分数线的位置(离末尾多少nibble),0是没有分数线\nparams: int(void)",
    "also": []
   },
@@ -2598,6 +2904,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "码住一下，等会改",
    "also": []
   },
@@ -2613,6 +2920,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "200/pi",
    "also": []
   },
@@ -2628,6 +2936,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "如果末尾是000x或者999x就舍入",
    "also": []
   },
@@ -2643,6 +2952,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "清除Var1符号",
    "also": []
   },
@@ -2658,6 +2968,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "交换d000和d010",
    "also": []
   },
@@ -2673,6 +2984,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "交换Var1和Var4",
    "also": []
   },
@@ -2688,6 +3000,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "交换Var1和Var6",
    "also": []
   },
@@ -2703,6 +3016,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "交换Var2和Var4",
    "also": []
   },
@@ -2718,6 +3032,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "交换Var2和Var6",
    "also": []
   },
@@ -2733,6 +3048,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "1不是0是",
    "also": []
   },
@@ -2748,6 +3064,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "Var2是不是合法float，1是不合法\nparams: bool(void)",
    "also": []
   },
@@ -2763,6 +3080,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "Var1是不是合法float，1是不合法\nparams: bool(void)",
    "also": []
   },
@@ -2778,6 +3096,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "清除Var1度分秒标志，r0如果是error类型数返回1否则0\nparams: int(void)",
    "also": []
   },
@@ -2793,6 +3112,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "清除Var1和Var2度分秒标志，r0如果是error类型数返回1否则0，r1返回修改的个数\nparams: {int ret,int changed}(void)",
    "also": []
   },
@@ -2808,6 +3128,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -2823,6 +3144,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "qr0的bcd除以10",
    "also": []
   },
@@ -2838,6 +3160,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -2853,6 +3176,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "qr0的bcd乘十",
    "also": []
   },
@@ -2868,6 +3192,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "没搞明白干什么，码住，把r1-r9表示的bcd乘10",
    "also": []
   },
@@ -2883,6 +3208,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把Var4的2-10字节右移d00b个nib，保留第一个字节，超出18按18算",
    "also": []
   },
@@ -2898,6 +3224,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把Var4的2-10字节左移d00b个nib，第一个字节置0，超出18按18算",
    "also": []
   },
@@ -2913,6 +3240,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -2928,6 +3256,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -2943,6 +3272,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "太几把奇怪了，这个函数简直是左右脑互搏。它是一个float改写函数，有几个退出条件，一个是最多移位16下（一共就8字节这就废话），，一个是成功移位到x10^12的形式开始修约。但是，但是，移位到能修约的最后一位数字有值必定经历倒数第二位数字有值，这会触发第三个退出条件，如果最后两位有数就退出不移位了。然后就Normalize改回去了？？？？它永远不可能到达修约，那么它到底干什么用的？\n\n好吧有点眉目了，如果是12位内整数能返回0否则是1还能把d00c设置为最低位。\n完全没有用好叭",
    "also": []
   },
@@ -2958,6 +3288,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "除10指数加1",
    "also": []
   },
@@ -2973,6 +3304,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "给Var1开根号，码住一下仔细研究，先打个标",
    "also": []
   },
@@ -2988,6 +3320,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "对Var1取倒数",
    "also": []
   },
@@ -3003,6 +3336,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -3018,6 +3352,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "Var1/=Var2，除以0会返回f3000...就是error。码住Var3的作用",
    "also": []
   },
@@ -3033,6 +3368,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "Var1*=Var1,error 不变",
    "also": []
   },
@@ -3048,6 +3384,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "Var1*=Var2，数字乘error是error。码住一下那个R0啥功能还没看",
    "also": []
   },
@@ -3063,6 +3400,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -3078,6 +3416,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "标准库bcd,qr0+=qr8",
    "also": []
   },
@@ -3093,6 +3432,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "标准库bcd,qr0-=qr8",
    "also": []
   },
@@ -3108,6 +3448,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -3123,6 +3464,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把[er0]加载到Var1，[er2]加载到Var2\nparams: num* var1,num* var2",
    "also": []
   },
@@ -3138,6 +3480,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把[er0]处变量加载到d000\nparams: num* var",
    "also": []
   },
@@ -3153,6 +3496,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把[er2]处数字加载到d010\nparams: num* dummy,num* var",
    "also": []
   },
@@ -3168,6 +3512,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把Var1的值按照num格式存入calculateOperand1的地址",
    "also": []
   },
@@ -3183,6 +3528,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把Var2的值按照num格式存入calculateOperand2的地址",
    "also": []
   },
@@ -3198,6 +3544,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "获取Var1格式，0是error，1是float，2是分数，4是度分秒，8是根式\nparams: uint8_t type",
    "also": []
   },
@@ -3213,6 +3560,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "var1=Var2-Var1",
    "also": []
   },
@@ -3228,6 +3576,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "var1++",
    "also": []
   },
@@ -3243,6 +3592,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "Var1--",
    "also": []
   },
@@ -3258,6 +3608,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "var1=var2-var1",
    "also": []
   },
@@ -3273,6 +3624,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "Var1减去Var2会破坏Var2，减出来有效精度小于2位会归零，e和error运算变error",
    "also": []
   },
@@ -3288,6 +3640,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -3303,6 +3656,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -3318,6 +3672,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "Var1+=Var2，会破坏Var2，+error变error",
    "also": []
   },
@@ -3333,6 +3688,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "Var1+=Var2会破坏Var2修改一坨东西",
    "also": []
   },
@@ -3348,6 +3704,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "规范化Var1，包括消除前导0和四舍五入",
    "also": []
   },
@@ -3363,6 +3720,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "如果绝对值下Var1严格小于Var2返回1，错误其它情况返回0。会把Var2符号和Var1统一\nparams: bool(void)",
    "also": []
   },
@@ -3378,6 +3736,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "不知道啥用，先乱取个名字，把Var1设成f3xxxxxx",
    "also": []
   },
@@ -3393,6 +3752,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "params: num* a,num* b",
    "also": []
   },
@@ -3408,6 +3768,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "params: num* a,num* b",
    "also": []
   },
@@ -3423,6 +3784,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "params: num* a,num* b",
    "also": []
   },
@@ -3438,6 +3800,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "a*=b\nparams: num* a,num* b",
    "also": []
   },
@@ -3453,6 +3816,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "a/=b\nparams: num* a,num* b",
    "also": []
   },
@@ -3468,6 +3832,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "a+=b\nparams: num* a,num* b",
    "also": []
   },
@@ -3483,6 +3848,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "[er0]处变量减去[er2]\nparams: num* a,num* b",
    "also": []
   },
@@ -3498,6 +3864,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "er0处变量加上er2处\nparams: num* a,num* b",
    "also": []
   },
@@ -3513,6 +3880,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "[er0]处变量除以[er2]处存到[er0]\nparams: num* a,num* b",
    "also": []
   },
@@ -3528,6 +3896,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "[er0]处变量乘上[er2]\nparams: num* a,num* b",
    "also": []
   },
@@ -3543,6 +3912,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -3558,6 +3928,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -3573,6 +3944,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "labels.txt@VerF 01D66E (window 16)",
    "also": []
   },
@@ -3588,6 +3960,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "[er0]处变量取反，有返回值（还没研究清楚）\nparams: num* a",
    "also": []
   },
@@ -3603,6 +3976,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "labels.txt@VerF 01D9AA (window 16)",
    "also": []
   },
@@ -3618,6 +3992,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把er0处2个num复制到er2处，我不知道咋取名字，有人知道可以改改\nparams: num* a,num* b",
    "also": []
   },
@@ -3633,7 +4008,24 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把er0处num复制到er2处\nparams: num* a,num* b",
+   "also": []
+  },
+  {
+   "space": "code",
+   "off": 121442,
+   "ea": 121442,
+   "name": "var_is_valid_float",
+   "source": "ida",
+   "kind": "func",
+   "alias": null,
+   "size": null,
+   "count": null,
+   "elem": "",
+   "split": null,
+   "loader": null,
+   "comment": "validates a 10-byte variable record at ER0",
    "also": []
   },
   {
@@ -3648,6 +4040,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "打开表格范围的编辑菜单，确认后按等于或按ac跳出\n3个数值顺序存在D392处",
    "also": []
   },
@@ -3663,6 +4056,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -3678,6 +4072,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "判断键码是否为STO M到STO Y\nparams: ER0 keycode",
    "also": []
   },
@@ -3693,6 +4088,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -3708,6 +4104,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -3723,6 +4120,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "等待按下Shift",
    "also": []
   },
@@ -3738,7 +4136,24 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "等待按下按键并按照当前模式和shift/alpha/sto状态翻译成内码\n输出到er0",
+   "also": []
+  },
+  {
+   "space": "code",
+   "off": 128710,
+   "ea": 128710,
+   "name": "mode_menu_apply",
+   "source": "ida",
+   "kind": "func",
+   "alias": null,
+   "size": null,
+   "count": null,
+   "elem": "",
+   "split": null,
+   "loader": null,
+   "comment": "mode menu: writes mainMode from selection (only other writer besides reset)",
    "also": []
   },
   {
@@ -3746,14 +4161,15 @@
    "off": 129436,
    "ea": 129436,
    "name": "System_configResetAll",
-   "source": "tags",
-   "kind": "FUN",
+   "source": "ida",
+   "kind": "func",
    "alias": null,
    "size": null,
    "count": null,
-   "elem": null,
+   "elem": "",
    "split": null,
-   "comment": "计算器完全初始化",
+   "loader": null,
+   "comment": "full init: memzero(0xD000,0x13E4) then sub_EC1C sets mainMode=0xC1\n计算器完全初始化",
    "also": []
   },
   {
@@ -3768,6 +4184,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "判断键码是否为箭头或DEL或撤销",
    "also": []
   },
@@ -3783,6 +4200,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "处理空指针的strlen\n\nparams: size_t(char* str)",
    "also": []
   },
@@ -3798,6 +4216,7 @@
    "count": null,
    "elem": "",
    "split": null,
+   "loader": null,
    "comment": "copy input to parse buffer; its PUSH LR lands at 0xD4D6+x\n处理空指针的strcpy\nparams: char* dst,char* src",
    "also": []
   },
@@ -3813,6 +4232,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "labels.txt@VerF 0203C4 (window 10)",
    "also": []
   },
@@ -3828,6 +4248,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "处理空指针的字符串追加\nparams: char* dst,char* src",
    "also": [
     {
@@ -3849,6 +4270,7 @@
    "count": null,
    "elem": "",
    "split": null,
+   "loader": null,
    "comment": "returns parse buffer: 0xD522 (linear) / 0xD784 (other modes)\n返回当前模式对应D522的缓冲区地址，计算、复数、验证返回D522，表格、等式、不等式、比例返回D784，基数、矩阵、向量、统计、分布返回0",
    "also": []
   },
@@ -3864,6 +4286,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "labels.txt@VerF 02111A (window 16)",
    "also": [
     {
@@ -3885,6 +4308,7 @@
    "count": null,
    "elem": "",
    "split": null,
+   "loader": null,
    "comment": "MOV SP, ER6; used by quickcpy++ stage 2",
    "also": []
   },
@@ -3900,6 +4324,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "自检主函数",
    "also": []
   },
@@ -3915,6 +4340,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "等待1tick\nparams: void",
    "also": []
   },
@@ -3930,6 +4356,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "等待10ticks\nparams: void",
    "also": []
   },
@@ -3945,6 +4372,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "将字体锁定为0x0e，r1=r0，然后运行Graph_Lineprint_col0，即在(r0)行处打印er2处字符串，r0返回打印字符数，er2返回打印到的字符的指针",
    "also": []
   },
@@ -3960,6 +4388,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "labels.txt@VerF 0221BA (window 10)",
    "also": []
   },
@@ -3975,6 +4404,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "将CY-239C打印在第一行\nparams: void",
    "also": []
   },
@@ -3990,6 +4420,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "打印\"P00 Read OK\"\nparams: void",
    "also": []
   },
@@ -4005,6 +4436,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "自检中的checksum页面",
    "also": []
   },
@@ -4020,6 +4452,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "将QR0和QR8备份到[ER14-0x10]处\nparams: void",
    "also": []
   },
@@ -4035,6 +4468,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "本函数通过设置 SEGCON = 1，将Data Segment 5映射到Code Segment 0，同时将Code segment 0映射到Data Segment 5。然后生成校验和。\nparams: void",
    "also": []
   },
@@ -4050,6 +4484,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "计算seg5校验和，从ER8中累减",
    "also": []
   },
@@ -4065,6 +4500,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "计算seg1校验和，从ER8中累减",
    "also": []
   },
@@ -4080,6 +4516,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "计算seg2校验和，从ER8中累减",
    "also": []
   },
@@ -4095,6 +4532,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "计算seg3校验和，从ER8中累减",
    "also": []
   },
@@ -4110,6 +4548,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "测试所有seg是否读取正常（不是校验和）",
    "also": []
   },
@@ -4125,6 +4564,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "循环检查seg5读取（非校验和）。每读取一字节就检查PSW以确保读取正常。",
    "also": []
   },
@@ -4140,6 +4580,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "循环检查seg1读取（非校验和）。每读取一字节就检查PSW以确保读取正常。",
    "also": []
   },
@@ -4155,6 +4596,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "循环检查seg2读取（非校验和）。每读取一字节就检查PSW以确保读取正常。",
    "also": []
   },
@@ -4170,6 +4612,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "循环检查seg3读取（非校验和）。每读取一字节就检查PSW以确保读取正常。",
    "also": []
   },
@@ -4185,6 +4628,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "函数返回点。直接返回表示各seg读取无误",
    "also": []
   },
@@ -4200,6 +4644,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "将R0设置为0表示seg读取出错，随后返回",
    "also": []
   },
@@ -4215,6 +4660,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把BCD码变成对应的两个字符，返回在ER0\nparams: R0 BCD",
    "also": [
     {
@@ -4236,6 +4682,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "内存复制\nparams: char* dst,char* src,size_t n",
    "also": [
     {
@@ -4244,6 +4691,22 @@
      "alias": false
     }
    ]
+  },
+  {
+   "space": "code",
+   "off": 143808,
+   "ea": 143808,
+   "name": "mode_switch_apply",
+   "source": "ida",
+   "kind": "func",
+   "alias": null,
+   "size": null,
+   "count": null,
+   "elem": "",
+   "split": null,
+   "loader": null,
+   "comment": "menu exit / submode switch; calls history_reset_by_mode at 0x23206 and 0x2321C",
+   "also": []
   },
   {
    "space": "code",
@@ -4257,6 +4720,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "打开变量calc赋值的界面，确认后按等于跳出\n尚未完全研究清楚，暂时知道需要将D114设为A0，但仍与原生效果存在细微差异\nD5EB处参考正常变量赋值时数据填写，与赋值的变量有关，可以设置不存在的变量，会有对应偏移",
    "also": []
   },
@@ -4272,6 +4736,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "如果fontsize是A，则返回6，否则返回B",
    "also": []
   },
@@ -4287,6 +4752,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -4302,6 +4768,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "返回a/b\nparams: int(int a,int b)",
    "also": []
   },
@@ -4310,14 +4777,15 @@
    "off": 151094,
    "ea": 151094,
    "name": "main",
-   "source": "tags",
-   "kind": "FUN",
+   "source": "ida",
+   "kind": "func",
    "alias": null,
    "size": null,
    "count": null,
-   "elem": null,
+   "elem": "",
    "split": null,
-   "comment": "主函数",
+   "loader": null,
+   "comment": "SystemResetTest -> maybe System_configResetAll -> ramReset -> mode dispatch\n主函数",
    "also": []
   },
   {
@@ -4332,6 +4800,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把矩阵键盘的原始数据翻译成按键内码\nparams: unsigned short* keyboard_sig, unsigned short* keycode_table",
    "also": [
     {
@@ -4358,6 +4827,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "字符串长度 \nparams: size_t(char* str)",
    "also": [
     {
@@ -4379,6 +4849,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "返回单字节的strlen\nparams: char(char* str)\nlabels.txt@VerF 026354 (window 16)",
    "also": []
   },
@@ -4394,6 +4865,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "ER0 = max(ER0,ER2)\nparams: ER0, ER2",
    "also": []
   },
@@ -4402,14 +4874,15 @@
    "off": 156616,
    "ea": 156616,
    "name": "open_menu",
-   "source": "tags",
-   "kind": "FUN",
+   "source": "ida",
+   "kind": "func",
    "alias": null,
    "size": null,
    "count": null,
-   "elem": null,
+   "elem": "",
    "split": null,
-   "comment": "打开菜单 不会关闭光标",
+   "loader": null,
+   "comment": "calls history_reset_by_mode at 0x263E2\n打开菜单 不会关闭光标",
    "also": []
   },
   {
@@ -4424,6 +4897,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "设置input_mode为1并转到Calc_Init",
    "also": []
   },
@@ -4439,6 +4913,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "labels.txt@VerF 026A22 (window 16)",
    "also": []
   },
@@ -4454,6 +4929,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "进入每个模式时的初始化",
    "also": []
   },
@@ -4469,6 +4945,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "进入模式时调用来打印右下角文字",
    "also": []
   },
@@ -4484,6 +4961,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "不关光标打开设置界面",
    "also": []
   },
@@ -4499,6 +4977,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "计算和复数模式主函数\nparams: void",
    "also": []
   },
@@ -4514,6 +4993,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "统计模式主函数",
    "also": []
   },
@@ -4529,6 +5009,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "根据index和当前语言，返回目标字符串地址\nparams: ER0 index",
    "also": []
   },
@@ -4544,6 +5025,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "字符串追加\nparams: char* dst,char* src",
    "also": []
   },
@@ -4559,6 +5041,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "若R3，则居中打印pstr，否则右对齐\nparams: ER0 *pstr, R2 y, R3 is_centre",
    "also": []
   },
@@ -4574,6 +5057,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "将er0处10字节设成变量格式的2^32\nparams: ER0 *addr",
    "also": []
   },
@@ -4589,6 +5073,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "检测哪一行有按键按下\nparams: bool(uint16_t* keycode)",
    "also": []
   },
@@ -4604,6 +5089,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "labels.txt@VerF 02A9E0 (window 16)",
    "also": []
   },
@@ -4611,16 +5097,23 @@
    "space": "code",
    "off": 174492,
    "ea": 174492,
-   "name": "ramReset_1",
-   "source": "tags",
-   "kind": "FUN",
+   "name": "history_reset_by_mode",
+   "source": "ida",
+   "kind": "func",
    "alias": null,
    "size": null,
    "count": null,
-   "elem": null,
+   "elem": "",
    "split": null,
-   "comment": "重置回放区 \n计算 复数 基数 验证模式重置历史记录区",
-   "also": []
+   "loader": null,
+   "comment": "only mainMode C1/02/C4/89 clears 0xD392..0xD521 (0x190); any other value (incl. 00) skips",
+   "also": [
+    {
+     "name": "ramReset_1",
+     "source": "tags",
+     "alias": false
+    }
+   ]
   },
   {
    "space": "code",
@@ -4634,6 +5127,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "处理打开子菜单的按键操作",
    "also": []
   },
@@ -4649,6 +5143,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "打开统计模式数据表格编辑菜单，按AC键跳出\n需将D114设为12，表格类型由D112决定，数据存储位置和正常使用时位置一致",
    "also": []
   },
@@ -4664,6 +5159,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "根据[d10e]和[d111]运行子菜单 返回值为er0+er2\n若有输入行为返回输入的字符\n无输入行为返回按键内部键码",
    "also": []
   },
@@ -4679,6 +5175,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "和casio计算用浮点数不同，指数和符号(2bytes)在前面，尾数(7.5bytes)在后面且是小端（奇怪的小端bcd）",
    "also": []
   },
@@ -4694,6 +5191,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "在数字操作被改符号会设成0x6，先观望一下",
    "also": []
   },
@@ -4709,6 +5207,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "不是bcd是正常变量",
    "also": []
   },
@@ -4724,6 +5223,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -4739,6 +5239,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "内部计算操作符 mul=6 div=7 add=8 sub=9\nparams: enum operator",
    "also": []
   },
@@ -4754,6 +5255,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -4769,6 +5271,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -4784,6 +5287,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "在add var1 var2处被设置过。如果为1计算出来有效位数过少（小于2位）直接输出0",
    "also": []
   },
@@ -4799,6 +5303,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -4814,6 +5319,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -4829,6 +5335,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": []
   },
@@ -4844,6 +5351,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "内部计算操作数1地址\nparams: num*",
    "also": []
   },
@@ -4859,6 +5367,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "内部计算操作数2地址\nparams: num*",
    "also": []
   },
@@ -4874,6 +5383,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "shift/alpha/sto",
    "also": []
   },
@@ -4889,6 +5399,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "计算器模式,comp cmplx base matrix vector stat dist table eqn ineq verif ratio = c1 c4 02 06 07 03 0c 88 45 4b 89 4a",
    "also": []
   },
@@ -4904,6 +5415,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "每个模式内的子模式",
    "also": []
   },
@@ -4919,6 +5431,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "00正常 01菜单 02设置 03普通子菜单",
    "also": []
   },
@@ -4934,6 +5447,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "normal1, stat/table12, matrix13, vector14, eqn15, ratio17, ineq18",
    "also": []
   },
@@ -4949,6 +5463,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "0=英文，1=中文",
    "also": []
   },
@@ -4964,6 +5479,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "字体大小，14/10/8\nparams: uint8_t",
    "also": []
   },
@@ -4979,6 +5495,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "// 图形位块传输绘制模式枚举\ntypedef enum {\n    BLTMODE_MASKCOPY = 0,   // 掩码复制模式：目标 = (掩码取反 & 目标) | (源 & 掩码)\n    BLTMODE_OR = 1,         // 逻辑或模式：目标 = 目标 | 源\n    BLTMODE_MASKAND = 2,    // 掩码与模式：目标 = (掩码取反 | 源) & 目标\n    BLTMODE_XOR = 3,        // 逻辑异或模式：目标 = 目标 ^ 源\n    BLTMODE_MASKNOTAND = 4, // 掩码反相与模式：目标 = (源取反 & 掩码) | (掩码取反 & 目标)\n} BLT_MODE;\n\nparams: uint8_t",
    "also": []
   },
@@ -4994,6 +5511,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "当前绘图缓冲区，0是e3d4否则ddd4 \nparams: uint8_t",
    "also": []
   },
@@ -5009,6 +5527,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "检测是否有方向键长按 默认00 \n有长按为88 有长按且触发移动操作为80",
    "also": []
   },
@@ -5024,6 +5543,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "存储当前按键扫描结果\nparams: uint16_t",
    "also": []
   },
@@ -5039,6 +5559,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "对比度",
    "also": []
   },
@@ -5054,6 +5575,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "屏幕缓冲区1",
    "also": []
   },
@@ -5069,6 +5591,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]DSR0 [1]DSR1 [2]DSR2 [3]DSR3 [4]DSR4\naccess: --RW read=0x1F write=0x1F",
    "also": [
     {
@@ -5090,6 +5613,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "控制code segment 5的映射关系。\n当该寄存器为1时，code segment 5将被映射到code segment 0（不含test area）。相应地，被映射到code segment 5的data segment 5将可以用于访问code segment 0的数据。这是在该MCU中读取0:D000 – 0:FDFF范围内代码的唯一方式。\nbits: [0]SEGEN\naccess: --RW read=0x01 write=0x01",
    "also": [
     {
@@ -5116,6 +5640,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "aka: LTBADJL",
    "also": [
     {
@@ -5137,6 +5662,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]LADJ8 [1]LADJ9 [2]LADJS\naccess: --RW read=0x07 write=0x07",
    "also": []
   },
@@ -5152,6 +5678,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "access: ---W read=- write=-",
    "also": [
     {
@@ -5173,6 +5700,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]HLT [1]STP\naccess: ---W read=0x03 write=0x03",
    "also": [
     {
@@ -5194,6 +5722,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "时钟控制\n[0]LOSCEN 是否启用内置LSCLK\n[1]LOSCM LSCLK来源\n[4:6]SYSC HSCLK分频\nparams: uint8_t\nbits: [0]XTM0 [1]XTM1 [4]SYSC0 [5]SYSC1 [6]SYSC2\naccess: --RW read=0x73 write=0x73",
    "also": [
     {
@@ -5220,6 +5749,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]T64HZ [1]T32HZ [2]T16HZ [3]T8HZ [4]T4HZ [5]T2HZ [6]T1HZ [7]THFHZ\naccess: --RW read=0xFF write=0xFF",
    "also": [
     {
@@ -5241,6 +5771,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "Not sure what this is, but it's counting nonstop even when LSCLK is stopped\nbits: [0]HT8KHZ [1]HT4KHZ [2]HT2KHZ [3]HT1KHZ [4]HT512HZ [5]HT256HZ [6]HT128HZ [7]HT64HZ\naccess: --RW read=0xFF write=0xFF",
    "also": [
     {
@@ -5262,6 +5793,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]WDP\naccess: --RW read=0xFF write=0xFF",
    "also": [
     {
@@ -5283,6 +5815,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: WatchdogTimer/WDTMOD",
    "also": []
   },
@@ -5298,6 +5831,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]EWDT [1]EXI0 [2]EXI1 [3]EXI2 [4]EXI3 [5]ETM0 [6]EL256S [7]EL1024S\naccess: --RW read=0xFF write=0xFE",
    "also": [
     {
@@ -5319,6 +5853,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]EL4096S [1]EL16384S [2]ESIO0 [3]EI2C0 [4]EI2C1 [5]EBEND [6]EBLOW [7]ERTC\naccess: --RW read=0xFF write=0xFF",
    "also": []
   },
@@ -5334,6 +5869,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]EAL0 [1]EAL1\naccess: --RW read=0x03 write=0x03",
    "also": []
   },
@@ -5349,6 +5885,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]QWDT [1]QXI0 [2]QXI1 [3]QXI2 [4]QXI3 [5]QTM0 [6]QL256S [7]QL1024S\naccess: --RW read=0xFF write=0xFE",
    "also": []
   },
@@ -5364,6 +5901,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]QL4096S [1]QL16384S [2]QSIO0 [3]QI2C0 [4]QI2C1 [5]QBEND [6]QBLOW [7]QRTC\naccess: --RW read=0xFF write=0xFF",
    "also": []
   },
@@ -5379,6 +5917,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]QAL0 [1]QAL1\naccess: --RW read=0x03 write=0x03",
    "also": []
   },
@@ -5394,6 +5933,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]P00E0 [1]P00E1 [2]P01E0 [3]P01E1 [4]P02E0 [5]P02E1 [6]P03E0 [7]P03E1\naccess: --RW read=0xFF write=0xFF",
    "also": [
     {
@@ -5415,6 +5955,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "计时器计数上限\nparams: uint16_t\naka: TM0D0",
    "also": [
     {
@@ -5441,6 +5982,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]T0D8 [1]T0D9 [2]T0D10 [3]T0D11 [4]T0D12 [5]T0D13 [6]T0D14 [7]T0D15\naccess: --RW read=0xFF write=0xFF",
    "also": []
   },
@@ -5456,6 +5998,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "timer当前计数器值，写入清零\nparams: uint16_t\naka: TM0C0",
    "also": [
     {
@@ -5482,6 +6025,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]T0C8 [1]T0C9 [2]T0C10 [3]T0C11 [4]T0C12 [5]T0C13 [6]T0C14 [7]T0C15\naccess: --RW read=0xFF write=0xFF",
    "also": []
   },
@@ -5497,6 +6041,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "[0:2]T0DIV timer分频\n[3] TOCS timer时钟源 0:LSCLK\nparams: uint8_t\naka: TM0CON0",
    "also": [
     {
@@ -5523,6 +6068,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]T0RUN\naccess: --RW read=0x01 write=0x01",
    "also": [
     {
@@ -5544,6 +6090,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "\nbits: [0]DSIO0 [1]DI2C0 [2]DI2C1 [3]DTM0 [4]DMD0\naccess: --RW read=0x1F write=0x1F",
    "also": [
     {
@@ -5570,6 +6117,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "[0:1]DUTY扫描范围和占空比模式\n[2:3]BSEL_dummy无作用\n[5]SELX2 V_LCD电压选择接到V_L1还是V_L2\nparams: uint8_t",
    "also": [
     {
@@ -5591,6 +6139,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "[0:1]LMD LCD的显示模式\n[2]BSON LCD供电回路开关\n[4]SDR SEG与显存映射关系\n[5]CDR 行扫描方向\nparams: uint8_t",
    "also": [
     {
@@ -5612,6 +6161,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "设置V_L1的电压\nparams: uint8_t",
    "also": [
     {
@@ -5633,6 +6183,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "电荷泵时钟分频\nparams: uint8_t",
    "also": [
     {
@@ -5654,6 +6205,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "LCD扫描时钟分频\nparams: uint8_t",
    "also": [
     {
@@ -5675,6 +6227,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "LCD驱动波形半周期\nparams: uint8_t",
    "also": [
     {
@@ -5696,6 +6249,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "[0]INV驱动波形反向时机控制\nparams: uint8_t",
    "also": [
     {
@@ -5717,6 +6271,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: Screen/Select",
    "also": []
   },
@@ -5732,6 +6287,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "设置显存指定行为扫描起始地址\nparams: uint8_t",
    "also": [
     {
@@ -5753,6 +6309,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: Screen/ScanReport",
    "also": []
   },
@@ -5768,6 +6325,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "",
    "also": [
     {
@@ -5789,6 +6347,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: Screen/Unk1",
    "also": []
   },
@@ -5804,6 +6363,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: Screen/Unk2",
    "also": []
   },
@@ -5819,6 +6379,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "KI的读数\nparams: uint8_t\nbits: [0]KI0 [1]KI1 [2]KI2 [3]KI3 [4]KI4 [5]KI5 [6]KI6 [7]KI7\naccess: --R- read=0xFF write=-",
    "also": [
     {
@@ -5845,6 +6406,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "\nbits: [0]KIC0 [1]KIC1 [2]KIC2 [3]KIC3 [4]KIC4 [5]KIC5 [6]KIC6 [7]KIC7\naccess: --RW read=0xFF write=0xFF",
    "also": [
     {
@@ -5871,6 +6433,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "把对应bit的KI设置为EXI0中断源\nparams: uint8_t\nbits: [0]KIM0 [1]KIM1 [2]KIM2 [3]KIM3 [4]KIM4 [5]KIM5 [6]KIM6 [7]KIM7\naccess: --RW read=0xFF write=0xFF",
    "also": [
     {
@@ -5897,6 +6460,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "P00 Output Mask Register\naka: KOMASK0",
    "also": [
     {
@@ -5918,6 +6482,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]KOM8 [1]KOM9\naccess: --RW read=0x03 write=0x03",
    "also": []
   },
@@ -5933,6 +6498,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "[0:9]KO KO输出\n[15]KOC1 未知，影响KO电平\nparams: uint16_t\naka: KOD0",
    "also": [
     {
@@ -5959,6 +6525,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]KO8 [1]KO9 [7]KO15\naccess: --RW read=0x83 write=0x83",
    "also": []
   },
@@ -5974,6 +6541,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]P01D [1]P02D [2]P03D\naccess: --RW read=0x07 write=0x07",
    "also": [
     {
@@ -5995,6 +6563,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "aka: P0MOD0",
    "also": []
   },
@@ -6010,6 +6579,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "aka: P0CON0",
    "also": []
   },
@@ -6025,6 +6595,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]P01C1 [1]P02C1 [2]P03C1\naccess: --RW read=0x07 write=0x07",
    "also": []
   },
@@ -6040,6 +6611,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]P01DIR [1]P02DIR [2]P03DIR\naccess: --RW read=0x07 write=0x07",
    "also": []
   },
@@ -6055,6 +6627,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "Pd value, unknown how to modify\nbits: [0]P20D [1]P21D [2]P22D [3]P23D [4]P24D [5]P25D [6]P26D [7]P27D\naccess: --R- read=0xFF write=-",
    "also": [
     {
@@ -6076,6 +6649,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: Keyboard/PdValue",
    "also": []
   },
@@ -6091,6 +6665,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "Strange register at F2A7H, wont be disabled by BLKCON\nbits: [0]I2SL\naccess: --RW read=0x01 write=0x01",
    "also": []
   },
@@ -6106,6 +6681,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]RS0 [1]RS1 [2]RS2 [3]RS3 [4]RS4 [5]RS5 [6]RS6",
    "also": [
     {
@@ -6127,6 +6703,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]RM0 [1]RM1 [2]RM2 [3]RM3 [4]RM4 [5]RM5 [6]RM6",
    "also": [
     {
@@ -6148,6 +6725,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]RH0 [1]RH1 [2]RH2 [3]RH3 [4]RH4 [5]RH5",
    "also": [
     {
@@ -6169,6 +6747,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]RW0 [1]RW1 [2]RW2",
    "also": [
     {
@@ -6190,6 +6769,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]RD0 [1]RD1 [2]RD2 [3]RD3 [4]RD4 [5]RD5",
    "also": [
     {
@@ -6211,6 +6791,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]RMO0 [1]RMO1 [2]RMO2 [3]RMO3 [4]RMO4",
    "also": [
     {
@@ -6232,6 +6813,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]RY0 [1]RY1 [2]RY2 [3]RY3 [4]RY4 [5]RY5 [6]RY6 [7]RY7",
    "also": [
     {
@@ -6253,6 +6835,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]RTCEN [1]RIN0 [2]RIN1",
    "also": [
     {
@@ -6274,6 +6857,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]AL0M0 [1]AL0M1 [2]AL0M2 [3]AL0M3 [4]AL0M4 [5]AL0M5 [6]AL0M6",
    "also": [
     {
@@ -6295,6 +6879,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]AL0H0 [1]AL0H1 [2]AL0H2 [3]AL0H3 [4]AL0H4 [5]AL0H5",
    "also": [
     {
@@ -6316,6 +6901,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]AL0W0 [1]AL0W1 [2]AL0W2",
    "also": [
     {
@@ -6337,6 +6923,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]AL1M0 [1]AL1M1 [2]AL1M2 [3]AL1M3 [4]AL1M4 [5]AL1M5 [6]AL1M6",
    "also": [
     {
@@ -6358,6 +6945,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]AL1H0 [1]AL1H1 [2]AL1H2 [3]AL1H3 [4]AL1H4 [5]AL1H5",
    "also": [
     {
@@ -6379,6 +6967,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]AL1D0 [1]AL1D1 [2]AL1D2 [3]AL1D3 [4]AL1D4 [5]AL1D5",
    "also": [
     {
@@ -6400,6 +6989,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]AL1MO0 [1]AL1MO1 [2]AL1MO2 [3]AL1MO3 [4]AL1MO4",
    "also": [
     {
@@ -6421,6 +7011,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "aka: BLDCON0",
    "also": [
     {
@@ -6442,6 +7033,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]ENBL [1]BLDF [2]BLDM",
    "also": [
     {
@@ -6463,6 +7055,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]LDRF0 [1]LDRF1 [2]LDRF2 [4]EBENDI [5]EBLOWI",
    "also": [
     {
@@ -6484,6 +7077,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "aka: FLASHAL\nCasioEmuMsvc: Flash/FLASHA",
    "also": []
   },
@@ -6499,6 +7093,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]FA8 [1]FA9 [2]FA10 [3]FA11 [4]FA12 [5]FA13 [6]FA14 [7]FA15\naccess: --RW read=0xFF write=0xFF",
    "also": []
   },
@@ -6514,6 +7109,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "aka: FLASHDL\nCasioEmuMsvc: Flash/FLASHD",
    "also": []
   },
@@ -6529,6 +7125,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]FD8 [1]FD9 [2]FD10 [3]FD11 [4]FD12 [5]FD13 [6]FD14 [7]FD15\naccess: --RW read=0xFF write=0xFF",
    "also": []
   },
@@ -6544,6 +7141,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]FERS\naccess: ---W read=0x03 write=0x03",
    "also": []
   },
@@ -6559,6 +7157,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "access: ---W read=0xFF write=0xFF\nCasioEmuMsvc: Flash/FLASHACP",
    "also": []
   },
@@ -6574,6 +7173,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]FSEG0 [1]FSEG1 [2]FSEG2 [3]FSEG3 [4]FSEG4\naccess: --RW read=0x1F write=0x1F\nCasioEmuMsvc: Flash/FLASHSEG",
    "also": []
   },
@@ -6589,6 +7189,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "Not sure, but read in some Ver.F ROMs\nbits: [0]FDERSTA [1]FDPRSTA\naccess: --R- read=0x03 write=-",
    "also": []
   },
@@ -6604,6 +7205,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]P10D [1]P11D [2]P12D [3]P13D [4]P14D [5]P15D [6]P16D\naccess: --RW read=0x7F write=0x7F",
    "also": [
     {
@@ -6625,6 +7227,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]P10DIR [1]P11DIR [2]P12DIR [3]P13DIR [4]P14DIR [5]P15DIR [6]P16DIR\naccess: --RW read=0x7F write=0x7F",
    "also": [
     {
@@ -6646,6 +7249,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "aka: P1CON0",
    "also": [
     {
@@ -6667,6 +7271,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]P10C1 [1]P11C1 [2]P12C1 [3]P13C1 [4]P14C1 [5]P15C1 [6]P16C1\naccess: --RW read=0x7F write=0x7F",
    "also": [
     {
@@ -6688,6 +7293,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "aka: P1MOD0",
    "also": [
     {
@@ -6709,6 +7315,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: Port1/Mode1",
    "also": []
   },
@@ -6724,6 +7331,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "aka: SIO0BUFL",
    "also": [
     {
@@ -6745,6 +7353,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]S0B8 [1]S0B9 [2]S0B10 [3]S0B11 [4]S0B12 [5]S0B13 [6]S0B14 [7]S0B15\naccess: --RW read=0xFF write=0xFF",
    "also": []
   },
@@ -6760,6 +7369,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]S0EN\naccess: --RW read=0x01 write=0x01",
    "also": [
     {
@@ -6781,6 +7391,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "aka: SIO0MOD0",
    "also": [
     {
@@ -6802,6 +7413,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]S0CK0 [1]S0CK1 [2]S0CK2 [3]S0CK3 [4]S0CKT\naccess: --RW read=0x1F write=0x1F",
    "also": []
   },
@@ -6817,6 +7429,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: Uart0/Buffer",
    "also": []
   },
@@ -6832,6 +7445,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: Uart0/Control",
    "also": []
   },
@@ -6847,6 +7461,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: Uart0/Mode0",
    "also": []
   },
@@ -6862,6 +7477,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: Uart0/Mode1",
    "also": []
   },
@@ -6877,6 +7493,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: Uart0/Baud",
    "also": []
   },
@@ -6892,6 +7509,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: Uart0/Status",
    "also": []
   },
@@ -6907,6 +7525,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]I20R0 [1]I20R1 [2]I20R2 [3]I20R3 [4]I20R4 [5]I20R5 [6]I20R6 [7]I20R7\naccess: --R- read=0xFF write=-",
    "also": []
   },
@@ -6922,6 +7541,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]I20RW [1]I20A0 [2]I20A1 [3]I20A2 [4]I20A3 [5]I20A4 [6]I20A5 [7]I20A6\naccess: --RW read=0xFF write=0xFF",
    "also": []
   },
@@ -6937,6 +7557,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]I20T0 [1]I20T1 [2]I20T2 [3]I20T3 [4]I20T4 [5]I20T5 [6]I20T6 [7]I20T7\naccess: --RW read=0xFF write=0xFF",
    "also": []
   },
@@ -6952,6 +7573,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]I20ST [1]I20SP [2]I20RS [7]I20ACT\naccess: --RW read=0x87 write=0x87",
    "also": []
   },
@@ -6967,6 +7589,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]I20EN [1]I20MD [2]I20DW0 [3]I20DW1 [4]I20SYN\naccess: --RW read=0x1F write=0x1F",
    "also": []
   },
@@ -6982,6 +7605,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]I20BB [1]I20ACR [2]I20ER\naccess: --R- read=0x07 write=-",
    "also": []
   },
@@ -6997,6 +7621,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]I21R0 [1]I21R1 [2]I21R2 [3]I21R3 [4]I21R4 [5]I21R5 [6]I21R6 [7]I21R7\naccess: --R- read=0xFF write=-",
    "also": []
   },
@@ -7012,6 +7637,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [1]I21A0 [2]I21A1 [3]I21A2 [4]I21A3 [5]I21A4 [6]I21A5 [7]I21A6\naccess: --RW read=0xFE write=0xFE",
    "also": []
   },
@@ -7027,6 +7653,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]I21T0 [1]I21T1 [2]I21T2 [3]I21T3 [4]I21T4 [5]I21T5 [6]I21T6 [7]I21T7\naccess: --RW read=0xFF write=0xFF",
    "also": []
   },
@@ -7042,6 +7669,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [5]I21WT [7]I21ACT\naccess: --RW read=0xA0 write=0xA0",
    "also": []
   },
@@ -7057,6 +7685,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]I21EN [5]I21PIE [6]I21SIE\naccess: --RW read=0x61 write=0x61",
    "also": []
   },
@@ -7072,6 +7701,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]I21BB [1]I21ACR [2]I21ER [3]I21SAA [4]I21TR\naccess: --R- read=0x1F write=-",
    "also": []
   },
@@ -7087,6 +7717,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]M0RUN\naccess: --RW read=0x01 write=0x01",
    "also": [
     {
@@ -7108,6 +7739,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]M0TM0 [1]M0TM1\naccess: --RW read=0x03 write=0x03",
    "also": [
     {
@@ -7129,6 +7761,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "aka: MD0TON",
    "also": [
     {
@@ -7150,6 +7783,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "bits: [0]M0LN0 [1]M0LN1 [2]M0LN2 [3]M0LN3\naccess: --RW read=0x0F write=0x0F",
    "also": []
   },
@@ -7165,6 +7799,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: Timer/Data",
    "also": []
   },
@@ -7180,6 +7815,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "Solar Panel status\nbits: [0]SPD0 [1]SPD1 [2]SPD2 [3]SPD3 [4]SPF\naccess: --RW read=0x1F write=0x0F",
    "also": []
   },
@@ -7195,6 +7831,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: Timer/Control",
    "also": []
   },
@@ -7210,6 +7847,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: Timer/Start",
    "also": []
   },
@@ -7225,6 +7863,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: Timer/Stop",
    "also": []
   },
@@ -7240,6 +7879,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: Timer/Status",
    "also": []
   },
@@ -7255,6 +7895,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: BCD/BCDCMD",
    "also": []
   },
@@ -7270,6 +7911,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: BCD/BCDCON",
    "also": []
   },
@@ -7285,6 +7927,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: BCD/BCDMCN",
    "also": []
   },
@@ -7300,6 +7943,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: BCD/BCDMCR",
    "also": []
   },
@@ -7315,6 +7959,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: BCD/BCDFLG",
    "also": []
   },
@@ -7330,6 +7975,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: BCD/BCDLLZ",
    "also": []
   },
@@ -7345,6 +7991,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: BCD/BCDMLZ",
    "also": []
   },
@@ -7360,6 +8007,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: BCD/BCDREGA",
    "also": []
   },
@@ -7375,6 +8023,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: BCD/BCDREGB",
    "also": []
   },
@@ -7390,6 +8039,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: BCD/BCDREGC",
    "also": []
   },
@@ -7405,6 +8055,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "CasioEmuMsvc: BCD/BCDREGD",
    "also": []
   },
@@ -7420,6 +8071,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "显存,本地址是S灯\nparams: uint8_t[0x800]",
    "also": [
     {
@@ -7441,6 +8093,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "屏幕A灯",
    "also": []
   },
@@ -7456,6 +8109,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "屏幕->x灯",
    "also": []
   },
@@ -7471,6 +8125,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "屏幕⬇灯",
    "also": []
   },
@@ -7486,6 +8141,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "屏幕⬆灯",
    "also": []
   },
@@ -7501,6 +8157,7 @@
    "count": null,
    "elem": null,
    "split": null,
+   "loader": null,
    "comment": "屏幕⏸灯",
    "also": []
   }

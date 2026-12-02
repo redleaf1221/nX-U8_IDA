@@ -214,7 +214,7 @@ def main():
         if "u16" not in elem or "seg" not in elem:
             continue
         base, cnt = sym["ea"], int(sym["count"])
-        if cnt < 2 or cnt > 128:
+        if cnt < 2 or cnt > 4096:
             continue
         tab_stats["tables"] += 1
         if apply_:
@@ -292,6 +292,17 @@ def main():
         # a curated data object may start inside an auto-created dword/array
         # item; split it out first, otherwise the name cannot be attached
         if space == "code" and str(sym.get("kind", "")).lower() == "data":
+            # "loader" records which instruction reads this table: the processor
+            # recovers that itself only when the base is materialised in the same
+            # block as the load, which is not true for every dispatch (0x317E is
+            # reached with two different bases from two different blocks).
+            if apply_ and sym.get("loader"):
+                try:
+                    ida_xref.add_dref(int(str(sym["loader"]), 0), ea,
+                                      ida_xref.dr_R)
+                    stats["loader"] = stats.get("loader", 0) + 1
+                except Exception:
+                    pass
             head = ida_bytes.get_item_head(ea)
             if head != ida_idaapi.BADADDR and head != ea and \
                     not idc.is_code(ida_bytes.get_full_flags(head)):

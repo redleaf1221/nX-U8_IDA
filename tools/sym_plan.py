@@ -260,7 +260,7 @@ def build():
             plan.add(space, off, s["name"], cmt, "ida", kind=s["kind"])
             e = plan.sym.get((space, off))
             if e is not None and e["source"] == "ida":
-                for k in ("size", "count", "elem", "split"):
+                for k in ("size", "count", "elem", "split", "loader"):
                     if s.get(k) is not None:
                         e[k] = s[k]
 
@@ -390,6 +390,7 @@ def main(argv):
         "alias": e.get("alias"),
         "size": e.get("size"), "count": e.get("count"),
         "elem": e.get("elem"), "split": e.get("split"),
+        "loader": e.get("loader"),
         "comment": (e["comment"] + ("\n" + "\n".join(e["doc"]) if e.get("doc")
                                     else ""))[:MAX_COMMENT],
         "also": e.get("also", []),

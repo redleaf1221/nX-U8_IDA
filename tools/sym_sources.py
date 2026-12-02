@@ -400,6 +400,10 @@ def parse_ida_symbols(path):
             "size": s.get("size"),
             "count": s.get("count"),
             "elem": s.get("elem") or "",
+            # address of the instruction that reads the table, when the code
+            # does not materialise the base in the same block as the load
+            "loader": s.get("loader"),
+            "split": s.get("split"),
         })
     return out
 

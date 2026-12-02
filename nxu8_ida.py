@@ -702,7 +702,6 @@ def get_code_limit():
     return None
 
 
-# --------------------------------------------------------------------------
 class nxu8_processor_base(processor_t):
     """Common implementation for both cores."""
 
@@ -725,6 +724,7 @@ class nxu8_processor_base(processor_t):
         self.memmap_name = None
         self.code_limit = None
         self._tables_linked = False
+
 
     @staticmethod
     def _check_features():
@@ -963,7 +963,25 @@ class nxu8_processor_base(processor_t):
         The entries are offsets inside the *current* CSR, so the real target is
         ``(insn_seg << 16) | entry``.  Nothing in the instruction stream says
         where the table is, which is why neither IDA nor Ghidra recovers it: the
-        base is materialised in registers.  Returns ``(table_ea, targets)``.
+        base is materialised in registers.
+
+        The index can be added in two ways, both scaling by two::
+
+            SLL Rk,#1 ; ADD Rlo,Rk ; ADDC Rhi,#0       ; 0x1781C, 0x119AA, 0x12B4A
+            ADD Rlo,Rk; ADDC Rhi,#0   (twice)          ; 0x16A92
+
+        Returns a dict ``{"base", "load", "index", "targets", "count"}``:
+
+        * ``count`` is only set when the block *bound-checks the index*
+          (``CMP Rk,#n`` on the index register itself - an unrelated ``CMP
+          R2,#0F0h`` sits right in front of the 0x352C dispatch).  Then all
+          ``n`` entries are validated and ``targets`` holds them.
+        * without that bound the length is simply not in this code (the compiler
+          derives the index from a sub-mode table elsewhere), so only the base is
+          reported: ``targets`` is None and the caller adds one dref and a
+          comment.  It must **not** guess a length - 0x3502..0x353C is 30
+          consecutive plausible pointers that are really four 7-entry tables,
+          and 0x303C's own ``CMP`` says 49 where the truth is 33.
         """
         if insn[0].type != o_reg:
             return None
@@ -1000,6 +1018,7 @@ class nxu8_processor_base(processor_t):
         # 2. base: MOV R<2k>,#lo + MOV R<2k+1>,#hi, or MOV ERn,#imm16
         b0 = b1 = None
         base = None
+        base_ea = None
         for ea2, i2 in reversed(seq):
             if ea2 >= load[0]:
                 continue
@@ -1008,6 +1027,7 @@ class nxu8_processor_base(processor_t):
             nm = self._reg_name(i2[0].reg)
             if nm == "ER%d" % er:
                 base = i2[1].value & 0xFFFF
+                base_ea = ea2
                 break
             if not nm.startswith("R"):
                 continue
@@ -1020,25 +1040,78 @@ class nxu8_processor_base(processor_t):
                 b0 = i2[1].value & 0xFF
             if b0 is not None and b1 is not None:
                 base = (b1 << 8) | b0
+                base_ea = ea2
                 break
         if base is None:
             return None
 
-        # 3. bound: the last "CMP Rx,#n" of the block (the compiler always
-        #    range-checks the index before the indirect call)
+        # 3. index: the register pair is advanced by "ADD Rlo,Rk" + "ADDC
+        #    Rhi,#0".  Two shapes exist:
+        #      SLL Rk,#1 ; ADD Rlo,Rk ; ADDC Rhi,#0        (0x119AA, 0x12B4A ...)
+        #      ADD Rlo,Rk ; ADDC Rhi,#0  (twice)           (0x16A92)
+        #    Both scale the entry index by two.  The register added in is the
+        #    *index register*; a CMP only counts as the table bound when it
+        #    compares that register (fx-991CNX 0x12B1C has "CMP R2,#0F0h" right
+        #    before the 0x352C dispatch and R2 has nothing to do with it).
+        lo_reg = "R%d" % er
+        adds = []                 # (ea, index register name)
+        for ea2, i2 in seq:
+            if not (base_ea < ea2 < load[0]):
+                continue
+            if C.MNEMONICS[i2.itype][0] == "ADD" \
+                    and self._reg_name(i2[0].reg) == lo_reg \
+                    and i2[1].type == o_reg:
+                adds.append((ea2, self._reg_name(i2[1].reg)))
+        if not adds:
+            return None
+        idx_regs = set(r for _e, r in adds)
+        if len(idx_regs) != 1:
+            return None
+        idx_reg = idx_regs.pop()
+        # "SLL Rk,#1" doubles the byte offset and may sit *before* the base is
+        # materialised (0x1781C), so look at the whole block, not the window.
+        scaled = False
+        for ea2, i2 in seq:
+            if ea2 < adds[0][0] and C.MNEMONICS[i2.itype][0] == "SLL" \
+                    and i2[1].type == o_imm and (i2[1].value & 0xFF) == 1 \
+                    and self._reg_name(i2[0].reg) == idx_reg:
+                scaled = True
+        index_txt = "%s*%d" % (idx_reg, 2 ** (1 if scaled else 0) * len(adds))
+
+        # 4. bound: a CMP *of the index register*, before the index arithmetic.
+        #    Without one the length simply is not encoded in this block (the
+        #    compiler can bound the value elsewhere, e.g. by deriving it from a
+        #    sub-mode table), so only the base can be recovered.
         n = None
         for ea2, i2 in seq:
-            if C.MNEMONICS[i2.itype][0] == "CMP" and i2[1].type == o_imm:
+            if ea2 >= adds[0][0]:
+                break
+            if C.MNEMONICS[i2.itype][0] == "CMP" and i2[1].type == o_imm \
+                    and self._reg_name(i2[0].reg) == idx_reg:
                 n = (i2[1].value & 0xFF) + 1
-        if n is None or not (1 <= n <= 64):
-            return None
 
-        # 4. read and validate the entries: word, even, inside the image, and
-        #    the segment-relative target must be decodable code
+        # 5. read and validate: word, even, inside the image, and the
+        #    segment-relative target must be decodable code
         seg = insn.ea & ~0xFFFF
         lim = ida_segment.getseg(insn.ea)
         if lim is None:
             return None
+        res = {"base": base, "load": load[0], "index": index_txt,
+               "targets": None, "count": None}
+        if n is None or not (2 <= n <= 64):
+            # base only: one valid entry is enough to tell a table from a
+            # computed pointer, and nothing is created from this branch.
+            raw = ida_bytes.get_bytes(base, 2)
+            if not raw or len(raw) < 2:
+                return None
+            tgt = seg | (raw[0] | (raw[1] << 8))
+            if (tgt & 1) or not (lim.start_ea <= tgt < lim.end_ea):
+                return None
+            if not _plausible_code(self._rd, tgt, lim.end_ea - lim.start_ea,
+                                   steps=8):
+                return None
+            return res
+
         targets = []
         for i in range(n):
             raw = ida_bytes.get_bytes(base + 2 * i, 2)
@@ -1052,7 +1125,9 @@ class nxu8_processor_base(processor_t):
                                    steps=8):
                 return None
             targets.append(tgt)
-        return (base, targets)
+        res["targets"] = targets
+        res["count"] = n
+        return res
 
     def ev_emu_insn(self, insn):
         """Create all cross references for one instruction.
@@ -1128,16 +1203,25 @@ class nxu8_processor_base(processor_t):
         # registers, so the entries are the only place the targets appear.  This
         # is an additive pass: it adds refs (and therefore functions), it never
         # reclassifies or deletes anything.
+        #
+        # Two outcomes (see _resolve_call_table):
+        #   * the block bound-checks the index -> the whole table is known, so
+        #     every entry becomes an offset item with a dref to its handler and
+        #     a cref from the call;
+        #   * the length is not encoded in the block -> only the base is
+        #     recorded: one dref plus a comment.  No entry, no code and no
+        #     function is created from a guessed count.
         if name in ("BL", "B") and insn[0].type == o_reg:
             try:
                 tbl = self._resolve_call_table(insn)
             except Exception:
                 tbl = None
             if tbl is not None:
-                table, targets = tbl
+                table = tbl["base"]
+                targets = tbl["targets"]
                 creftype = ida_xref.fl_CN if name == "BL" else ida_xref.fl_JN
                 segbase = (insn.ea >> 16) << 16
-                for i, tgt in enumerate(targets):
+                for i, tgt in enumerate(targets or ()):
                     entry = table + 2 * i
                     insn.add_cref(tgt, 0, creftype)
                     # The item has to exist before a dref can be attached to it:
@@ -1170,17 +1254,25 @@ class nxu8_processor_base(processor_t):
                 # 0: the table then had no incoming reference at all in the GUI
                 # and the vector word at 0 gained a bogus one.
                 try:
-                    ida_xref.add_dref(insn.ea, table, ida_xref.dr_R)
+                    ida_xref.add_dref(tbl["load"], table, ida_xref.dr_R)
                 except Exception as e:
                     print("nxu8: cannot reference table %04X from %06X: %s"
-                          % (table, insn.ea, e))
+                          % (table, tbl["load"], e))
                 try:
-                    idc.set_cmt(insn.ea,
-                                "%s through a computed table at 0x%04X "
-                                "(%d entries, segment-relative; CSR=%d, so the "
-                                "targets are 0x%X:xxxx)"
-                                % (name, table, len(targets), insn.ea >> 16,
-                                   insn.ea >> 16), 1)
+                    if targets:
+                        idc.set_cmt(insn.ea,
+                                    "%s through a computed table at 0x%04X "
+                                    "(%d entries, index %s, segment-relative: "
+                                    "targets are 0x%X:xxxx)"
+                                    % (name, table, len(targets), tbl["index"],
+                                       insn.ea >> 16), 1)
+                    else:
+                        idc.set_cmt(insn.ea,
+                                    "%s through a computed table at 0x%04X "
+                                    "(index %s; the block does not bound the "
+                                    "index, so the length is not encoded here - "
+                                    "the entries are data, not this code)"
+                                    % (name, table, tbl["index"]), 1)
                 except Exception:
                     pass
             elif name == "BL":
